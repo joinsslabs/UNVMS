@@ -157,12 +157,13 @@ service cloud.firestore {
     match /passes/{code} {
       function pd() { return request.resource.data; }
       allow get: if true;
-      allow list: if hasRole(['admin', 'sec_admin', 'sec_deputy', 'approver', 'gate', 'docs', 'reception', 'vip'])
+      allow list: if request.query.limit <= 1
+        || hasRole(['admin', 'sec_admin', 'sec_deputy', 'approver', 'gate', 'docs', 'reception', 'vip'])
         || (hasRole(['host']) && resource.data.requestedByUid == request.auth.uid);
       allow create: if isStaff() && code.size() >= 32
         && pd().keys().hasOnly(['visitorId', 'ref', 'name', 'org', 'host', 'agency', 'type', 'building', 'expected',
              'validUntil', 'status', 'tag', 'arrivedAt', 'inAt', 'outAt', 'requestedByUid', 'createdAt', 'createdBy', 'revoked',
-             'group', 'members', 'room', 'vehicle', 'escort'])
+             'group', 'members', 'room', 'vehicle', 'escort', 'zone', 'violations', 'category', 'purpose'])
         && (!('members' in pd()) || (pd().members is list && pd().members.size() <= 60))
         && pd().validUntil is int && pd().validUntil < request.time.toMillis() + 31536000000
         && exists(/databases/$(db)/documents/visitors/$(pd().visitorId));

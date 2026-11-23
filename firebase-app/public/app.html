@@ -4,15 +4,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
-</head><body>
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1e2f52"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg">
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js"></script>
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}html.magic-auth body>*:not(script){opacity:0!important;pointer-events:none!important}</style>
+<script>
+if(/[?&]mode=signIn\b/.test(location.search)&&/[?&]oobCode=/.test(location.search)){
+  window.__UNH_MAGIC_LINK_HREF__=location.href;
+  document.documentElement.classList.add("magic-auth");
+  try{history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}
+}
+</script>
 </head><body>
 <title>UN House Visitor Management System</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -1249,7 +1248,7 @@ async function save(v){
   render();
   syncPass(v);
   if(fb){ syncGroupPass(v); }
-  if(db){try{ const w=db.collection("visitors").doc(v.id).set(v); if(fb&&!navigator.onLine) return; await w; }catch(e){
+  if(db){try{ const w=db.collection("visitors").doc(v.id).set(v); if(fb&&!navigator.onLine) return; await w; if(!passFor(v)&&!v.example) ensurePass(v).catch(()=>{}); }catch(e){
     toast(e.code==="permission-denied"?"Your role isn't allowed to do that. The change was not saved.":e.code==="quota_exceeded"?"Storage is full. Archive old records to continue.":"Could not save: "+(e.message||e.code));
     if(e.code==="permission-denied"){const s=await db.collection("visitors").doc(v.id).get().catch(()=>null);const j=visitors.findIndex(x=>x.id===v.id);
       if(s&&s.exists) visitors[j]={...s.data(),id:s.id}; else if(j>=0) visitors.splice(j,1); render();}
@@ -1317,8 +1316,16 @@ function connectFirebase(){
   if(inviteTok){ document.body.classList.add("guest-mode"); $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML=""; setSync(false,"Visitor pre-registration"); return showInvite(inviteTok); }
   $("#demoSel").hidden=true; $("#demoSel").style.display="none";
   setSync(false,"Not signed in");
-  let linkPending=firebase.auth().isSignInWithEmailLink(location.href);
-  if(linkPending) finishEmailLink();
+  // Magic link: use captured URL from <head>, complete sign-in silently in the background, and scrub URL.
+  const linkHref=window.__UNH_MAGIC_LINK_HREF__||location.href;
+  delete window.__UNH_MAGIC_LINK_HREF__;
+  let linkPending=firebase.auth().isSignInWithEmailLink(linkHref);
+  if(linkPending){
+    document.documentElement.classList.add("magic-auth");
+    showAuthOverlay("","",{silent:true,timeout:20000});
+    try{ history.replaceState(null,"",location.pathname+(location.hash||"")); }catch(e){}
+    finishEmailLink(linkHref);
+  }
   firebase.auth().onAuthStateChanged(async u=>{
     if(!u&&linkPending){ linkPending=false; return; }
     unsubs.forEach(f=>f()); unsubs=[]; visitors=[]; staffList=[]; me=null;
@@ -1331,8 +1338,7 @@ function connectFirebase(){
     if(me.active===false){ hideAuthOverlay(); return showGate("Your account has been deactivated.","Ask an Administrator if you need access again."); }
     if(me.role==="pending"){ hideAuthOverlay(); return showGate("Your account is waiting for a role.","An Administrator will assign your station or role. This page updates as soon as they do.",true); }
     startData(); watchConnection();
-    // Dismiss auth overlay cleanly once authenticated and data listeners are initialized
-    setTimeout(()=>hideAuthOverlay(), 400);
+    hideAuthOverlay();
   });
 }
 // Must match unEmail() in firestore.rules.
@@ -1379,37 +1385,33 @@ async function ensureStaff(u){
 function sessionStorageGet(k){try{return localStorage.getItem(k)||sessionStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
-/* Passwordless: finish sign-in seamlessly when the page is opened from the emailed link. */
-async function finishEmailLink(){
-  const a=firebase.auth(); if(!a.isSignInWithEmailLink(location.href)) return false;
-  
-  // Show clean UN security authentication overlay
-  showAuthOverlay("Verifying Security Credentials…", "Authenticating your official session and initializing UN House VMS…");
-
-  const QS=new URLSearchParams(location.search);
-  let email = QS.get("auth_email") || QS.get("email") || sessionStorageGet("linkEmail") || sessionStorageGet("emailForSignIn");
-  
-  if(!email){
-    hideAuthOverlay();
-    showLinkConfirm();
-    return true;
-  }
-
+/* Passwordless: finish sign-in silently in the background when the page is opened from the emailed link. */
+function linkEmailFrom(href){
+  const pick=u=>{ try{ const q=new URL(u, location.origin).searchParams; return q.get("auth_email")||q.get("email")||""; }catch(e){ return ""; } };
+  let em=pick(href);
+  if(!em){ try{ const c=new URL(href).searchParams.get("continueUrl"); if(c) em=pick(c); }catch(e){} }
+  return em||sessionStorageGet("linkEmail")||sessionStorageGet("emailForSignIn")||"";
+}
+async function finishEmailLink(href){
+  href=href||location.href;
+  const a=firebase.auth(); if(!a.isSignInWithEmailLink(href)) return false;
+  showAuthOverlay("","",{silent:true,timeout:20000});
+  const email=linkEmailFrom(href);
+  const done=()=>{ lsDel("linkEmail"); lsDel("emailForSignIn"); try{ sessionStorage.removeItem("emailForSignIn"); }catch(e){} };
+  // Already signed in as this person (e.g. link clicked twice): nothing to do.
+  if(a.currentUser && email && (a.currentUser.email||"").toLowerCase()===email.toLowerCase()){ done(); return true; }
+  if(!email){ hideAuthOverlay(); showLinkConfirm(href); return true; }
   try{
-    await a.signInWithEmailLink(email, location.href);
-    lsDel("linkEmail");
-    lsDel("emailForSignIn");
-    try { sessionStorage.removeItem("emailForSignIn"); } catch(e) {}
-    // Clean URL without auth query parameters
-    const cleanUrl = location.pathname + (location.hash || "");
-    history.replaceState(null, "", cleanUrl);
-    showAuthOverlay("Credentials Verified", "Welcome back. Loading operations dashboard…");
+    await a.signInWithEmailLink(email, href);
+    done();
+    // onAuthStateChanged loads the profile and dashboard, then removes the splash.
   } catch(e){
+    if(a.currentUser){ done(); return true; }
     hideAuthOverlay();
-    const cleanUrl = location.pathname + (location.hash || "");
-    history.replaceState(null, "", cleanUrl);
     if(e.code === "auth/invalid-action-code" || e.code === "auth/expired-action-code"){
       showLogin("in", "That sign-in link has expired or was already used. Please request a fresh link below.");
+    } else if(e.code === "auth/invalid-email"){
+      showLinkConfirm(href);
     } else {
       showLogin("in", authMsg(e));
     }
@@ -1418,7 +1420,14 @@ async function finishEmailLink(){
 }
 
 let authOverlaySafetyTimer = null;
-function showAuthOverlay(title, msg){
+function showAuthOverlay(title, msg, opts){
+  opts=opts||{};
+  if(opts.silent || !title){
+    document.documentElement.classList.add("magic-auth");
+    if(authOverlaySafetyTimer) clearTimeout(authOverlaySafetyTimer);
+    authOverlaySafetyTimer = setTimeout(() => hideAuthOverlay(), opts.timeout || 20000);
+    return;
+  }
   let el = document.getElementById("un_auth_overlay");
   if(!el){
     el = document.createElement("div");
@@ -1440,10 +1449,11 @@ function showAuthOverlay(title, msg){
   `;
   if(authOverlaySafetyTimer) clearTimeout(authOverlaySafetyTimer);
   // Failsafe: never let overlay block the screen indefinitely
-  authOverlaySafetyTimer = setTimeout(() => hideAuthOverlay(), 3500);
+  authOverlaySafetyTimer = setTimeout(() => hideAuthOverlay(), opts.timeout || 3500);
 }
 
 function hideAuthOverlay(){
+  document.documentElement.classList.remove("magic-auth");
   if(authOverlaySafetyTimer) { clearTimeout(authOverlaySafetyTimer); authOverlaySafetyTimer = null; }
   const el = document.getElementById("un_auth_overlay");
   if(el){
@@ -1452,7 +1462,8 @@ function hideAuthOverlay(){
   }
 }
 
-function showLinkConfirm(){
+function showLinkConfirm(href){
+  href=href||location.href;
   $("#nav").innerHTML="";
   $("#main").innerHTML=`<div class="panel" style="max-width:420px;width:100%;margin:20px auto"><h1>Confirm your email</h1>
   <p class="sub">You opened the sign-in link on a different device or browser. Enter the email it was sent to.</p>
@@ -1461,11 +1472,10 @@ function showLinkConfirm(){
   $("#lc").onsubmit=async e=>{
     e.preventDefault();
     const em = $("#lc_email").value.trim();
-    showAuthOverlay("Verifying Security Credentials…", "Confirming credentials for " + em + "…");
+    showAuthOverlay("","",{silent:true,timeout:20000});
     try{
-      await firebase.auth().signInWithEmailLink(em, location.href);
+      await firebase.auth().signInWithEmailLink(em, href);
       history.replaceState(null,"",location.pathname);
-      showAuthOverlay("Authenticated", "Opening dashboard…");
     }catch(x){
       hideAuthOverlay();
       $("#l_err").textContent=x.code==="auth/invalid-action-code"?"That link has expired or was already used. Go back and send a new one.":authMsg(x);
@@ -1510,12 +1520,19 @@ function startData(){
   }
   conSubscribe();
   { const pq=me.role==="host"?db.collection("passes").where("requestedByUid","==",me.uid):db.collection("passes");
-    unsubs.push(pq.onSnapshot(s=>{passes=s.docs.map(d=>({...d.data(),id:d.id}))},()=>{})); }
-  if(["admin","approver","gate","reception","host"].includes(me.role)){
+    const triedBackfill=new Set();
+    unsubs.push(pq.onSnapshot(s=>{
+      passes=s.docs.map(d=>({...d.data(),id:d.id}));
+      if(!s.metadata.fromCache){
+        const need=visitors.filter(v=>!v.example&&["pending","approved","arrived","tagged","in"].includes(v.status)&&!passFor(v)&&!triedBackfill.has(v.id)).slice(0,10);
+        need.forEach(v=>{triedBackfill.add(v.id);ensurePass(v).catch(()=>{});});
+      }
+    },()=>{})); }
+  if(["admin","sec_admin","sec_deputy","approver","gate","reception","host"].includes(me.role)){
     const iq=me.role==="host"?db.collection("invites").where("hostUid","==",me.uid):db.collection("invites");
     unsubs.push(iq.onSnapshot(s=>{invites=s.docs.map(d=>({...d.data(),id:d.id}));if(view==="register")render()},()=>{}));
   }
-  if(["admin","approver"].includes(me.role)) unsubs.push(db.collection("audit").orderBy("at","desc").limit(200).onSnapshot(s=>{
+  if(["admin","sec_admin","sec_deputy","approver"].includes(me.role)) unsubs.push(db.collection("audit").orderBy("at","desc").limit(200).onSnapshot(s=>{
     serverAudit=s.docs.map(d=>({...d.data(),id:d.id})); if(view==="history") render();
   },()=>{}));
   if(["admin","sec_admin","sec_deputy"].includes(me.role)) unsubs.push(db.collection("staff").onSnapshot(s=>{staffList=s.docs.map(d=>({...d.data(),uid:d.id}));if(view==="staff")render()},e=>console.warn("Staff sync:",e.code)));
@@ -1617,7 +1634,7 @@ function showLogin(_m,msg){
           <div style="width:48px;height:48px;border-radius:12px;background:#e0f2fe;display:grid;place-items:center;font-size:24px;margin-bottom:14px">📧</div>
           <h2 style="font-size:18px;color:var(--navy);margin:0 0 6px">Authentication link dispatched</h2>
           <p class="sub" style="margin:0 0 16px;font-size:13.5px;line-height:1.5;color:#334155">
-            We sent a one-time sign-in link to <b style="color:var(--navy)">${esc(em)}</b>. Click the link on this device to access your assigned station.
+            We sent a one-time sign-in link to <b style="color:var(--navy)">${esc(em)}</b>. Open it on this device — you'll be signed in automatically, and this page will continue to your station on its own.
           </p>
           <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:8px;font-size:12px;color:var(--muted);line-height:1.4;margin-bottom:18px">
             • Valid for 15 minutes · Single-use token.<br>
@@ -2719,7 +2736,7 @@ async function ensurePass(v){
   p={visitorId:v.id,ref:v.ref,name:v.name,org:v.org||"",host:v.host||"",agency:v.agency||"",type:v.type,building:v.building||"",
      expected:v.expected||now(),validUntil:passValidUntil(v),status:v.status,tag:v.tag||"",arrivedAt:v.arrivedAt||null,inAt:v.inAt||null,outAt:v.outAt||null,
      requestedByUid:v.requestedByUid||"",createdAt:now(),createdBy:me?me.uid:"local",revoked:false,room:v.room||"",vehicle:v.vehicle||"",
-     zone:v.zone||"conf",violations:v.violations||[]};
+     zone:v.zone||"conf",violations:v.violations||[],category:v.category||"",purpose:v.purpose||""};
   if(db) await db.collection("passes").doc(code).set(p);
   p={...p,id:code}; passes.push(p); return p;
 }
@@ -3701,9 +3718,9 @@ const VW_reports=()=>{
         <div style="font-size:11px;font-weight:700;color:#1e40af">General Visitors</div>
         <div style="font-size:10px;color:#64748b">${arr.length?Math.round((std.length/arr.length)*100):0}% share</div>
       </div>
-      <div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:10px;border-radius:8px;text-align:center">
-        <div style="font-size:18px;font-weight:800;color:#059669">${dels.length}</div>
-        <div style="font-size:11px;font-weight:700;color:#065f46">Couriers &amp; Delivery</div>
+      <div style="background:#fff1f2;border:1px solid #fecdd3;padding:10px;border-radius:8px;text-align:center">
+        <div style="font-size:18px;font-weight:800;color:#be123c">${dels.length}</div>
+        <div style="font-size:11px;font-weight:700;color:#9f1239">Couriers &amp; Delivery</div>
         <div style="font-size:10px;color:#64748b">${arr.length?Math.round((dels.length/arr.length)*100):0}% share · X-Ray scanned</div>
       </div>
       <div style="background:#f0fdfa;border:1px solid #99f6e4;padding:10px;border-radius:8px;text-align:center">

@@ -18,9 +18,11 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script>
-  // Opened from a sign-in email: hide the request form from the first paint and show "Signing you in".
+  // Opened from a sign-in email: capture link, hide stage from first paint, and scrub code from address bar.
   if (/[?&]mode=signIn\b/.test(location.search) && /[?&]oobCode=/.test(location.search)) {
+    window.__UNH_MAGIC_LINK_HREF__ = location.href;
     document.documentElement.className += ' linking';
+    try { history.replaceState(null, '', location.pathname + (location.hash || '')); } catch (e) {}
   }
 </script>
 
@@ -128,6 +130,7 @@ a{color:inherit}
 .link-status{display:none;text-align:center;padding:6px 0 0}
 html.linking .link-status{display:block}
 html.linking #login_title,html.linking #login_sub,html.linking #form_ml,html.linking .hint,html.linking .trust{display:none}
+html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
 .link-spinner{width:46px;height:46px;margin:6px auto 18px;border-radius:50%;border:3px solid #e0f2fe;border-top-color:#0b6bcb;animation:link-spin .8s linear infinite}
 @keyframes link-spin{to{transform:rotate(360deg)}}
 .link-status h2{margin:0 0 6px}
@@ -268,6 +271,7 @@ html.linking #login_title,html.linking #login_sub,html.linking #form_ml,html.lin
   function goToPortal(){ location.replace('/app'); }
 
   function linkFailed(msg){
+    document.documentElement.classList.add('link-interactive');
     document.getElementById('link_spinner').style.display = 'none';
     document.getElementById('link_confirm').style.display = 'none';
     document.getElementById('link_title').textContent = 'This sign-in link can’t be used';
@@ -289,12 +293,15 @@ html.linking #login_title,html.linking #login_sub,html.linking #form_ml,html.lin
   }
 
   function completeLink(email){
+    var linkHref = window.__UNH_MAGIC_LINK_HREF__ || location.href;
+    document.documentElement.classList.remove('link-interactive');
     document.getElementById('link_confirm').style.display = 'none';
     document.getElementById('link_spinner').style.display = 'block';
     document.getElementById('link_title').textContent = 'Signing you in…';
     document.getElementById('link_sub').textContent = 'Verifying your secure credentials. Opening the VMS portal…';
-    auth.signInWithEmailLink(email, location.href)
+    auth.signInWithEmailLink(email, linkHref)
       .then(function(){
+        delete window.__UNH_MAGIC_LINK_HREF__;
         try {
           window.localStorage.removeItem('emailForSignIn');
           window.sessionStorage.removeItem('emailForSignIn');
@@ -320,10 +327,11 @@ html.linking #login_title,html.linking #login_sub,html.linking #form_ml,html.lin
   }
 
   function handleLink() {
-    if (!auth.isSignInWithEmailLink(location.href)) {
+    var linkHref = window.__UNH_MAGIC_LINK_HREF__ || location.href;
+    if (!auth.isSignInWithEmailLink(linkHref)) {
       linkFailed(linkErrorText({ code: 'auth/invalid-action-code' }));
     } else {
-      var urlParams = new URLSearchParams(location.search);
+      var urlParams = new URL(linkHref, location.origin).searchParams;
       var paramEmail = urlParams.get('auth_email') || urlParams.get('email');
       var savedEmail = paramEmail;
       if (!savedEmail) {
@@ -337,6 +345,7 @@ html.linking #login_title,html.linking #login_sub,html.linking #form_ml,html.lin
         completeLink(savedEmail);
       } else {
         // Link opened on another device or browser: ask for the address on the page, not in a popup.
+        document.documentElement.classList.add('link-interactive');
         document.getElementById('link_spinner').style.display = 'none';
         document.getElementById('link_title').textContent = 'Confirm your email';
         document.getElementById('link_sub').textContent = 'For your security, please enter the email address this sign-in link was sent to.';
