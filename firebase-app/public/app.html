@@ -3222,7 +3222,20 @@ const VW_watch=()=>{
         </select>
       </div>
       <div class="f"><label for="w_ref">Official Reference / Sanctions ID</label><input id="w_ref" placeholder="e.g. UNSC-QDi.421 or NGA-NCTC-2026-08"></div>
-      <div class="f"><label for="w_category">Category</label><input id="w_category" placeholder="e.g. Counter-Terrorism Sanctions / Compound Bar"></div>
+      <div class="f">
+        <label for="w_category">Violation Category / Sanctions Ground</label>
+        <select id="w_category">
+          <option value="Weapons & Explosives Contraband (Zero Tolerance)">🔫 Weapons, Firearms & Munitions Contraband</option>
+          <option value="Physical Violence, Assault & Altercation">🥊 Physical Violence, Assault & Altercation</option>
+          <option value="Hostile Surveillance & Checkpoint Photography">📸 Hostile Surveillance & Unauthorized Photography</option>
+          <option value="Identity Fraud & Forged Diplomatic Credentials">🪪 Identity Fraud & Forged Credentials</option>
+          <option value="Security Perimeter Incursion & Sabotage">🚧 Security Perimeter Incursion & Sabotage</option>
+          <option value="Refusal of Mandatory Smiths HI-SCAN Screening">🛡️ Screening Refusal & Contraband Concealment</option>
+          <option value="Harassment & Extreme Verbal Abuse">🗣️ Harassment & Extreme Verbal Abuse</option>
+          <option value="UNSC Sanctions List Match">🌐 UNSC Sanctions List Match</option>
+          <option value="National Security Watchlist (Nigeria DSS/NCTC)">🇳🇬 National Security Watchlist (NCTC/DSS)</option>
+        </select>
+      </div>
       <div class="f"><label for="w_name">Full name</label><input id="w_name" required></div>
       <div class="f"><label for="w_alias">Aliases or alternative spellings (separate with ;)</label><input id="w_alias"></div>
       <div class="f"><label for="w_org">Organisation (optional)</label><input id="w_org"></div>
@@ -11143,30 +11156,51 @@ function doAct(a,v){
     const viols = Array.isArray(v.violations) ? v.violations : [];
     const count = viols.length;
     const nextTier = count === 0 ? 1 : (count === 1 ? 2 : 3);
-    const tierName = nextTier === 1 ? "🟨 1st Strike: Yellow Card Warning" : (nextTier === 2 ? "🟥 2nd Strike: Red Card (Access Revoked & Ejection)" : "🚫 3rd Strike: Permanent Compound Ban (UNDSS Watchlist)");
+    const tierName = nextTier === 1 ? "🟨 Strike 1: Yellow Card Warning" : (nextTier === 2 ? "🟥 Strike 2: Red Card (Access Revoked & Compound Ejection)" : "🚫 Strike 3: Permanent Compound Ban (UNDSS Watchlist)");
     const az = getZone(v.zone);
 
-    return modal(`<h2 style="color:#991b1b">⚠️ Log Compound Perimeter / Zone Security Violation</h2>
+    return modal(`<h2 style="color:#991b1b">⚠️ Log Security Violation &amp; Disciplinary Action</h2>
       <div style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:10px;padding:12px;margin:10px 0;font-size:13px">
         <div><b>Visitor:</b> ${esc(v.name)} (${esc(v.org||"Visitor")}) · <span class="mono">${esc(v.ref)}</span></div>
-        <div><b>Authorized Perimeter:</b> <span style="color:#0369a1;font-weight:700">${esc(az.name)}</span></div>
+        <div><b>Authorized Perimeter:</b> <span style="color:#0369a1;font-weight:750">🛡️ ${esc(az.name)}</span></div>
         <div style="margin-top:6px;padding-top:6px;border-top:1px dashed #fca5a5;color:#991b1b;font-weight:750">
-          Penalty Level: ${esc(tierName)}
+          Standard Escalation Level: ${esc(tierName)}
         </div>
       </div>
       <div class="f">
-        <label for="m_viol_zone">Zone / Location Where Visitor Was Intercepted *</label>
-        <select id="m_viol_zone">
-          <option value="Executive Wing & RC Office Suites">Executive Wing & RC Office Suites</option>
-          <option value="Restricted Technical / Server Room Area">Restricted Technical / Server Room Area</option>
-          <option value="Host Agency Office Floor (Without Escort)">Host Agency Office Floor (Without Escort)</option>
-          <option value="Unauthorized Perimeter / Outside Approved Zone">Unauthorized Perimeter / Outside Approved Zone</option>
-          <option value="Perimeter Fence / Access Gate (Non-Intake)">Perimeter Fence / Access Gate (Non-Intake)</option>
+        <label for="m_viol_type">Violation Classification / Action Ground *</label>
+        <select id="m_viol_type">
+          <option value="zone_breach">Perimeter / Zone Incursion (Normal Progressive Strike)</option>
+          <option value="contraband_weapon">🚨 Weapons / Firearms / Munitions Contraband (Immediate Permanent Ban)</option>
+          <option value="violence_assault">🚨 Physical Violence / Assault / Altercation (Immediate Permanent Ban)</option>
+          <option value="hostile_surveillance">📸 Hostile Surveillance / Checkpoint Photography (Immediate Red / Ban)</option>
+          <option value="identity_fraud">🪪 Identity Fraud / Counterfeit Credentials (Immediate Permanent Ban)</option>
+          <option value="screening_refusal">🛡️ Smiths HI-SCAN Screening Refusal / Concealment (Immediate Red / Ban)</option>
+          <option value="harassment">🗣️ Harassment / Threatening Behavior (Progressive / Red Card)</option>
+          <option value="tag_theft">🏷️ Security Tag Withholding / Pass Tampering</option>
         </select>
       </div>
       <div class="f">
-        <label for="m_viol_reason">Violation Details &amp; Officer Observation *</label>
-        <input id="m_viol_reason" placeholder="e.g. Courier found wandering on 2nd Floor UNICEF corridor outside Registry" required>
+        <label for="m_viol_zone">Zone / Location Where Intercepted *</label>
+        <select id="m_viol_zone">
+          <option value="Station 1 Gate Intake & Perimeter Fence">Station 1 Gate Intake & Perimeter Fence</option>
+          <option value="Station 2 Screening & Documentation Desk">Station 2 Screening & Documentation Desk</option>
+          <option value="Ground Floor Foyer & Registry Corridor">Ground Floor Foyer & Registry Corridor</option>
+          <option value="Host Agency Office Floor (Without Escort)">Host Agency Office Floor (Without Escort)</option>
+          <option value="Executive Wing & RC Office Suites">Executive Wing & RC Office Suites</option>
+          <option value="Restricted Technical / Server Room Area">Restricted Technical / Server Room Area</option>
+          <option value="Station 4 VIP Canopy & Motorcade Bay">Station 4 VIP Canopy & Motorcade Bay</option>
+        </select>
+      </div>
+      <div class="f">
+        <label for="m_viol_reason">Incident Specifics &amp; Officer Observation *</label>
+        <input id="m_viol_reason" placeholder="e.g. Visitor caught taking video of Station 1 security check or refused metal detector" required>
+      </div>
+      <div class="f">
+        <label for="m_viol_force_ban" style="display:flex;align-items:center;gap:8px;cursor:pointer;color:#991b1b;font-weight:750">
+          <input type="checkbox" id="m_viol_force_ban" style="width:auto;transform:scale(1.2)">
+          <span>🚨 Override to Immediate Permanent Compound Ban (UNDSS Watchlist)</span>
+        </label>
       </div>
       <div class="f">
         <label for="m_viol_by">Intercepting Security Officer / Station</label>
@@ -11174,14 +11208,23 @@ function doAct(a,v){
       </div>
       <div id="m_err" class="small" style="color:var(--bad)"></div>`,
       async ()=>{
+        const violType = $("#m_viol_type").value;
         const foundAt = $("#m_viol_zone").value.trim();
         const reason = $("#m_viol_reason").value.trim();
         const officer = $("#m_viol_by").value.trim() || op();
-        if(!reason){ $("#m_err").textContent = "Please provide details of the perimeter violation."; return false; }
+        const forceBan = $("#m_viol_force_ban") && $("#m_viol_force_ban").checked;
+        if(!reason){ $("#m_err").textContent = "Please provide details of the security violation."; return false; }
         
+        // Zero tolerance types trigger automatic ban override
+        const isZeroTolerance = ["contraband_weapon", "violence_assault", "identity_fraud"].includes(violType);
+        const shouldBan = forceBan || isZeroTolerance || nextTier >= 3;
+        const isRed = !shouldBan && (nextTier === 2 || ["hostile_surveillance", "screening_refusal"].includes(violType));
+
+        const effectiveTier = shouldBan ? 3 : (isRed ? 2 : 1);
         const newViol = {
-          tier: nextTier,
-          card: nextTier === 1 ? "yellow" : (nextTier === 2 ? "red" : "ban"),
+          tier: effectiveTier,
+          type: violType,
+          card: effectiveTier === 1 ? "yellow" : (effectiveTier === 2 ? "red" : "ban"),
           foundAt,
           reason,
           at: now(),
@@ -11189,33 +11232,34 @@ function doAct(a,v){
         };
         const updatedViolations = [...viols, newViol];
 
-        if(nextTier === 1){
+        if(effectiveTier === 1){
           // 1st Strike: Yellow Card
-          await act(v, `⚠️ 🟨 SECURITY WARNING (Yellow Card): Intercepted at ${foundAt} — ${reason}`, {
+          await act(v, `⚠️ 🟨 SECURITY WARNING (Yellow Card): [${violType}] Intercepted at ${foundAt} — ${reason}`, {
             violations: updatedViolations,
             warningIssued: true,
             warningIssuedAt: now(),
             warningIssuedBy: officer
           });
           toast(`🟨 Yellow Card warning recorded for ${v.name}. Host alerted.`);
-        } else if(nextTier === 2){
+        } else if(effectiveTier === 2){
           // 2nd Strike: Red Card
-          await act(v, `🚨 🟥 ACCESS REVOKED (Red Card 2nd Strike): Intercepted at ${foundAt} — ${reason}. Escorted off compound.`, {
+          await act(v, `🚨 🟥 ACCESS REVOKED (Red Card Strike 2): [${violType}] Intercepted at ${foundAt} — ${reason}. Escorted off compound.`, {
             violations: updatedViolations,
             status: "rejected",
             revoked: true,
             revokedAt: now(),
-            revokedReason: `Red Card Security Ejection: ${reason}`,
+            revokedReason: `Red Card Security Ejection (${violType}): ${reason}`,
             ejectedBy: officer
           });
           toast(`🟥 Red Card issued to ${v.name}! Access revoked. Escort visitor off compound.`);
         } else {
-          // 3rd Strike: Permanent Compound Ban -> UNDSS Watchlist
-          const banReason = `3-Strike Perimeter Security Violations: Intercepted in unauthorized zone (${foundAt}) — ${reason}`;
+          // Strike 3 or Immediate Ban: Permanent Compound Ban -> UNDSS Watchlist
+          const catLabel = isZeroTolerance ? (violType === "contraband_weapon" ? "Weapons / Contraband Contraband" : (violType === "violence_assault" ? "Physical Violence & Assault" : "Identity Fraud")) : "Compound Security Ban";
+          const banReason = `Security Violation [${catLabel}]: Intercepted at ${foundAt} — ${reason}`;
           const wlEntry = {
             source: "undss",
             ref: "BAN-" + Math.floor(1000 + Math.random()*9000),
-            category: "Zone Perimeter Violator (Compound Ban)",
+            category: catLabel,
             name: v.name,
             aliases: v.org ? `${v.name} (${v.org})` : "",
             org: v.org || "Blacklisted Individual",
@@ -11229,7 +11273,7 @@ function doAct(a,v){
             try { await db.collection("watchlist").add(wlEntry); } catch(e){}
           }
           watchlist.unshift(wlEntry);
-          await act(v, `🚫 COMPOUND BAN (3rd Strike): Blacklisted on UNDSS Watchlist — ${banReason}`, {
+          await act(v, `🚫 COMPOUND BAN: Blacklisted on UNDSS Watchlist — ${banReason}`, {
             violations: updatedViolations,
             status: "banned",
             revoked: true,
