@@ -254,6 +254,55 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
   .stats{gap:22px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.print-header,.print-footer{display:none}
+@media print{
+  @page{size:A4;margin:12mm 14mm}
+  html,body{background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header,.skip,.hero,.who,.passes,#faq,#security,.cta,.agencies-sec,footer,.pass-lookup-card,.rules-link,.mc-foot{display:none!important}
+  .reveal{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+  .wrap{width:100%!important;max-width:none!important;margin:0!important}
+  .print-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:10px;margin-bottom:14px;border-bottom:2.5px solid #009edb}
+  .ph-brand{display:flex;align-items:center;gap:11px}
+  .ph-brand img{height:38px;width:auto}
+  .ph-brand b{display:block;font-family:var(--font-cond);font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#041e42}
+  .ph-brand small{display:block;font-size:11.5px;color:#4d4d4d;margin-top:2px}
+  .ph-meta{text-align:right;font-size:10.5px;color:#4d4d4d;line-height:1.45}
+  .ph-meta b{display:block;font-family:var(--font-cond);font-size:12px;color:#0077b8;text-transform:uppercase;letter-spacing:.06em}
+  section{padding:0!important;break-inside:avoid}
+  #how{padding-bottom:14px!important;margin-bottom:14px;border-bottom:1px solid #d9e2ec}
+  #how .sec-head{margin-bottom:14px;max-width:none;text-align:left}
+  #how .sec-head h2::after{margin-left:0;margin-right:0}
+  .sec-head{margin-bottom:12px;max-width:none}
+  .eyebrow{font-size:10px}
+  .sec-head h2{font-size:18px;margin:3px 0 5px}
+  .sec-head h2::after{width:40px;height:2px;margin-top:6px}
+  .sec-head p{font-size:11.5px;line-height:1.45}
+  .timeline{grid-template-columns:repeat(4,1fr)!important;gap:10px}
+  .timeline::before{top:18px;animation:none!important;background:#bae6fd!important}
+  .st{padding:0 2px}
+  .st .num{width:36px;height:36px;font-size:14px;margin-bottom:8px;box-shadow:none!important;animation:none!important}
+  .st small{font-size:9.5px;margin-bottom:2px}
+  .st h3{font-size:12.5px;margin-bottom:4px}
+  .st p{font-size:10.5px;line-height:1.4}
+  .visit{grid-template-columns:1.15fr .85fr!important;gap:16px;align-items:start}
+  .info,.mapcard{border-radius:10px;box-shadow:none!important;border:1px solid #cbd5e1;break-inside:avoid}
+  .info{padding:14px 16px}
+  .info h3{font-size:14.5px;margin-bottom:10px}
+  .list{gap:9px}
+  .list li{gap:9px;font-size:11.5px;line-height:1.38}
+  .list .ic,.mc-list .ic{width:24px;height:24px;border-radius:6px}
+  .list .ic svg,.mc-list .ic svg{width:13px;height:13px}
+  .list span,.mc-list span{font-size:10.5px}
+  .info > p{display:none!important}
+  .mapcard img{max-height:140px;object-fit:cover}
+  .mapcard .in{padding:12px 14px;gap:10px}
+  .mapcard h3{font-size:14.5px;margin-bottom:3px}
+  .mapcard p{font-size:11px;line-height:1.4}
+  .mc-list{margin-top:10px;padding-top:10px;gap:8px}
+  .mc-list li{gap:9px;font-size:11px}
+  .mc-list b{font-size:11.5px}
+  .print-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:8px;border-top:1px solid #d9e2ec;font-size:10px;color:#4d4d4d}
+}
 </style>
 </head>
 <body>
@@ -289,6 +338,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 </header>
 
 <main id="main">
+<div class="print-header">
+  <div class="ph-brand">
+    <img src="un-emblem.svg" alt="United Nations">
+    <div>
+      <b>United Nations House, Abuja</b>
+      <small>Visitor Pre-Arrival Briefing Sheet · Plot 617/618 Diplomatic Drive, CBD</small>
+    </div>
+  </div>
+  <div class="ph-meta">
+    <b>Visitor Management System</b>
+    <span>Mon–Fri · 08:00–17:00 (Gate 1)</span><br>
+    <span>https://unhousengvms.com</span>
+  </div>
+</div>
 <section class="hero">
   <img class="wm" src="un-emblem.svg" alt="" aria-hidden="true">
   <div class="wrap hero-grid">
@@ -517,7 +580,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 </section>
 
 <!-- Resident UN Entities in UN House Abuja Ticker -->
-<section style="padding:36px 0;background:#ffffff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden">
+<section class="agencies-sec" style="padding:36px 0;background:#ffffff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden">
   <div class="wrap" style="padding:0 24px">
     <div style="text-align:center;margin-bottom:16px">
       <div style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Resident Agencies &amp; Entities · UN House Abuja</div>
@@ -562,6 +625,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
     @keyframes scrollLeft{from{transform:translateX(0)}to{transform:translateX(-100%)}}
   </style>
 </section>
+<div class="print-footer">
+  <span>United Nations Common Services · UN House Abuja · Plot 617/618 Diplomatic Drive, Abuja FCT</span>
+  <span>UNDSS Security Level 2 · All visits must be pre-registered by a UN staff host</span>
+</div>
 </main>
 
 <footer>
@@ -777,6 +844,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
     swapText('footer .wrap > .foot > div:nth-child(3) h4', 'Personnel');
     swapText('footer .wrap > .foot > div:nth-child(3) li a', ['Connexion personnel', 'Fonctionnement', 'Sécurité & vie privée', 'Explorer la démo']);
     swapText('.legal span:last-child', 'Usage autorisé uniquement · Tout accès est journalisé');
+    swapText('.ph-brand b', 'Maison des Nations Unies, Abuja');
+    swapText('.ph-brand small', 'Fiche de briefing pré-arrivée · Plot 617/618 Diplomatic Drive, CBD');
+    swapText('.ph-meta b', 'Système de gestion des visiteurs');
+    swapText('.print-footer span', [
+      'Services Communs des Nations Unies · Maison des NU Abuja · Plot 617/618 Diplomatic Drive, Abuja FCT',
+      'Niveau de sécurité UNDSS 2 · Toute visite doit être préenregistrée par un hôte NU'
+    ]);
   };
 
   document.querySelectorAll('[data-set-lang]').forEach(function(b){
