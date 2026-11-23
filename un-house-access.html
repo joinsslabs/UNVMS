@@ -2878,21 +2878,21 @@ function getPassColorMeta(colorKey){
     green: {
       key: "green",
       name: "Courier & Delivery",
-      passName: "Slate Pass",
+      passName: "Burgundy Pass",
       lanyardText: "DELIVERY",
       badgeCategory: "Courier & Delivery",
       scope: "Official correspondence & parcels. Mandatory Smiths Detection X-Ray screened at Station 1 gate intake.",
-      primary: "#475569",
-      headerBg: "linear-gradient(135deg, #64748b 0%, #334155 100%)",
-      lightBg: "#f8fafc",
-      border: "#cbd5e1",
-      pillBg: "#e2e8f0",
-      pillColor: "#334155",
-      lanyardBg: "#475569",
+      primary: "#9d174d",
+      headerBg: "linear-gradient(135deg, #be185d 0%, #831843 100%)",
+      lightBg: "#fdf2f8",
+      border: "#fbcfe8",
+      pillBg: "#fce7f3",
+      pillColor: "#831843",
+      lanyardBg: "#9d174d",
       tagPrefix: "D",
-      tagBg: "#e2e8f0",
-      tagColor: "#334155",
-      tagBorder: "#cbd5e1"
+      tagBg: "#fce7f3",
+      tagColor: "#831843",
+      tagBorder: "#fbcfe8"
     },
     teal: {
       key: "teal",
@@ -3205,7 +3205,7 @@ async function printTagSheet(){
   try{await loadScript(QRLIB)}catch(e){return toast("Could not load the QR code tool.")}
   const kindMeta = {
     V: { name: "General Visitor", lanyard: "VISITOR", color: "#0875df", bg: "#f0f7ff", border: "#bae6fd", scope: "ACCESS LIMITED STRICTLY TO APPROVED FLOOR, WING & CONFERENCE ROOM" },
-    D: { name: "Courier & Delivery", lanyard: "DELIVERY", color: "#475569", bg: "#f8fafc", border: "#cbd5e1", scope: "OFFICIAL CORRESPONDENCE & PARCELS · MANDATORY SMITHS DETECTION X-RAY SCREENED" },
+    D: { name: "Courier & Delivery", lanyard: "DELIVERY", color: "#9d174d", bg: "#fdf2f8", border: "#fbcfe8", scope: "OFFICIAL CORRESPONDENCE & PARCELS · MANDATORY SMITHS DETECTION X-RAY SCREENED" },
     C: { name: "Contractor", lanyard: "CONTRACTOR", color: "#d97706", bg: "#fffbeb", border: "#fde68a", scope: "FACILITIES & IT VENDORS · WORK-ORDER RESTRICTED WITH ESCORT BOUNDS" },
     P: { name: "Protocol Visitor", lanyard: "PROTOCOL", color: "#16a34a", bg: "#f0fdf4", border: "#bbf7d0", scope: "OFFICIAL DIPLOMATIC ENGAGEMENTS · DESIGNATED PROTOCOL ESCORT" }
   };
@@ -3742,9 +3742,9 @@ const VW_reports=()=>{
         <div style="font-size:11px;font-weight:700;color:#1e40af">General Visitors</div>
         <div style="font-size:10px;color:#64748b">${arr.length?Math.round((std.length/arr.length)*100):0}% share</div>
       </div>
-      <div style="background:#f8fafc;border:1px solid #cbd5e1;padding:10px;border-radius:8px;text-align:center">
-        <div style="font-size:18px;font-weight:800;color:#475569">${dels.length}</div>
-        <div style="font-size:11px;font-weight:700;color:#334155">Couriers &amp; Delivery</div>
+      <div style="background:#fdf2f8;border:1px solid #fbcfe8;padding:10px;border-radius:8px;text-align:center">
+        <div style="font-size:18px;font-weight:800;color:#9d174d">${dels.length}</div>
+        <div style="font-size:11px;font-weight:700;color:#831843">Couriers &amp; Delivery</div>
         <div style="font-size:10px;color:#64748b">${arr.length?Math.round((dels.length/arr.length)*100):0}% share · X-Ray scanned</div>
       </div>
       <div style="background:#f0fdfa;border:1px solid #99f6e4;padding:10px;border-radius:8px;text-align:center">
@@ -6964,16 +6964,16 @@ V.gate=()=>{
         <div class="small" style="color:#075985;margin-top:2px">Next: <b>${availV[0]||'Empty'}</b></div>
       </div>
 
-      <!-- Slate: Courier & Delivery -->
-      <div class="tag-card" role="button" tabindex="0" aria-label="Show delivery tags" onclick="tagRackOpen('delivery')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tagRackOpen('delivery')}" style="background:#f1f5f9;border:1.5px solid #cbd5e1;padding:12px 14px;border-radius:10px">
+      <!-- Burgundy: Courier & Delivery -->
+      <div class="tag-card" role="button" tabindex="0" aria-label="Show delivery tags" onclick="tagRackOpen('delivery')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tagRackOpen('delivery')}" style="background:#fdf2f8;border:1.5px solid #fbcfe8;padding:12px 14px;border-radius:10px">
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <span style="font-size:12px;font-weight:700;color:#334155">Courier [DELIVERY]</span>
-          <span style="font-size:9.5px;font-weight:800;background:#475569;color:#fff;padding:1px 6px;border-radius:4px">SLATE</span>
+          <span style="font-size:12px;font-weight:700;color:#831843">Courier [DELIVERY]</span>
+          <span style="font-size:9.5px;font-weight:800;background:#9d174d;color:#fff;padding:1px 6px;border-radius:4px">BURGUNDY</span>
         </div>
-        <div style="font-size:22px;font-weight:800;color:#334155;margin-top:4px">
-          ${availD.length} <span style="font-size:11px;font-weight:500;color:#334155">ready</span>
+        <div style="font-size:22px;font-weight:800;color:#831843;margin-top:4px">
+          ${availD.length} <span style="font-size:11px;font-weight:500;color:#831843">ready</span>
         </div>
-        <div class="small" style="color:#334155;margin-top:2px">Next: <b>${availD[0]||'Empty'}</b></div>
+        <div class="small" style="color:#831843;margin-top:2px">Next: <b>${availD[0]||'Empty'}</b></div>
       </div>
 
       <!-- Amber: Contractor -->
@@ -7095,7 +7095,7 @@ V.gate=()=>{
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;max-height:120px;overflow-y:auto;padding:6px;background:var(--surface);border:1px dashed var(--line);border-radius:8px">
         ${availV.slice(0,25).map(t=>`<button class="btn mono tag-chip-btn" data-remove-tag="${esc(t)}" title="Click to remove tag ${esc(t)} from tray" style="font-size:11px;background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:6px;border:1px solid #bae6fd;cursor:pointer;height:24px;line-height:22px">${esc(t)} &times;</button>`).join("")}
-        ${availD.slice(0,15).map(t=>`<button class="btn mono tag-chip-btn" data-remove-tag="${esc(t)}" title="Click to remove tag ${esc(t)} from tray" style="font-size:11px;background:#e2e8f0;color:#334155;padding:2px 8px;border-radius:6px;border:1px solid #cbd5e1;cursor:pointer;height:24px;line-height:22px">${esc(t)} &times;</button>`).join("")}
+        ${availD.slice(0,15).map(t=>`<button class="btn mono tag-chip-btn" data-remove-tag="${esc(t)}" title="Click to remove tag ${esc(t)} from tray" style="font-size:11px;background:#fce7f3;color:#831843;padding:2px 8px;border-radius:6px;border:1px solid #fbcfe8;cursor:pointer;height:24px;line-height:22px">${esc(t)} &times;</button>`).join("")}
         ${availC.slice(0,15).map(t=>`<button class="btn mono tag-chip-btn" data-remove-tag="${esc(t)}" title="Click to remove tag ${esc(t)} from tray" style="font-size:11px;background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:6px;border:1px solid #fde68a;cursor:pointer;height:24px;line-height:22px">${esc(t)} &times;</button>`).join("")}
         ${availP.slice(0,12).map(t=>`<button class="btn mono tag-chip-btn" data-remove-tag="${esc(t)}" title="Click to remove tag ${esc(t)} from tray" style="font-size:11px;background:#dcfce7;color:#166534;padding:2px 8px;border-radius:6px;border:1px solid #bbf7d0;cursor:pointer;height:24px;line-height:22px">${esc(t)} &times;</button>`).join("")}
         ${!availV.length && !availD.length && !availC.length && !availP.length ? `<span class="small" style="color:var(--warn);padding:4px">Tray is currently empty. Click "Standard Preset" or feed a range above to populate available tags.</span>` : ""}
