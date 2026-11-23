@@ -1377,24 +1377,89 @@ async function ensureStaff(u){
 function sessionStorageGet(k){try{return localStorage.getItem(k)||sessionStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
-/* Passwordless: finish sign-in when the page is opened from the emailed link. */
+/* Passwordless: finish sign-in seamlessly when the page is opened from the emailed link. */
 async function finishEmailLink(){
   const a=firebase.auth(); if(!a.isSignInWithEmailLink(location.href)) return false;
-  // Sign-in links are finished on the login page, which handles every case (same device, other device, already signed in, used link).
-  if(!location.search.includes("inline_login")){ location.replace("/login"+location.search); return true; }
-  let email=sessionStorageGet("linkEmail");
-  if(!email){ showLinkConfirm(); return true; }
-  try{ await a.signInWithEmailLink(email,location.href); lsDel("linkEmail"); history.replaceState(null,"",location.pathname); }
-  catch(e){ history.replaceState(null,"",location.pathname); showLogin("in", e.code==="auth/invalid-action-code"?"That sign-in link has expired or was already used. Send a new one.":authMsg(e)); }
+  
+  // Show clean UN security authentication overlay
+  showAuthOverlay("Verifying Security Credentials…", "Authenticating your official session and initializing UN House VMS…");
+
+  const QS=new URLSearchParams(location.search);
+  let email = QS.get("auth_email") || QS.get("email") || sessionStorageGet("linkEmail") || sessionStorageGet("emailForSignIn");
+  
+  if(!email){
+    hideAuthOverlay();
+    showLinkConfirm();
+    return true;
+  }
+
+  try{
+    await a.signInWithEmailLink(email, location.href);
+    lsDel("linkEmail");
+    lsDel("emailForSignIn");
+    try { sessionStorage.removeItem("emailForSignIn"); } catch(e) {}
+    // Clean URL without auth query parameters
+    const cleanUrl = location.pathname + (location.hash || "");
+    history.replaceState(null, "", cleanUrl);
+    showAuthOverlay("Credentials Verified", "Welcome back. Loading operations dashboard…");
+  } catch(e){
+    hideAuthOverlay();
+    const cleanUrl = location.pathname + (location.hash || "");
+    history.replaceState(null, "", cleanUrl);
+    if(e.code === "auth/invalid-action-code" || e.code === "auth/expired-action-code"){
+      showLogin("in", "That sign-in link has expired or was already used. Please request a fresh link below.");
+    } else {
+      showLogin("in", authMsg(e));
+    }
+  }
   return true;
 }
+
+function showAuthOverlay(title, msg){
+  let el = document.getElementById("un_auth_overlay");
+  if(!el){
+    el = document.createElement("div");
+    el.id = "un_auth_overlay";
+    el.style.cssText = "position:fixed;inset:0;z-index:99999;background:linear-gradient(145deg,#061a3a 0%,#0a2a5c 60%,#082552 100%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Inter,system-ui,sans-serif;color:#ffffff";
+    document.body.appendChild(el);
+  }
+  el.style.display = "flex";
+  el.innerHTML = `
+    <div style="max-width:440px;width:100%;text-align:center;padding:36px 28px;background:rgba(255,255,255,0.05);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.15);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,0.4)">
+      <img src="un-emblem.svg" alt="United Nations" style="height:56px;margin:0 auto 16px;display:block">
+      <div style="font-size:12px;font-weight:750;letter-spacing:.08em;color:#38bdf8;text-transform:uppercase;margin-bottom:8px">UN House Abuja · Security Authentication</div>
+      <div style="width:42px;height:42px;border:3px solid rgba(56,189,248,0.25);border-top-color:#38bdf8;border-radius:50%;margin:16px auto;animation:spin 0.8s linear infinite"></div>
+      <h2 style="font-size:19px;font-weight:700;margin:0 0 6px;color:#ffffff">${esc(title||"Authenticating…")}</h2>
+      <p style="font-size:13.5px;color:#94a3b8;line-height:1.5;margin:0">${esc(msg||"Please wait a moment…")}</p>
+    </div>
+    <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+  `;
+}
+
+function hideAuthOverlay(){
+  const el = document.getElementById("un_auth_overlay");
+  if(el){ el.style.display = "none"; }
+}
+
 function showLinkConfirm(){
   $("#nav").innerHTML="";
   $("#main").innerHTML=`<div class="panel" style="max-width:420px;width:100%;margin:20px auto"><h1>Confirm your email</h1>
   <p class="sub">You opened the sign-in link on a different device or browser. Enter the email it was sent to.</p>
   <form id="lc" style="display:flex;flex-direction:column;gap:12px;margin-top:14px"><div class="f"><label for="lc_email">Email</label><input id="lc_email" type="email" required autocomplete="username"></div>
   <div id="l_err" class="small" style="color:var(--bad)"></div><div class="acts"><button class="btn pri" type="submit">Sign in</button></div></form></div>`;
-  $("#lc").onsubmit=async e=>{e.preventDefault();try{await firebase.auth().signInWithEmailLink($("#lc_email").value.trim(),location.href);history.replaceState(null,"",location.pathname)}catch(x){$("#l_err").textContent=x.code==="auth/invalid-action-code"?"That link has expired or was already used. Go back and send a new one.":authMsg(x)}};
+  $("#lc").onsubmit=async e=>{
+    e.preventDefault();
+    const em = $("#lc_email").value.trim();
+    showAuthOverlay("Verifying Security Credentials…", "Confirming credentials for " + em + "…");
+    try{
+      await firebase.auth().signInWithEmailLink(em, location.href);
+      history.replaceState(null,"",location.pathname);
+      showAuthOverlay("Authenticated", "Opening dashboard…");
+    }catch(x){
+      hideAuthOverlay();
+      $("#l_err").textContent=x.code==="auth/invalid-action-code"?"That link has expired or was already used. Go back and send a new one.":authMsg(x);
+    }
+  };
 }
 function startData(){
   // Watch my own staff record so role changes apply at once.
@@ -1515,8 +1580,23 @@ function showLogin(_m,msg){
 
   $("#ml").onsubmit=async e=>{e.preventDefault();const em=$("#ml_email").value.trim(),nm=$("#ml_name")?$("#ml_name").value.trim():"";
     $("#l_err").textContent="";if(!isAllowedEmail(em)){$("#l_err").textContent="Please use your official UN email address (e.g. @un.org, @undp.org).";return;}$("#ml_go").setAttribute("disabled","");
-    try{await firebase.auth().sendSignInLinkToEmail(em,{url:location.origin+location.pathname,handleCodeInApp:true});
-      lsSet("linkEmail",em); if(nm) lsSet("pendingName",nm);
+    try{
+      await firebase.auth().sendSignInLinkToEmail(em,{
+        url: location.origin + "/app?auth_email=" + encodeURIComponent(em),
+        handleCodeInApp: true
+      });
+      lsSet("linkEmail",em);
+      try{
+        localStorage.setItem("emailForSignIn",em);
+        sessionStorage.setItem("emailForSignIn",em);
+      }catch(e){}
+      if(nm) {
+        lsSet("pendingName",nm);
+        try{
+          localStorage.setItem("pendingName",nm);
+          sessionStorage.setItem("pendingName",nm);
+        }catch(e){}
+      }
       $("#main").innerHTML=`<div style="max-width:460px;width:100%;margin:30px auto;border-radius:16px;box-shadow:0 16px 40px -10px rgba(15,23,42,0.16);overflow:hidden;border:1px solid #cbd5e1;background:var(--surface)">
         <div style="background:linear-gradient(135deg,#0f1a30 0%,#172542 100%);padding:22px 20px;text-align:center;border-bottom:3px solid #0284c7;color:#fff">
           <img src="un-emblem.svg" alt="United Nations" style="height:46px;width:auto;margin:0 auto 8px;display:block">

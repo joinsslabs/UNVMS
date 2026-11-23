@@ -292,12 +292,16 @@ html.linking #login_title,html.linking #login_sub,html.linking #form_ml,html.lin
     document.getElementById('link_confirm').style.display = 'none';
     document.getElementById('link_spinner').style.display = 'block';
     document.getElementById('link_title').textContent = 'Signing you in…';
-    document.getElementById('link_sub').textContent = 'Verifying your secure link. You will be taken to the VMS portal in a moment.';
+    document.getElementById('link_sub').textContent = 'Verifying your secure credentials. Opening the VMS portal…';
     auth.signInWithEmailLink(email, location.href)
       .then(function(){
-        try { window.localStorage.removeItem('emailForSignIn'); } catch (e) {}
-        document.getElementById('link_title').textContent = 'Signed in';
-        document.getElementById('link_sub').textContent = 'Opening the VMS portal…';
+        try {
+          window.localStorage.removeItem('emailForSignIn');
+          window.sessionStorage.removeItem('emailForSignIn');
+          window.sessionStorage.removeItem('linkEmail');
+        } catch (e) {}
+        document.getElementById('link_title').textContent = 'Authenticated';
+        document.getElementById('link_sub').textContent = 'Welcome back. Loading operations dashboard…';
         goToPortal();
       })
       .catch(function(err){ linkFailed(linkErrorText(err)); });
@@ -319,8 +323,16 @@ html.linking #login_title,html.linking #login_sub,html.linking #form_ml,html.lin
     if (!auth.isSignInWithEmailLink(location.href)) {
       linkFailed(linkErrorText({ code: 'auth/invalid-action-code' }));
     } else {
-      var savedEmail = null;
-      try { savedEmail = window.localStorage.getItem('emailForSignIn') || window.sessionStorage.getItem('linkEmail'); } catch (e) {}
+      var urlParams = new URLSearchParams(location.search);
+      var paramEmail = urlParams.get('auth_email') || urlParams.get('email');
+      var savedEmail = paramEmail;
+      if (!savedEmail) {
+        try {
+          savedEmail = window.localStorage.getItem('emailForSignIn') ||
+                       window.sessionStorage.getItem('emailForSignIn') ||
+                       window.sessionStorage.getItem('linkEmail');
+        } catch (e) {}
+      }
       if (savedEmail) {
         completeLink(savedEmail);
       } else {
@@ -399,14 +411,23 @@ html.linking #login_title,html.linking #login_sub,html.linking #form_ml,html.lin
     }
 
     var actionCodeSettings = {
-      url: location.origin + '/login',
+      url: location.origin + '/app?auth_email=' + encodeURIComponent(email),
       handleCodeInApp: true
     };
 
     auth.sendSignInLinkToEmail(email, actionCodeSettings)
       .then(function(){
-        window.localStorage.setItem('emailForSignIn', email);
-        if (name) window.localStorage.setItem('pendingName', name);
+        try {
+          window.localStorage.setItem('emailForSignIn', email);
+          window.sessionStorage.setItem('emailForSignIn', email);
+          window.sessionStorage.setItem('linkEmail', email);
+        } catch (e) {}
+        if (name) {
+          try {
+            window.localStorage.setItem('pendingName', name);
+            window.sessionStorage.setItem('pendingName', name);
+          } catch (e) {}
+        }
         formMl.innerHTML = '<div class="form-message ok" style="text-align:left;line-height:1.5">' +
           '<div style="font-size:15px;font-weight:700;margin-bottom:4px">✉️ Check your inbox!</div>' +
           'A secure one-time authentication link has been dispatched to <b>' + email + '</b>.<br>' +
