@@ -2721,21 +2721,21 @@ function getPassColorMeta(colorKey){
     green: {
       key: "green",
       name: "Courier & Delivery",
-      passName: "Grey Pass",
+      passName: "Emerald Pass",
       lanyardText: "DELIVERY",
       badgeCategory: "Courier & Delivery",
       scope: "Official correspondence & parcels. X-Ray screened at gate intake before recipient handover.",
-      primary: "#475569",
-      headerBg: "linear-gradient(135deg, #64748b 0%, #334155 100%)",
-      lightBg: "#f8fafc",
-      border: "#cbd5e1",
-      pillBg: "#f1f5f9",
-      pillColor: "#334155",
-      lanyardBg: "#475569",
+      primary: "#059669",
+      headerBg: "linear-gradient(135deg, #10b981 0%, #047857 100%)",
+      lightBg: "#ecfdf5",
+      border: "#a7f3d0",
+      pillBg: "#d1fae5",
+      pillColor: "#065f46",
+      lanyardBg: "#059669",
       tagPrefix: "D",
-      tagBg: "#f1f5f9",
-      tagColor: "#334155",
-      tagBorder: "#cbd5e1"
+      tagBg: "#d1fae5",
+      tagColor: "#065f46",
+      tagBorder: "#a7f3d0"
     },
     teal: {
       key: "teal",
@@ -6565,16 +6565,16 @@ V.gate=()=>{
         <div class="small" style="color:#075985;margin-top:2px">Next: <b>${availV[0]||'Empty'}</b></div>
       </div>
 
-      <!-- Grey: Courier & Delivery -->
-      <div class="tag-card" role="button" tabindex="0" aria-label="Show delivery tags" onclick="tagRackOpen('delivery')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tagRackOpen('delivery')}" style="background:#f8fafc;border:1.5px solid #cbd5e1;padding:12px 14px;border-radius:10px">
+      <!-- Emerald Green: Courier & Delivery -->
+      <div class="tag-card" role="button" tabindex="0" aria-label="Show delivery tags" onclick="tagRackOpen('delivery')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tagRackOpen('delivery')}" style="background:#ecfdf5;border:1.5px solid #a7f3d0;padding:12px 14px;border-radius:10px">
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <span style="font-size:12px;font-weight:700;color:#334155">Courier [DELIVERY]</span>
-          <span style="font-size:9.5px;font-weight:800;background:#475569;color:#fff;padding:1px 6px;border-radius:4px">GREY</span>
+          <span style="font-size:12px;font-weight:700;color:#065f46">Courier [DELIVERY]</span>
+          <span style="font-size:9.5px;font-weight:800;background:#059669;color:#fff;padding:1px 6px;border-radius:4px">EMERALD</span>
         </div>
-        <div style="font-size:22px;font-weight:800;color:#334155;margin-top:4px">
-          ${availD.length} <span style="font-size:11px;font-weight:500;color:#334155">ready</span>
+        <div style="font-size:22px;font-weight:800;color:#065f46;margin-top:4px">
+          ${availD.length} <span style="font-size:11px;font-weight:500;color:#065f46">ready</span>
         </div>
-        <div class="small" style="color:#334155;margin-top:2px">Next: <b>${availD[0]||'Empty'}</b></div>
+        <div class="small" style="color:#065f46;margin-top:2px">Next: <b>${availD[0]||'Empty'}</b></div>
       </div>
 
       <!-- Amber: Contractor -->
@@ -6696,7 +6696,7 @@ V.gate=()=>{
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;max-height:120px;overflow-y:auto;padding:6px;background:var(--surface);border:1px dashed var(--line);border-radius:8px">
         ${availV.slice(0,25).map(t=>`<button class="btn mono tag-chip-btn" data-remove-tag="${esc(t)}" title="Click to remove tag ${esc(t)} from tray" style="font-size:11px;background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:6px;border:1px solid #bae6fd;cursor:pointer;height:24px;line-height:22px">${esc(t)} &times;</button>`).join("")}
-        ${availD.slice(0,15).map(t=>`<button class="btn mono tag-chip-btn" data-remove-tag="${esc(t)}" title="Click to remove tag ${esc(t)} from tray" style="font-size:11px;background:#dcfce7;color:#166534;padding:2px 8px;border-radius:6px;border:1px solid #bbf7d0;cursor:pointer;height:24px;line-height:22px">${esc(t)} &times;</button>`).join("")}
+        ${availD.slice(0,15).map(t=>`<button class="btn mono tag-chip-btn" data-remove-tag="${esc(t)}" title="Click to remove tag ${esc(t)} from tray" style="font-size:11px;background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:6px;border:1px solid #a7f3d0;cursor:pointer;height:24px;line-height:22px">${esc(t)} &times;</button>`).join("")}
         ${availC.slice(0,15).map(t=>`<button class="btn mono tag-chip-btn" data-remove-tag="${esc(t)}" title="Click to remove tag ${esc(t)} from tray" style="font-size:11px;background:#ccfbf1;color:#0f766e;padding:2px 8px;border-radius:6px;border:1px solid #99f6e4;cursor:pointer;height:24px;line-height:22px">${esc(t)} &times;</button>`).join("")}
         ${availP.slice(0,12).map(t=>`<button class="btn mono tag-chip-btn" data-remove-tag="${esc(t)}" title="Click to remove tag ${esc(t)} from tray" style="font-size:11px;background:#f3e8ff;color:#6b21a8;padding:2px 8px;border-radius:6px;border:1px solid #e9d5ff;cursor:pointer;height:24px;line-height:22px">${esc(t)} &times;</button>`).join("")}
         ${!availV.length && !availD.length && !availC.length && !availP.length ? `<span class="small" style="color:var(--warn);padding:4px">Tray is currently empty. Click "Standard Preset" or feed a range above to populate available tags.</span>` : ""}
