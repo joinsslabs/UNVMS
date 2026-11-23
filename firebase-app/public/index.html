@@ -138,22 +138,19 @@ section{padding:92px 0}
 .list span{color:var(--muted);font-size:13.5px}
 .rules-link{background:#f0f9ff;color:var(--blue);border:1.5px solid #bae6fd;box-shadow:none}
 .rules-link:hover{background:#e0f2fe;border-color:#7dd3fc}
-.pass-lookup-card{margin-top:22px;background:linear-gradient(180deg,#f8fafc 0%,#f0f7ff 100%);border:1.5px solid #dbeafe;border-radius:16px;padding:18px;box-shadow:0 10px 24px -16px rgba(11,107,203,.25)}
-.plc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.plc-head-left{display:flex;align-items:center;gap:11px}
-.plc-icon{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0ea5e9,#0b6bcb);color:#fff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 6px 14px -6px rgba(11,107,203,.55)}
-.plc-icon svg{width:19px;height:19px}
-.plc-head h4{margin:0;font-size:15.5px;font-weight:800;color:var(--navy)}
-.plc-head p{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
-.plc-lock{background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0}
-.plc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-@media (max-width:560px){.plc-grid{grid-template-columns:1fr}}
-.plc-field label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#475569;margin-bottom:5px}
-.plc-input-wrap{position:relative}
+.pass-lookup-card{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.plc-head-left{display:flex;align-items:center;gap:13px;min-width:240px;flex:1}
+.plc-icon{width:40px;height:40px;border-radius:11px;background:#e0f2fe;color:var(--blue);display:grid;place-items:center;flex-shrink:0}
+.plc-icon svg{width:20px;height:20px}
+.plc-head-left h4{margin:0;font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+.plc-head-left p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+.plc-form{display:flex;align-items:center;gap:10px;flex:1.4;min-width:320px;flex-wrap:wrap}
+.plc-input-wrap{position:relative;flex:1;min-width:170px}
 .plc-input-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#64748b;pointer-events:none}
-.plc-input-wrap input{width:100%;height:42px;padding:0 12px 0 36px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-size:13px;font-family:inherit;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
-.plc-input-wrap input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(11,107,203,.12)}
-.plc-btn{margin-top:12px;width:100%;height:44px;border-radius:11px;justify-content:center;font-size:13.5px;font-weight:700}
+.plc-input-wrap input{width:100%;height:42px;padding:0 12px 0 36px;border:1px solid #cbd5e1;border-radius:11px;background:#f8fafc;font-size:13px;font-family:inherit;color:var(--ink);outline:none;transition:border-color .15s,background .15s,box-shadow .15s}
+.plc-input-wrap input:focus{background:#fff;border-color:var(--blue);box-shadow:0 0 0 3px rgba(11,107,203,.12)}
+.plc-btn{height:42px;padding:0 18px;border-radius:11px;justify-content:center;font-size:13.5px;font-weight:700;white-space:nowrap;flex-shrink:0}
+@media (max-width:720px){.plc-form,.plc-input-wrap,.plc-btn{width:100%;flex:none}}
 .mapcard{border-radius:22px;overflow:hidden;position:relative;color:var(--ink);display:flex;flex-direction:column;background:#fff;border:1px solid var(--line)}
 .mapcard img{width:100%;height:auto;display:block;object-fit:contain;border-bottom:1px solid var(--line)}
 .mapcard .in{padding:26px 28px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
@@ -387,44 +384,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
         </ul>
         <p style="margin:22px 0 0"><a class="pill rules-link pill-sm" href="app.html?rules">Read the visitor rules
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-
-        <!-- Self-Service Live Pass Lookup -->
-        <div class="pass-lookup-card">
-          <div class="plc-head">
-            <div class="plc-head-left">
-              <div class="plc-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              </div>
-              <div>
-                <h4>Check your Pass Status</h4>
-                <p>Enter your visitor reference (or pass code) and registered email to verify your clearance.</p>
-              </div>
-            </div>
-            <span class="plc-lock">🔒 Email Protected</span>
-          </div>
-          <form id="passLookupForm" onsubmit="event.preventDefault();lookupPass();">
-            <div class="plc-grid">
-              <div class="plc-field">
-                <label for="lookupInput">Pass Reference / Code</label>
-                <div class="plc-input-wrap">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 13h10"/></svg>
-                  <input id="lookupInput" type="text" placeholder="e.g. UNH-261123-5B48" required autocomplete="off">
-                </div>
-              </div>
-              <div class="plc-field">
-                <label for="lookupEmail">Registered Email</label>
-                <div class="plc-input-wrap">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg>
-                  <input id="lookupEmail" type="email" placeholder="name@organization.org" required autocomplete="email">
-                </div>
-              </div>
-            </div>
-            <button class="pill pill-pri plc-btn" type="submit">Verify &amp; Check Pass
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-          </form>
-          <div id="lookupMsg" style="font-size:12px;margin-top:8px;display:none"></div>
-        </div>
       </div>
 
       <div class="mapcard reveal">
@@ -450,6 +409,33 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Self-Service Live Pass Lookup -->
+    <div class="pass-lookup-card reveal">
+      <div class="plc-head-left">
+        <div class="plc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <h4>Check your pass status</h4>
+          <p>Enter your visitor reference and registered email to view your clearance.</p>
+        </div>
+      </div>
+      <form id="passLookupForm" class="plc-form" onsubmit="event.preventDefault();lookupPass();">
+        <div class="plc-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 13h10"/></svg>
+          <input id="lookupInput" type="text" aria-label="Pass reference or code" placeholder="Pass ref (e.g. UNH-261123-5B48)" required autocomplete="off">
+        </div>
+        <div class="plc-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg>
+          <input id="lookupEmail" type="email" aria-label="Registered email address" placeholder="Registered email address" required autocomplete="email">
+        </div>
+        <button class="pill pill-pri plc-btn" type="submit">Check pass
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+      <div id="lookupMsg" style="width:100%;font-size:12px;margin-top:-8px;display:none"></div>
     </div>
   </div>
 </section>
