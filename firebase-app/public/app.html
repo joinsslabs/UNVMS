@@ -7493,20 +7493,36 @@ V.vip=()=>{
     v.status==="approved"?B(v.id,"vipadmit","VIP Auto Check-in","pri"):["arrived","in"].includes(v.status)?(B(v.id,"checkout","Record VIP exit (Optional)") + `<a class="btn" href="https://wa.me/?text=${encodeURIComponent("⭐ UN HOUSE VIP PROTOCOL ALERT:\n\nOfficial Delegation *"+v.name+"* ("+(v.org||"Diplomatic Mission")+") has arrived at Station 4 VIP Canopy"+(v.vehicle?" (Motorcade: "+v.vehicle+")":"")+".\nHost: *"+v.host+"* ("+v.agency+").\nProtocol Officer & Host please receive guest at Station 3 Lobby.")}" target="_blank" rel="noopener" style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px">💬 Alert Protocol</a>`):v.status==="pending"?`<span class="pill p-pending">Not yet approved. Do not admit.</span>`:""}${passBtn(v)}</div></div>`).join(""):`<div class="panel empty">No VIP guests expected.</div>`}</div>`;
 };
 function regForm(walkin){
-  return `<form id="reg"><div class="fields">
-   <div style="grid-column:1/-1" id="r_prev"></div>
-   <div class="f"><label for="r_name">Full name</label><input id="r_name" required></div>
-   <div class="f"><label for="r_org">Organisation</label><input id="r_org"></div>
-   <div class="f"><label for="r_vemail">Visitor email (for their digital pass)</label><input id="r_vemail" type="email"></div>
-   <div class="f"><label for="r_phone">Phone</label><input id="r_phone" inputmode="tel"></div>
-   <div class="f"><label for="r_type">Visitor type</label><select id="r_type">
-     <option value="visitor">Visitor (Meeting / Delegation / Guest)</option>
-     <option value="delivery">📦 Courier / Mail &amp; Package Delivery (Unscheduled)</option>
-     <option value="vip">VIP Delegation</option>
-     <option value="contractor">Contractor &amp; Facilities Staff</option>
-   </select></div>
+  return `<form id="reg">
+  <style>
+    .reg-sec{margin-bottom:20px}
+    .reg-sec-title{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0369a1;display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:6px;border-bottom:1.5px solid #e0f2fe}
+    .reg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .reg-grid .full{grid-column:1/-1}
+    @media(max-width:700px){.reg-grid{grid-template-columns:1fr}}
+  </style>
+  <div class="fields" style="display:block">
+   <div id="r_prev"></div>
+
+   <!-- SECTION 1: VISITOR INFORMATION -->
+   <div class="reg-sec">
+     <div class="reg-sec-title"><span>👤</span> 1. Visitor Details</div>
+     <div class="reg-grid">
+       <div class="f"><label for="r_name">Visitor Full Name *</label><input id="r_name" placeholder="e.g. Dr. Amina Bello" required></div>
+       <div class="f"><label for="r_org">Organisation / Ministry / Company</label><input id="r_org" placeholder="e.g. ECOWAS Commission / FMOH"></div>
+       <div class="f"><label for="r_vemail">Visitor Email (Receives Digital Access Pass)</label><input id="r_vemail" type="email" placeholder="visitor@example.org"></div>
+       <div class="f"><label for="r_phone">Visitor Mobile Phone / WhatsApp</label><input id="r_phone" inputmode="tel" placeholder="+234 803 000 0000"></div>
+       <div class="f full"><label for="r_type">Visitor Classification</label><select id="r_type">
+         <option value="visitor">Visitor (Official Meeting / Delegation / Guest)</option>
+         <option value="delivery">📦 Courier / Mail &amp; Package Delivery (Unscheduled)</option>
+         <option value="vip">⭐ VIP Delegation (Ambassadorial / Ministerial)</option>
+         <option value="contractor">🩵 Contractor &amp; Facilities Maintenance Staff</option>
+       </select></div>
+     </div>
+   </div>
+
    <!-- Mandatory Mail / Package Security Screening Box -->
-   <div id="f_mail_screening" style="grid-column:1/-1;background:#f0fdf4;border:1.5px solid #86efac;padding:14px 16px;border-radius:10px;margin-top:6px;display:none">
+   <div id="f_mail_screening" style="background:#f0fdf4;border:1.5px solid #86efac;padding:14px 16px;border-radius:10px;margin-bottom:18px;display:none">
      <div style="display:flex;align-items:center;gap:8px;font-weight:750;color:#166534;font-size:13.5px">
        📦 Mandatory Inward Mail / Package Security Screening (Station 1)
      </div>
@@ -7524,25 +7540,42 @@ function regForm(walkin){
        <input id="r_mail_details" placeholder="e.g. 1 sealed envelope / DHL Express carton for UN Registry" style="background:#fff">
      </div>
    </div>
-   <div class="f"><label for="r_host">Host (UN Staff Member)</label><input id="r_host" required list="hostStaffList" placeholder="e.g. Dr. K. Ibrahim, S. Garba"></div>
-   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-     <div class="f"><label for="r_host_phone">Host Mobile / WhatsApp *</label><input id="r_host_phone" type="tel" placeholder="e.g. +234 803 555 0192"></div>
-     <div class="f"><label for="r_host_ext">Host Desk Intercom (Ext.)</label><input id="r_host_ext" placeholder="e.g. 2101 or 5100"></div>
+
+   <!-- SECTION 2: HOSTING OFFICER & AGENCY -->
+   <div class="reg-sec">
+     <div class="reg-sec-title"><span>🏢</span> 2. Hosting Staff Officer &amp; Destination</div>
+     <div class="reg-grid">
+       <div class="f"><label for="r_host">Host Staff Officer *</label><input id="r_host" required list="hostStaffList" placeholder="e.g. Dr. K. Ibrahim"></div>
+       <div class="f"><label for="r_agency">Host UN Agency *</label><select id="r_agency">${AGENCIES.map(a=>`<option>${esc(a)}</option>`).join("")}</select></div>
+       <div class="f"><label for="r_host_phone">Host Mobile / WhatsApp *</label><input id="r_host_phone" type="tel" placeholder="+234 803 555 0192"></div>
+       <div class="f"><label for="r_host_ext">Host Desk Intercom (Ext.)</label><input id="r_host_ext" placeholder="e.g. 2101 or 5100"></div>
+       <div class="f"><label for="r_hostEmail">Host Work Email (Arrival Alerts)</label><input id="r_hostEmail" type="email" value="${esc(fb&&me&&me.role==="host"?me.email:"")}" placeholder="name@agency.org"></div>
+       <div class="f"><label for="r_backup">Backup Colleague / Delegate (Optional)</label><input id="r_backup" placeholder="e.g. A. Lawal (Ext. 2040)"></div>
+       <div class="f"><label for="r_building">Destination Building</label><select id="r_building">${BUILDINGS.map(a=>`<option>${esc(a)}</option>`).join("")}</select></div>
+       <div class="f"><label for="r_room">Meeting Room / Office #</label><input id="r_room" placeholder="e.g. Conference Room B"></div>
+     </div>
    </div>
-   <div class="f"><label for="r_hostEmail">Host Work Email (for arrival alerts)</label><input id="r_hostEmail" type="email" value="${esc(fb&&me&&me.role==="host"?me.email:"")}"></div>
-   <div class="f"><label for="r_backup">Backup contact / delegate (optional)</label><input id="r_backup" placeholder="e.g. A. Lawal (Ext. 204)"></div>
-   <div class="f"><label for="r_agency">Host agency</label><select id="r_agency">${AGENCIES.map(a=>`<option>${esc(a)}</option>`).join("")}</select></div>
-   <div class="f"><label for="r_building">Building</label><select id="r_building">${BUILDINGS.map(a=>`<option>${esc(a)}</option>`).join("")}</select></div>
-   <div class="f"><label for="r_when">Expected arrival (08:00–17:00)</label><input id="r_when" type="datetime-local" value="${fmtLocalDT()}"></div>
-   <div class="f"><label for="r_to">Contractor access until</label><input id="r_to" type="date"></div>
-   <div class="f"><label for="r_group">Group / delegation (optional)</label><input id="r_group"></div>
-   <div class="f"><label for="r_room">Meeting room (optional)</label><input id="r_room" placeholder="e.g. Conference Room B"></div>
-   <div class="f" id="f_r_vehicle" style="display:none"><label for="r_vehicle">VIP Diplomatic Motorcade Plate (VIP Exception Only)</label><input id="r_vehicle" placeholder="e.g. CD-29-01 (Only VIPs permitted to drive into compound)"></div>
-   <div class="f"><label for="r_purpose">Purpose of visit</label><input id="r_purpose"></div>
-   <div class="f" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:8px"><input id="r_restricted" type="checkbox" style="width:auto"><label for="r_restricted" style="margin:0">Needs access to a restricted area</label></div>
-   <div class="f" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:8px"><input id="r_escort" type="checkbox" style="width:auto"><label for="r_escort" style="margin:0">Requires staff escort while inside</label></div>
-   <div class="f" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:8px"><input id="r_agree" type="checkbox" style="width:auto"><label for="r_agree" style="margin:0">The visitor has been briefed on the <a href="?rules" target="_blank" rel="noopener">visitor rules and privacy notice</a></label></div>
-   ${walkin?`<div class="f" style="grid-column:1/-1;background:#fffbeb;border:1.5px solid #fde68a;padding:14px;border-radius:10px;margin-top:6px">
+
+   <!-- SECTION 3: VISIT SCHEDULE & PURPOSE -->
+   <div class="reg-sec">
+     <div class="reg-sec-title"><span>📅</span> 3. Schedule, Purpose &amp; Security Protocols</div>
+     <div class="reg-grid">
+       <div class="f"><label for="r_when">Expected Arrival Window (08:00–17:00)</label><input id="r_when" type="datetime-local" value="${fmtLocalDT()}"></div>
+       <div class="f"><label for="r_to">Contractor Pass Valid Until</label><input id="r_to" type="date"></div>
+       <div class="f full"><label for="r_purpose">Purpose of Official Visit *</label><input id="r_purpose" placeholder="e.g. Joint Agency Coordination Meeting on Health Systems" required></div>
+       <div class="f full"><label for="r_group">Delegation / Working Group Name (Optional)</label><input id="r_group" placeholder="e.g. ECOWAS Health Technical Team"></div>
+       <div class="f full" id="f_r_vehicle" style="display:none"><label for="r_vehicle">VIP Diplomatic Motorcade Plate (VIP Protocol Exception)</label><input id="r_vehicle" placeholder="e.g. CD-29-01 (Only diplomatic vehicles admitted)"></div>
+     </div>
+   </div>
+
+   <!-- SECTION 4: SECURITY CLEARANCES & CONFIRMATION -->
+   <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px">
+     <div style="display:flex;align-items:center;gap:8px"><input id="r_restricted" type="checkbox" style="width:auto"><label for="r_restricted" style="margin:0;font-size:13px;font-weight:600;color:#334155">Requires access to restricted facility / server room</label></div>
+     <div style="display:flex;align-items:center;gap:8px"><input id="r_escort" type="checkbox" style="width:auto"><label for="r_escort" style="margin:0;font-size:13px;font-weight:600;color:#334155">Requires designated staff escort while inside compound</label></div>
+     <div style="display:flex;align-items:center;gap:8px"><input id="r_agree" type="checkbox" style="width:auto" required><label for="r_agree" style="margin:0;font-size:13px;font-weight:700;color:#0f172a">The visitor has been briefed on the <a href="?rules" target="_blank" rel="noopener" style="color:#0284c7">visitor rules and privacy notice</a> *</label></div>
+   </div>
+
+   ${walkin?`<div class="f" style="background:#fffbeb;border:1.5px solid #fde68a;padding:14px;border-radius:10px;margin-bottom:16px">
       <div style="display:flex;align-items:center;gap:8px;font-weight:700;color:#92400e;font-size:13.5px">
         📞 Unscheduled Visitor Host Confirmation (Station 1 Protocol)
       </div>
@@ -7560,8 +7593,12 @@ function regForm(walkin){
         <input id="r_host_note" placeholder="e.g. Host confirmed on Ext. 214 - available to receive visitor" style="background:#fff">
       </div>
     </div>`:""}
-  </div><div class="acts" style="margin-top:14px"><button class="btn pri" type="submit" ${walkin?'style="background:#1e3a8a;border-color:#1e3a8a"':""}>${walkin?"✓ Register & Process Unscheduled Visitor":"Register visitor"}</button></div>
-  <p class="small">${walkin?"Unscheduled visitors confirmed by host are admitted at Station 1 (tag allocated) and proceed to Station 2 Documentation. If host has not yet confirmed, they enter Pending Approvals until phone clearance is logged.":"Every registered visitor starts as <b>Pending approval</b> until approved by an approver, after which they appear as <b>Approved · expected</b> at the gate. No ID scans are stored."}</p></form>`;
+  </div>
+  <div class="acts" style="margin-top:10px">
+    <button class="btn pri" type="submit" style="padding:10px 22px;font-size:13.5px;font-weight:700;${walkin?'background:#1e3a8a;border-color:#1e3a8a':''}">${walkin?"✓ Register &amp; Process Unscheduled Visitor":"Submit Visitor for Security Clearance"}</button>
+  </div>
+  <p class="small" style="margin-top:10px;color:var(--muted)">${walkin?"Unscheduled visitors confirmed by host are admitted at Station 1 (tag allocated) and proceed to Station 2 Documentation.":"Every registered visitor flows to <b>Facilities Security Manager (FSM) Clearance</b>. Upon approval, their digital pass is activated and Station 1 is notified."}</p>
+  </form>`;
 }
 V.register=()=>{
   loadDemoInvites();
