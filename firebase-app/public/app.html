@@ -6173,7 +6173,7 @@ function table(list,actions,empty,cls=""){
 const B=(id,act,label,cls="")=>!canAct(act)?"":`<button class="btn ${cls}" data-id="${esc(id)}" data-act="${act}">${label}</button>`;
 function searchBox(ph="Search by name, reference, tag or organisation"){return `<div class="search"><div class="search-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="${ph}" value="${esc(render.q||"")}"><kbd title="Press / to search">/</kbd></div><button class="btn" id="qscan" title="Scan a badge QR code with the camera">Scan badge</button><button class="btn" id="qclear">Clear</button></div>`}
 function filterQ(list){const q=(render.q||"").toLowerCase().trim(); if(!q) return list; return list.filter(v=>[v.name,v.ref,v.org,v.host,v.tag,v.agency,v.type==="vip"?v.vehicle:"",v.group,v.backupHost].join(" ").toLowerCase().includes(q))}
-function head(t,s){return `<div class="page-head" style="margin-bottom:6px"><h1 style="font-size:22px;font-weight:700;color:var(--navy);margin:0">${t}</h1><p class="sub" style="font-size:13.5px;color:var(--muted);margin:3px 0 0;line-height:1.45">${s}</p></div>`}
+function head(t,s,singleLine=false){return `<div class="page-head" style="margin-bottom:6px"><h1 style="font-size:22px;font-weight:700;color:var(--navy);margin:0">${t}</h1><p class="sub" style="font-size:13.5px;color:var(--muted);margin:3px 0 0;line-height:1.45;${singleLine?'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;':''}">${s}</p></div>`}
 
 const V={};
 /* ---------- Dashboard: lists behind each number ---------- */
@@ -7520,7 +7520,7 @@ V.register=()=>{
   const totalPending = pendRequests.length;
   const isFsmApprover = ["sec_admin","sec_deputy","admin"].includes(myRole());
 
-  return head("Register visitors","Host-managed visitor registration. Authorized UN staff register visitors directly; clearance authorization flows to the Facilities Security Manager (FSM) for UNDSS screening.")+
+  return head("Register visitors","Host-managed visitor registration. Authorized UN staff register visitors directly; clearance authorization flows to the Facilities Security Manager (FSM) for UNDSS screening.", true)+
 
   (totalPending > 0 ? `
   <div class="panel" style="border-top:4px solid #0284c7;background:linear-gradient(180deg,#f0f9ff,#ffffff);border-radius:12px;box-shadow:0 3px 12px rgba(2,132,199,.08);margin-bottom:16px">
