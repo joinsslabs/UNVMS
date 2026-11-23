@@ -10135,6 +10135,20 @@ function wire(){
     syncDelBox();
   }
   const c=$("#csv"); if(c){ c.onchange=bulk; renderBulk(); }
+  const dz=$("#bulkDropZone");
+  if(dz){
+    ["dragenter","dragover"].forEach(evt=>{
+      dz.addEventListener(evt, e=>{ e.preventDefault(); e.stopPropagation(); dz.style.background="#e0f2fe"; dz.style.borderColor="#0284c7"; });
+    });
+    ["dragleave","drop"].forEach(evt=>{
+      dz.addEventListener(evt, e=>{ e.preventDefault(); e.stopPropagation(); dz.style.background="#f0f9ff"; dz.style.borderColor="#bae6fd"; });
+    });
+    dz.addEventListener("drop", async e=>{
+      const dt=e.dataTransfer;
+      const file=dt && dt.files && dt.files[0];
+      if(file) await bulkProcessFile(file);
+    });
+  }
   const ce=$("#clearEx"); if(ce) ce.onclick=clearExamples;
   const le=$("#loadEx"); if(le) le.onclick=()=>loadExamples(false);
   const fs_=$("#ft_save"); if(fs_) fs_.onclick=async()=>{
@@ -10554,16 +10568,19 @@ function parseWhen(s){
   if(m){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}T${m[1].padStart(2,"0")}:${m[2]}`}
   return "";
 }
-async function bulk(e){
-  const file=e.target.files[0]; if(!file) return; bulkFile=file.name; bulkRows=[]; renderBulk();
-  const hw=$("#hwList")&&$("#hwList").checked;
+async function bulkProcessFile(file){
+  if(!file) return;
+  bulkFile = file.name;
+  bulkRows = [];
+  renderBulk();
+  const hw = $("#hwList") && $("#hwList").checked;
   try{
-    if(hw&&/^(image\/|application\/pdf)/.test(file.type)){
-      if(file.size>6e6) return bulkStatus("The file is over 6 MB. Take a smaller photo or split the PDF.");
+    if(hw && /^(image\/|application\/pdf)/.test(file.type)){
+      if(file.size > 6e6) return bulkStatus("The file is over 6 MB. Take a smaller photo or split the PDF.");
       bulkStatus("Reading the handwritten list…");
-      const data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(file)});
-      const out=await callFn("readList",{mime:file.type,data});
-      bulkRows=(out.rows||[]).map(r=>({name:r.name||"",org:r.org||"",host:r.host||"",hostEmail:r.hostEmail||"",agency:r.agency||"",type:["vip","contractor"].includes(r.type)?r.type:"visitor",expected:r.expected||"",purpose:(r.uncertain?"[check] ":"")+(r.purpose||"")}));
+      const data = await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(file)});
+      const out = await callFn("readList",{mime:file.type,data});
+      bulkRows = (out.rows||[]).map(r=>({name:r.name||"",org:r.org||"",host:r.host||"",hostEmail:r.hostEmail||"",agency:r.agency||"",type:["vip","contractor"].includes(r.type)?r.type:"visitor",expected:r.expected||"",purpose:(r.uncertain?"[check] ":"")+(r.purpose||"")}));
       bulkStatus(bulkRows.length?`Read ${bulkRows.length} rows. Rows marked [check] were hard to read. Compare every row with the paper list.`:"No rows could be read. Try a clearer, straighter photo.");
       return renderBulk();
     }
@@ -10578,6 +10595,10 @@ async function bulk(e){
     bulkStatus(bulkRows.length?`Found ${bulkRows.length} rows in ${file.name}. Check them below, then register.`:`No visitor rows found in ${file.name}. Check the file is a list with one visitor per line.`);
     renderBulk();
   }catch(x){bulkStatus("Could not read the file: "+x.message)}
+}
+async function bulk(e){
+  const file = e.target.files && e.target.files[0];
+  if(file) await bulkProcessFile(file);
 }
 function renderBulk(){
   const el=$("#bulkReview"); if(!el) return;
