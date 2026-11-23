@@ -3027,23 +3027,7 @@ async function printTagSheet(){
   p.innerHTML=`<div class="tsheet">${cards.join("")}</div>`;
   document.body.classList.add("print-sheet"); setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("print-sheet"),500)},120);
 }
-function tagSheetPanel(){return `<details class="panel" style="padding:14px 20px;border-radius:12px;margin:12px 0">
-  <summary style="font-weight:700;font-size:14px;color:var(--navy);cursor:pointer;display:flex;align-items:center;gap:8px;user-select:none">
-    🖨️ Print Reusable Lanyard Tag Sheet (10 per A4 page)
-  </summary>
-  <p class="small" style="margin:8px 0 0">Print a sheet of numbered tags to cut out and laminate. Each tag has a QR code: scanning it finds who is holding that tag.</p>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
-   <div class="f"><label for="ts_pre" class="small"><b>Category &amp; Lanyard Type</b></label>
-     <select id="ts_pre">
-       <option value="V">🟦 General Visitor (V- · Lanyard: VISITOR)</option>
-       <option value="D">🟩 Courier &amp; Delivery (D- · Lanyard: DELIVERY)</option>
-       <option value="C">🩵 Contractor (C- · Lanyard: CONTRACTOR)</option>
-       <option value="P">🟪 Protocol Visitor (P- · Lanyard: PROTOCOL)</option>
-     </select>
-   </div>
-   <div class="f"><label for="ts_from" class="small"><b>From #</b></label><input id="ts_from" type="number" min="1" value="1" style="width:110px"></div>
-   <div class="f"><label for="ts_to" class="small"><b>To #</b></label><input id="ts_to" type="number" min="1" value="50" style="width:110px"></div>
-   <button class="btn pri" id="ts_go">Print tag sheet</button></div></details>`}
+function tagSheetPanel(){return "";}
 
 /* ================= world-class features ================= */
 
@@ -6675,7 +6659,6 @@ V.tagging=()=>{
     const col = getPassColorMeta(getPassColor(v));
     return `<button class="btn pri btn-tag-exchange" data-id="${esc(v.id)}" data-act="tag" style="border-color:${col.primary};background:${col.primary}" title="Exchange verified physical photo ID for ${col.name} tag ${esc(tag)} (${col.lanyardText})"><span class="tag-lbl" style="background:${col.lightBg};color:${col.primary};border-right:1px solid ${col.border}">🏷️ ${esc(tag)}</span><span class="tag-act" style="background:${col.primary}">Exchange ID [${col.lanyardText}] <span class="arr">→</span></span></button>`;
   },"No visitors are waiting for documentation.")}</div></div>
-  ${tagSheetPanel()}
 
   <div class="panel" style="border-left:4px solid #1e3a8a;background:linear-gradient(180deg,var(--surface),#f8fafc);box-shadow:0 3px 12px rgba(30,58,138,.06);border-radius:12px;padding:18px 20px">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
