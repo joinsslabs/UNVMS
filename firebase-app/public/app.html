@@ -7518,18 +7518,16 @@ function regForm(walkin){
 }
 V.register=()=>{
   loadDemoInvites();
-  loadDemoGuests();
   const pendRequests = visitors.filter(v=>v.status==="pending").sort((a,b)=>(b.registeredAt||b.createdAt||0)-(a.registeredAt||a.createdAt||0));
-  const subInv = (invites||[]).filter(i=>i.status==="submitted"&&i.guest);
-  const totalPending = pendRequests.length + subInv.length;
+  const totalPending = pendRequests.length;
   const isFsmApprover = ["sec_admin","sec_deputy","admin"].includes(myRole());
 
-  return head("Register visitors","Register one visitor, send a guest a link to fill in their own details, or upload a list.")+
+  return head("Register visitors","Host-managed visitor registration. Authorized UN staff register visitors directly; clearance authorization flows to the Facilities Security Manager (FSM) for UNDSS screening.")+
   
   `<div class="note" style="background:#eff6ff;border:1.5px solid #bfdbfe;color:#1e40af;margin-bottom:14px;padding:12px 16px;border-radius:10px;display:flex;align-items:center;gap:12px;font-size:13px">
     <span style="font-size:22px">🛡️</span>
     <div>
-      <b>UNDSS Pre-Arrival Clearance Protocol:</b> When a staff member invites or registers a guest, clearance authorization must flow first to the <b>Facilities Security Manager (FSM)</b>. Station 1 Gate flow is kept free of approval bottlenecks — <b>if the FSM does not approve a request, it does not even go to Station 1.</b>
+      <b>UNDSS Strict Host-Registration Protocol:</b> As a compound security measure, visitor self-registration links are not shared with guests. <b>The hosting UN staff member completes visitor details directly</b>. Clearance flows to the Facilities Security Manager (FSM) before visitors are admitted at Station 1.
     </div>
   </div>`+
 
@@ -7551,8 +7549,7 @@ V.register=()=>{
     }, "No staff requests currently pending.")}
   </div>` : "")+
 
-  inviteView()+
-  `<div class="panel"><h2>Single visitor</h2>${regForm(false)}</div>
+  `<div class="panel"><h2>Host-Registered Visitor Form</h2>${regForm(false)}</div>
    <div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:8px">
       <div>
