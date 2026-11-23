@@ -7604,7 +7604,7 @@ V.register=()=>{
   loadDemoInvites();
   const pendRequests = visitors.filter(v=>v.status==="pending").sort((a,b)=>(b.registeredAt||b.createdAt||0)-(a.registeredAt||a.createdAt||0));
   const totalPending = pendRequests.length;
-  const isFsmApprover = ["sec_admin","sec_deputy","admin"].includes(myRole());
+  const isFsmApprover = myRole() === "sec_admin";
 
   return head("Register visitors","Host-managed visitor registration. Authorized UN staff register visitors directly.<br>Clearance authorization flows to the Facilities Security Manager (FSM) for UNDSS screening.")+
 
@@ -7622,7 +7622,7 @@ V.register=()=>{
       if(isFsmApprover){
         return B(v.id, "approve", "✓ Grant FSM Clearance", "pri") + B(v.id, "reject", "Reject", "bad");
       }
-      return B(v.id, "detail", "Details");
+      return `<span class="pill" style="background:#f1f5f9;color:#64748b;font-size:11px;font-weight:700">Awaiting FSM Action</span> ` + B(v.id, "detail", "Details");
     }, "No staff requests currently pending.")}
   </div>` : "")+
 
