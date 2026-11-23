@@ -4629,8 +4629,29 @@ function showPass(code){
       });
       return;
     }
-    return db.collection("passes").doc(code).onSnapshot(s=>{
-      if(!s.exists){ main.innerHTML=`${langSwitch()}<div class="vpass no"><div class="vp-name">${tx().notFound}</div><p class="vp-msg">${tx().notFoundSub}</p></div>`; wireLang(()=>showPass(code)); return; }
+    // Also check local demo storage in case user entered a demo code or ref into the lookup box
+    try{
+      const localP = localStorage.getItem("unhDemoPass:"+code) || localStorage.getItem("unhDemoPassRef:"+code) || localStorage.getItem("unhDemoPassVis:"+code);
+      if(localP){
+        demoP = JSON.parse(localP);
+        draw(getDemoP());
+        return;
+      }
+    }catch(err){}
+    return db.collection("passes").doc(code).onSnapshot(async s=>{
+      if(!s.exists){
+        // If not found by document ID, try searching by ref number (e.g. UNH-261123-XXXX)
+        try{
+          const byRef = await db.collection("passes").where("ref","==",code).limit(1).get();
+          if(!byRef.empty){
+            const doc = byRef.docs[0];
+            return draw({...doc.data(), id:doc.id});
+          }
+        }catch(err){}
+        main.innerHTML=`${langSwitch()}<div class="vpass no"><div class="vp-name">${tx().notFound}</div><p class="vp-msg">${tx().notFoundSub}</p></div>`;
+        wireLang(()=>showPass(code));
+        return;
+      }
       draw({...s.data(),id:s.id});
     },()=>{ if(++tries<3) setTimeout(sub,1500); else main.innerHTML=`<div class="vpass no"><div class="vp-name">${tx().cantOpen}</div><p class="vp-msg">${tx().cantOpenSub}</p></div>`; });
   };
