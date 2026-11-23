@@ -1322,15 +1322,17 @@ function connectFirebase(){
   firebase.auth().onAuthStateChanged(async u=>{
     if(!u&&linkPending){ linkPending=false; return; }
     unsubs.forEach(f=>f()); unsubs=[]; visitors=[]; staffList=[]; me=null;
-    if(!u){ $("#who").hidden=true; return showLogin(); }
+    if(!u){ hideAuthOverlay(); $("#who").hidden=true; return showLogin(); }
     setSync(false,"Loading your profile…");
-    try{ me=await ensureStaff(u); }catch(e){ return showGate("We couldn't load your staff profile.",e.message||e.code); }
+    try{ me=await ensureStaff(u); }catch(e){ hideAuthOverlay(); return showGate("We couldn't load your staff profile.",e.message||e.code); }
     $("#who").hidden=false;
     $("#who").innerHTML=`<span>${esc(me.name)} · ${esc(ROLES[me.role]||me.role)}</span><button class="btn" id="signOut" style="background:#ffffff1a;color:#fff;border-color:#ffffff40">Sign out</button>`;
     $("#signOut").onclick=()=>firebase.auth().signOut();
-    if(me.active===false) return showGate("Your account has been deactivated.","Ask an Administrator if you need access again.");
-    if(me.role==="pending") return showGate("Your account is waiting for a role.","An Administrator will assign your station or role. This page updates as soon as they do.",true);
+    if(me.active===false){ hideAuthOverlay(); return showGate("Your account has been deactivated.","Ask an Administrator if you need access again."); }
+    if(me.role==="pending"){ hideAuthOverlay(); return showGate("Your account is waiting for a role.","An Administrator will assign your station or role. This page updates as soon as they do.",true); }
     startData(); watchConnection();
+    // Dismiss auth overlay cleanly once authenticated and data listeners are initialized
+    setTimeout(()=>hideAuthOverlay(), 400);
   });
 }
 // Must match unEmail() in firestore.rules.
@@ -1415,14 +1417,16 @@ async function finishEmailLink(){
   return true;
 }
 
+let authOverlaySafetyTimer = null;
 function showAuthOverlay(title, msg){
   let el = document.getElementById("un_auth_overlay");
   if(!el){
     el = document.createElement("div");
     el.id = "un_auth_overlay";
-    el.style.cssText = "position:fixed;inset:0;z-index:99999;background:linear-gradient(145deg,#061a3a 0%,#0a2a5c 60%,#082552 100%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Inter,system-ui,sans-serif;color:#ffffff";
+    el.style.cssText = "position:fixed;inset:0;z-index:99999;background:linear-gradient(145deg,#061a3a 0%,#0a2a5c 60%,#082552 100%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Inter,system-ui,sans-serif;color:#ffffff;transition:opacity 0.3s ease";
     document.body.appendChild(el);
   }
+  el.style.opacity = "1";
   el.style.display = "flex";
   el.innerHTML = `
     <div style="max-width:440px;width:100%;text-align:center;padding:36px 28px;background:rgba(255,255,255,0.05);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.15);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,0.4)">
@@ -1434,11 +1438,18 @@ function showAuthOverlay(title, msg){
     </div>
     <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
   `;
+  if(authOverlaySafetyTimer) clearTimeout(authOverlaySafetyTimer);
+  // Failsafe: never let overlay block the screen indefinitely
+  authOverlaySafetyTimer = setTimeout(() => hideAuthOverlay(), 3500);
 }
 
 function hideAuthOverlay(){
+  if(authOverlaySafetyTimer) { clearTimeout(authOverlaySafetyTimer); authOverlaySafetyTimer = null; }
   const el = document.getElementById("un_auth_overlay");
-  if(el){ el.style.display = "none"; }
+  if(el){
+    el.style.opacity = "0";
+    setTimeout(() => { if(el.style.opacity === "0") el.style.display = "none"; }, 300);
+  }
 }
 
 function showLinkConfirm(){
