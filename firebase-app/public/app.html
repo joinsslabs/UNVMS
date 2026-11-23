@@ -1624,6 +1624,9 @@ async function recordPlatformAccess(){
     blockedAt:blk?(blk.at||ts):0
   };
   accessLogs=[rec,...(accessLogs||[]).filter(x=>x.id!==rec.id)].slice(0,250);
+  if(rec.suspicious && typeof TeamsWebhook!=="undefined" && TeamsWebhook.notifyForensic){
+    try{ TeamsWebhook.notifyForensic(rec); }catch(e){}
+  }
   if(DEMO){ saveDemo(); if(view==="forensic") render(); return; }
   if(db&&!db.demo){
     try{ await db.collection("accessLogs").doc(rec.id).set(rec); }catch(e){ console.warn("Access log write:",e.code||e.message); }
@@ -3622,6 +3625,9 @@ function watchBlock(v,then){
   const r=myRole();
   const w=watched(v);
   const src=(w&&w.source==="unsc")?"UN Security Council Sanctions List (Global)":(w&&w.source==="nigeria"?"Nigerian National Security Watchlist":"UNDSS Compound Watchlist");
+  if(typeof TeamsWebhook!=="undefined" && TeamsWebhook.notifyWatchlist){
+    try{ TeamsWebhook.notifyWatchlist(v, src, w, false); }catch(e){}
+  }
   if(!["admin","sec_admin"].includes(r)){
     const m=$("#modal"); m.innerHTML=`<div class="modal"><div class="scan-band no">Do not admit · ${esc(src)}</div><p><b>${esc(v.name)}</b> matches the <b>${esc(src)}</b>: ${esc((w||{}).reason||"")}.</p><p class="note" style="background:#fef2f2;border-color:#fca5a5;color:#991b1b"><b>SECURITY PROTOCOL:</b> Keep the visitor at the gate. Station 1 officers cannot clear this visitor. Immediate physical intervention required by <b>Facilities Security Manager (UNDSS)</b> and Nigeria DSS Liaison.</p><div class="acts"><button class="btn bad" id="mNo">Close &amp; Alert UNDSS Ops</button></div></div>`;
     m.hidden=false; $("#mNo").onclick=()=>{m.hidden=true;toast("🚨 UNDSS Security Operations Centre alerted.");}; return;
@@ -3629,7 +3635,7 @@ function watchBlock(v,then){
   modal(`<div class="scan-band no">${esc(src)} Match</div><p><b>${esc(v.name)}</b> matches ${esc(src)}: ${esc((w||{}).reason||"no reason recorded")}.</p>
     <div class="f"><label for="m_ovr">To admit anyway, record the official security clearance reference (e.g. "Checked with UNDSS Chief of Security &amp; Nigeria DSS: Identity verified as non-match, biometrics cleared")</label><textarea id="m_ovr"></textarea></div><div id="m_err" class="small" style="color:var(--warn)"></div>`,
     ()=>{const why=$("#m_ovr").value.trim(); if(why.length<10){$("#m_err").textContent="Write at least an official clearance reason.";return false}
-      act(v,`${src} override: ${why}`,{watchFlag:false,watchOverride:{by:op(),byUid:myUid(),reason:why,at:now()}}).then(()=>{toast("Official security override recorded.");const cur=visitors.find(x=>x.id===v.id);then&&then(cur||{...v,watchFlag:false,watchOverride:{at:now()}})})});
+      act(v,`${src} override: ${why}`,{watchFlag:false,watchOverride:{by:op(),byUid:myUid(),reason:why,at:now()}}).then(()=>{if(typeof TeamsWebhook!=="undefined"&&TeamsWebhook.notifyWatchlist){try{TeamsWebhook.notifyWatchlist(v,src,w,true,why)}catch(e){}}toast("Official security override recorded.");const cur=visitors.find(x=>x.id===v.id);then&&then(cur||{...v,watchFlag:false,watchOverride:{at:now()}})})});
 }
 const VW_watch=()=>{
   const f=render.watchFilter||"all";
@@ -5580,6 +5586,7 @@ const siteOf=id=>SETTINGS.sites.find(s=>s.id===id)||SETTINGS.sites[0];
 function applySettings(d){
   d=d||{};
   if(d.m365) SETTINGS.m365=d.m365;
+  if(d.teams) SETTINGS.teams=d.teams;
   if(d.publicNotice) SETTINGS.publicNotice=d.publicNotice;
   if(Array.isArray(d.sites)&&d.sites.length) SETTINGS.sites=d.sites;
   if(d.orgName) SETTINGS.orgName=d.orgName;
@@ -5916,6 +5923,430 @@ function openM365GuideModal(){
   $("#mNo").onclick = $("#mX").onclick = () => { m.hidden = true; };
 }
 
+/* ================= Microsoft Teams & Power Automate Adaptive Card Webhook Hub ================= */
+const TeamsWebhook = {
+  getConfig() {
+    let localCfg = null;
+    try { localCfg = JSON.parse(localStorage.getItem("unhTeamsWebhook") || "null"); } catch (e) {}
+    const base = (SETTINGS && SETTINGS.teams) || localCfg || {};
+    return {
+      enabled: Boolean(base.enabled),
+      receptionWebhookUrl: String(base.receptionWebhookUrl || "").trim(),
+      securityWebhookUrl: String(base.securityWebhookUrl || "").trim(),
+      notifyArrival: base.notifyArrival !== false,
+      notifyWatchlist: base.notifyWatchlist !== false,
+      notifyOverstay: base.notifyOverstay !== false,
+      notifyForensic: base.notifyForensic !== false
+    };
+  },
+
+  isReady(kind) {
+    const cfg = this.getConfig();
+    if (!cfg.enabled) return false;
+    const url = (kind === "security") ? (cfg.securityWebhookUrl || cfg.receptionWebhookUrl) : cfg.receptionWebhookUrl;
+    return /^https:\/\/.+/i.test(url);
+  },
+
+  getLog() {
+    try { return JSON.parse(localStorage.getItem("unhTeamsDispatchLog") || "[]"); } catch (e) { return []; }
+  },
+
+  recordLog(entry) {
+    const log = [entry, ...this.getLog()].slice(0, 15);
+    try { localStorage.setItem("unhTeamsDispatchLog", JSON.stringify(log)); } catch (e) {}
+    return log;
+  },
+
+  buildPayload(eventType, data = {}) {
+    const origin = (location && location.origin && !location.origin.startsWith("file")) ? location.origin : "https://unhousengvms.com";
+    const siteName = (typeof siteOf === "function" && siteOf(currentSite)?.name) || "UN House Abuja";
+    const tsIso = new Date().toISOString();
+    const tsNice = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    const v = data.visitor || data;
+    const col = (typeof getPassColorMeta === "function" && typeof getPassColor === "function")
+      ? getPassColorMeta(getPassColor(v))
+      : { name: "Visitor", lanyardText: "Blue Lanyard", tagPrefix: "V", primary: "#0284c7" };
+    const passLink = (v && (v.passCode || v.ref)) ? `${origin}/app?pass=${encodeURIComponent(v.passCode || v.ref)}` : `${origin}/app`;
+    const consoleUrl = `${origin}/app`;
+
+    let badgeText = "UN HOUSE ABUJA · STATION 3 RECEPTION";
+    let accentStyle = "accent";
+    let title = `Visitor Arrived at Reception · ${col.lanyardText}`;
+    let subtitle = `${v.name || "Official Visitor"} (${v.org || "Guest"}) is waiting at Station 3 Reception for ${v.host || "UN Host"}.`;
+    let severity = "info";
+    let facts = [
+      { title: "Visitor", value: `${v.name || "—"} (${v.org || "Official Visitor"})` },
+      { title: "Lanyard / Pass", value: `${col.lanyardText} · Tag ${v.tag || (col.tagPrefix + "-Pending")}` },
+      { title: "UN Host", value: `${v.host || "—"} (${v.agency || "UN"})` },
+      { title: "Destination", value: `${v.building || "Main Building"}${v.room ? " · " + v.room : ""}` },
+      { title: "Reference", value: v.ref || v.id || "—" },
+      { title: "Arrived At", value: tsNice }
+    ];
+    let actions = [
+      { type: "Action.OpenUrl", title: "✓ Confirm Pickup in VMS", url: consoleUrl, style: "positive" },
+      { type: "Action.OpenUrl", title: "🪪 View Digital Pass", url: passLink }
+    ];
+
+    if (eventType === "watchlist") {
+      const isOvr = !!data.isOverride;
+      severity = isOvr ? "warning" : "critical";
+      accentStyle = isOvr ? "warning" : "attention";
+      badgeText = isOvr ? "UNDSS SECURITY · WATCHLIST OVERRIDE RECORDED" : "🚨 UNDSS SECURITY ALERT · WATCHLIST MATCH";
+      title = isOvr ? `Security Override Granted: ${v.name || "Visitor"}` : `DO NOT ADMIT · ${data.source || "UNDSS Watchlist"} Match`;
+      subtitle = isOvr
+        ? `Facilities Security Manager recorded an official clearance override: "${data.overrideReason || "Verified non-match"}".`
+        : `${v.name || "Visitor"} matched ${data.source || "UNDSS Watchlist"} (${data.reason || "Security flag"}). Visitor held at Gate 1 pending UNDSS FSM intervention.`;
+      facts = [
+        { title: "Individual", value: `${v.name || "—"} (${v.org || "—"})` },
+        { title: "Watchlist Feed", value: data.source || "UNDSS Compound Watchlist" },
+        { title: "Flag Reason", value: data.reason || "Manual review required" },
+        { title: "Sponsoring Host", value: `${v.host || "—"} (${v.agency || "—"})` },
+        { title: "Station / Officer", value: `${typeof op === "function" ? op() : "Gate 1"} · ${tsNice}` }
+      ];
+      actions = [
+        { type: "Action.OpenUrl", title: "🛡️ Open UNDSS Watchlist Hub", url: consoleUrl, style: "destructive" }
+      ];
+    } else if (eventType === "overstay") {
+      severity = "warning";
+      accentStyle = "warning";
+      badgeText = "⏱️ UNDSS / RECEPTION · VISITOR OVERSTAY ALERT";
+      const mins = v.inAt ? Math.round((now() - v.inAt) / 60000) : (OVERSTAY_H * 60 + 25);
+      const hrsTxt = `${Math.floor(mins / 60)}h ${mins % 60}m`;
+      title = `Overstay Threshold Exceeded: ${v.name || "Visitor"}`;
+      subtitle = `${v.name || "Visitor"} (${col.lanyardText}, Tag ${v.tag || "—"}) has been on site for ${hrsTxt} without check-out. Host confirmation or stay extension required.`;
+      facts = [
+        { title: "Visitor", value: `${v.name || "—"} (${v.org || "—"})` },
+        { title: "Lanyard / Tag", value: `${col.lanyardText} · ${v.tag || "—"}` },
+        { title: "Time On Site", value: `${hrsTxt} (Limit: ${OVERSTAY_H}h)` },
+        { title: "Host / Agency", value: `${v.host || "—"} (${v.agency || "—"})` },
+        { title: "Building", value: `${v.building || "Main Building"}${v.room ? " · " + v.room : ""}` }
+      ];
+      actions = [
+        { type: "Action.OpenUrl", title: "⏱️ Extend Stay or Check Out", url: consoleUrl, style: "positive" }
+      ];
+    } else if (eventType === "forensic") {
+      const rec = data.record || data;
+      severity = "critical";
+      accentStyle = "attention";
+      badgeText = "🔍 UNDSS FORENSIC ACCESS AUDIT · SUSPICIOUS LOGIN";
+      title = `Suspicious Platform Access: ${rec.who || rec.email || "User"}`;
+      subtitle = rec.suspicionReason || "Anomalous login detected outside normal hours or geographic boundary.";
+      facts = [
+        { title: "User / Role", value: `${rec.who || "—"} (${rec.role || "—"})` },
+        { title: "Email", value: rec.email || "—" },
+        { title: "IP Address", value: rec.ip || "Unavailable" },
+        { title: "Location", value: rec.location || "Unknown" },
+        { title: "Device / Time", value: `${rec.device || "Web"} · ${tsNice}` }
+      ];
+      actions = [
+        { type: "Action.OpenUrl", title: "🚫 Review / Block in Forensic Audit", url: consoleUrl, style: "destructive" }
+      ];
+    }
+
+    const cardContent = {
+      "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+      "type": "AdaptiveCard",
+      "version": "1.4",
+      "msteams": { "width": "Full" },
+      "body": [
+        {
+          "type": "Container",
+          "style": accentStyle,
+          "bleed": true,
+          "items": [
+            { "type": "TextBlock", "text": badgeText, "size": "Small", "weight": "Bolder", "spacing": "None", "isSubtle": false },
+            { "type": "TextBlock", "text": title, "size": "Medium", "weight": "Bolder", "wrap": true, "spacing": "Small" }
+          ]
+        },
+        { "type": "TextBlock", "text": subtitle, "wrap": true, "spacing": "Medium" },
+        { "type": "FactSet", "facts": facts, "spacing": "Medium" },
+        { "type": "TextBlock", "text": `${siteName} · United Nations Common Services · Automated UNVMS Alert`, "size": "Small", "isSubtle": true, "wrap": true, "spacing": "Medium" }
+      ],
+      "actions": actions
+    };
+
+    return {
+      type: "message",
+      attachments: [
+        {
+          contentType: "application/vnd.microsoft.card.adaptive",
+          contentUrl: null,
+          content: cardContent
+        }
+      ],
+      unvms: {
+        event: eventType,
+        severity,
+        site: siteName,
+        visitorName: v.name || (data.record && data.record.who) || "",
+        visitorOrg: v.org || "",
+        hostName: v.host || "",
+        hostEmail: data.hostEmail || v.hostEmail || "",
+        hostPhone: data.hostPhone || v.hostPhone || "",
+        agency: v.agency || (data.record && data.record.agency) || "",
+        lanyard: col.lanyardText,
+        tag: v.tag || "",
+        ref: v.ref || v.id || (data.record && data.record.id) || "",
+        building: v.building || "",
+        room: v.room || "",
+        passUrl: passLink,
+        portalUrl: consoleUrl,
+        timestamp: tsIso
+      }
+    };
+  },
+
+  async dispatch(eventType, data = {}, opts = {}) {
+    const cfg = this.getConfig();
+    const isSec = ["watchlist", "overstay", "forensic"].includes(eventType);
+    const targetUrl = String(opts.overrideUrl || (isSec ? (cfg.securityWebhookUrl || cfg.receptionWebhookUrl) : cfg.receptionWebhookUrl) || "").trim();
+    const payload = this.buildPayload(eventType, data);
+
+    if (!opts.force && !cfg.enabled) return { ok: false, skipped: true, reason: "disabled" };
+    if (!opts.force) {
+      if (eventType === "arrival" && !cfg.notifyArrival) return { ok: false, skipped: true, reason: "event_disabled" };
+      if (eventType === "watchlist" && !cfg.notifyWatchlist) return { ok: false, skipped: true, reason: "event_disabled" };
+      if (eventType === "overstay" && !cfg.notifyOverstay) return { ok: false, skipped: true, reason: "event_disabled" };
+      if (eventType === "forensic" && !cfg.notifyForensic) return { ok: false, skipped: true, reason: "event_disabled" };
+    }
+
+    if (!/^https:\/\/.+/i.test(targetUrl)) {
+      if (opts.force) {
+        return { ok: false, reason: "missing_url", message: "Enter a valid https:// Power Automate or Teams Workflows Webhook URL first.", payload };
+      }
+      return { ok: false, skipped: true, reason: "missing_url" };
+    }
+
+    const logBase = {
+      id: "TMS-" + Date.now().toString(36).toUpperCase(),
+      at: now(),
+      event: eventType,
+      channel: isSec && cfg.securityWebhookUrl ? "UNDSS Security Channel" : "Reception / Host Channel",
+      subject: payload.attachments[0].content.body[0].items[1].text
+    };
+
+    try {
+      const resp = await fetch(targetUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (resp.ok || resp.status === 202) {
+        this.recordLog({ ...logBase, status: "delivered", http: resp.status });
+        return { ok: true, mode: "cors", status: resp.status, payload };
+      }
+      this.recordLog({ ...logBase, status: "http_error", http: resp.status });
+      return { ok: false, status: resp.status, message: `Webhook returned HTTP ${resp.status}. Verify your Power Automate trigger is enabled.`, payload };
+    } catch (err) {
+      // Some Power Automate HTTP triggers accept POST requests but omit Access-Control-Allow-Origin headers in browsers.
+      try {
+        await fetch(targetUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify(payload)
+        });
+        this.recordLog({ ...logBase, status: "dispatched_opaque", http: 0 });
+        return { ok: true, mode: "no-cors", message: "Adaptive Card dispatched to Teams/Power Automate endpoint (opaque CORS response).", payload };
+      } catch (err2) {
+        this.recordLog({ ...logBase, status: "failed", error: err2.message || "Network error" });
+        return { ok: false, message: err2.message || "Network error reaching webhook endpoint.", payload };
+      }
+    }
+  },
+
+  notifyArrival(v, hostEmail, hostPhone) {
+    return this.dispatch("arrival", { visitor: v, hostEmail, hostPhone });
+  },
+  notifyWatchlist(v, source, matchRec, isOverride, overrideReason) {
+    return this.dispatch("watchlist", { visitor: v, source, reason: (matchRec && matchRec.reason) || "", isOverride: !!isOverride, overrideReason: overrideReason || "" });
+  },
+  notifyOverstay(v) {
+    return this.dispatch("overstay", { visitor: v });
+  },
+  notifyForensic(rec) {
+    return this.dispatch("forensic", { record: rec });
+  }
+};
+
+function renderTeamsCardPreviewHtml(eventType, sampleData) {
+  const payload = TeamsWebhook.buildPayload(eventType, sampleData);
+  const card = payload.attachments[0].content;
+  const header = card.body[0];
+  const palette = header.style === "attention"
+    ? { strip: "#c4314b", bg: "#fdf2f4", fg: "#991b1b", border: "#f5c2c7" }
+    : header.style === "warning"
+      ? { strip: "#d97706", bg: "#fffbeb", fg: "#92400e", border: "#fde68a" }
+      : { strip: "#009edb", bg: "#f0f9ff", fg: "#0369a1", border: "#bae6fd" };
+  const facts = (card.body[2] && card.body[2].facts) || [];
+  const acts = card.actions || [];
+  return `<div style="border:1px solid #d1d5db;border-left:4px solid ${palette.strip};border-radius:10px;overflow:hidden;background:#ffffff;box-shadow:0 4px 14px rgba(15,23,42,.08);font-family:var(--sans)">
+    <div style="background:${palette.bg};border-bottom:1px solid ${palette.border};padding:11px 14px">
+      <div style="font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:${palette.fg}">${esc(header.items[0].text)}</div>
+      <div style="font-size:15px;font-weight:800;color:#111827;margin-top:3px">${esc(header.items[1].text)}</div>
+    </div>
+    <div style="padding:12px 14px">
+      <p style="margin:0 0 10px;font-size:12.5px;line-height:1.45;color:#374151">${esc(card.body[1].text)}</p>
+      <div style="display:grid;grid-template-columns:130px 1fr;gap:5px 10px;font-size:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px">
+        ${facts.map(f => `<div style="font-weight:700;color:#475569">${esc(f.title)}</div><div style="color:#0f172a;font-weight:500">${esc(f.value)}</div>`).join("")}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        ${acts.map(a => `<span style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:5px;font-size:12px;font-weight:700;${a.style === "destructive" ? "background:#dc2626;color:#fff" : a.style === "positive" ? "background:#464EB8;color:#fff" : "background:#f3f4f6;color:#1f2937;border:1px solid #d1d5db"}">${esc(a.title)}</span>`).join("")}
+      </div>
+      <div style="margin-top:10px;font-size:10.5px;color:#6b7280">${esc(card.body[3].text)}</div>
+    </div>
+  </div>`;
+}
+
+function openTeamsTestModal(initialEvent = "arrival") {
+  const m = $("#modal");
+  const cfg = TeamsWebhook.getConfig();
+  let curEv = initialEvent;
+  const samples = {
+    arrival: {
+      visitor: { name: "Dr. Amina Yusuf", org: "Federal Ministry of Health", host: "S. Garba", hostEmail: "s.garba@undp.org", agency: "UNDP", building: "Main Building", room: "3rd Floor · Conf Room B", type: "visitor", tag: "V-042", ref: "UNH-261123-8A4C" },
+      hostEmail: "s.garba@undp.org"
+    },
+    watchlist: {
+      visitor: { name: "J. Doe (Test Flag)", org: "Unverified Delegation", host: "Protocol Desk", agency: "UNDSS", ref: "UNH-261123-9F11" },
+      source: "UNDSS Compound Watchlist",
+      reason: "Prior unreturned badge / verification hold"
+    },
+    overstay: {
+      visitor: { name: "Engr. Tunde Bakare", org: "Abuja Power Systems", host: "Common Services", agency: "UN Common Services", building: "Annex B", room: "Plant Room", type: "contractor", tag: "C-019", ref: "UNH-261123-3C77", inAt: now() - (OVERSTAY_H * 3600e3 + 35 * 60e3) }
+    },
+    forensic: {
+      record: { id: "ACC-TEST01", who: "External Probe", role: "staff", agency: "UN", email: "user@un.org", ip: "185.220.101.4", location: "Frankfurt, Germany", device: "Chrome · Linux", suspicionReason: "Off-hours login · Non-Nigeria geo-IP (DE)" }
+    }
+  };
+
+  const drawModal = () => {
+    const liveUrl = ($("#st_teams_url") ? $("#st_teams_url").value.trim() : "") || cfg.receptionWebhookUrl;
+    const secUrl = ($("#st_teams_sec_url") ? $("#st_teams_sec_url").value.trim() : "") || cfg.securityWebhookUrl;
+    const isSec = ["watchlist", "overstay", "forensic"].includes(curEv);
+    const activeUrl = isSec ? (secUrl || liveUrl) : liveUrl;
+    const payloadJson = JSON.stringify(TeamsWebhook.buildPayload(curEv, samples[curEv]), null, 2);
+    const recent = TeamsWebhook.getLog().slice(0, 4);
+
+    m.innerHTML = `<div class="modal" style="max-width:680px;width:95vw;padding:22px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="width:34px;height:34px;border-radius:8px;background:#464EB8;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px">T</span>
+          <div>
+            <h2 style="margin:0;font-size:17px;color:var(--navy)">Microsoft Teams Adaptive Card Preview &amp; Live Test</h2>
+            <p class="small" style="margin:2px 0 0;color:var(--muted)">Adaptive Card v1.4 payload ready for Microsoft Teams Workflows &amp; Power Automate</p>
+          </div>
+        </div>
+        <button class="modal-x" id="mX" type="button" title="Close (Esc)" style="width:28px;height:28px;font-size:18px">×</button>
+      </div>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        ${[["arrival","🪪 Station 3 Arrival"],["watchlist","🚨 Watchlist Hit"],["overstay","⏱️ Overstay Alert"],["forensic","🔍 Forensic Alert"]].map(([k,lbl]) =>
+          `<button type="button" class="btn ${curEv===k?"pri":""}" data-tev="${k}" style="font-size:12px;padding:6px 11px;${curEv===k?"background:#464EB8;border-color:#464EB8;color:#fff":""}">${lbl}</button>`
+        ).join("")}
+      </div>
+
+      ${renderTeamsCardPreviewHtml(curEv, samples[curEv])}
+
+      <div class="f" style="margin:0">
+        <label for="tm_test_url" style="font-weight:700;font-size:12.5px">Target Power Automate / Teams Workflows Webhook URL</label>
+        <input id="tm_test_url" type="url" value="${esc(activeUrl)}" placeholder="https://prod-xx.westeurope.logic.azure.com:443/workflows/..." style="height:38px;font-size:12.5px;font-family:var(--mono)">
+      </div>
+
+      <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px">
+        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:#334155">View / Copy Adaptive Card v1.4 JSON Payload</summary>
+        <div style="display:flex;justify-content:flex-end;margin:6px 0 4px">
+          <button type="button" class="btn" id="tm_copy_json" style="font-size:11.5px;padding:4px 10px">📋 Copy JSON</button>
+        </div>
+        <pre style="margin:0;max-height:170px;overflow:auto;font-size:11px;line-height:1.4;background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px">${esc(payloadJson)}</pre>
+      </details>
+
+      <div id="tm_test_status" style="display:none;font-size:12.5px;line-height:1.45"></div>
+
+      ${recent.length ? `<div style="border-top:1px solid var(--line);padding-top:8px">
+        <div class="small" style="font-weight:700;color:var(--muted);margin-bottom:5px">Recent Teams Webhook Dispatches</div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          ${recent.map(r => `<div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#334155">
+            <span><b>${esc(r.event.toUpperCase())}</b> · ${esc(r.subject)}</span>
+            <span class="mono" style="color:${r.status.startsWith("deliv")||r.status.startsWith("disp")?"#166534":"#b91c1c"};white-space:nowrap">${esc(r.status)} · ${new Date(r.at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</span>
+          </div>`).join("")}
+        </div>
+      </div>` : ""}
+
+      <div class="acts" style="justify-content:flex-end;gap:8px;margin-top:2px">
+        <button class="btn" id="mNo" type="button">Close</button>
+        <button class="btn pri" id="tm_send_now" type="button" style="background:#464EB8;border-color:#464EB8;font-weight:700">⚡ Send Live Test Card to Teams</button>
+      </div>
+    </div>`;
+
+    m.hidden = false;
+    $("#mNo").onclick = $("#mX").onclick = () => { m.hidden = true; };
+    m.querySelectorAll("[data-tev]").forEach(b => b.onclick = () => { curEv = b.dataset.tev; drawModal(); });
+    const cpBtn = $("#tm_copy_json");
+    if (cpBtn) cpBtn.onclick = () => { copyText(payloadJson); toast("Adaptive Card JSON copied to clipboard."); };
+    const sendBtn = $("#tm_send_now");
+    if (sendBtn) sendBtn.onclick = async () => {
+      const target = ($("#tm_test_url").value || "").trim();
+      const st = $("#tm_test_status");
+      sendBtn.disabled = true;
+      sendBtn.textContent = "⏳ Posting Adaptive Card…";
+      const res = await TeamsWebhook.dispatch(curEv, samples[curEv], { force: true, overrideUrl: target });
+      st.style.display = "block";
+      if (res.ok) {
+        st.innerHTML = `<div style="background:#f0fdf4;border:1px solid #86efac;padding:10px 12px;border-radius:8px;color:#166534"><b>✅ Adaptive Card Dispatched!</b><br>${esc(res.message || "Check your Microsoft Teams channel to see the live card.")}</div>`;
+      } else {
+        st.innerHTML = `<div style="background:#fef2f2;border:1px solid #fecaca;padding:10px 12px;border-radius:8px;color:#991b1b"><b>❌ Dispatch Failed:</b> ${esc(res.message || "Unable to reach webhook URL.")}</div>`;
+      }
+      sendBtn.disabled = false;
+      sendBtn.textContent = "⚡ Send Another Test Card";
+    };
+  };
+  drawModal();
+}
+
+function openTeamsGuideModal() {
+  const m = $("#modal");
+  m.innerHTML = `<div class="modal" style="max-width:650px;width:95vw;padding:24px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="width:36px;height:36px;border-radius:8px;background:#464EB8;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px">T</span>
+        <div>
+          <h2 style="margin:0;font-size:18px;color:var(--navy)">Microsoft Teams &amp; Power Automate 3-Step Setup</h2>
+          <p class="small" style="margin:2px 0 0;color:var(--muted)">Uses modern Microsoft Teams Workflows (replaces retired Office 365 Connectors)</p>
+        </div>
+      </div>
+      <button class="modal-x" id="mX" type="button" title="Close (Esc)" style="width:28px;height:28px;font-size:18px">×</button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:11px;font-size:13px;line-height:1.5;color:#334155">
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px">
+        <b style="color:#464EB8">Step 1: Create a Teams Workflow Webhook (2 minutes)</b><br>
+        In <b>Microsoft Teams</b>, right-click your Reception or UNDSS channel &rarr; click <b>Workflows</b> &rarr; select <b>"Post to a channel when a webhook request is received"</b> &rarr; click <b>Add workflow</b> and copy the generated <code>https://...logic.azure.com...</code> URL.
+      </div>
+
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px">
+        <b style="color:#464EB8">Step 2: Paste into UN House VMS Settings</b><br>
+        Paste the URL into <b>Reception / Host Arrival Webhook URL</b> (and optionally a second private channel URL into <b>UNDSS Security Channel</b> for Watchlist, Overstay &amp; Forensic alerts), enable the toggle, and click <b>Save settings</b>.
+      </div>
+
+      <div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:12px 14px">
+        <b style="color:#3730a3">Pro Tip for UN ICT — Direct 1:1 Host Teams Chat Routing</b><br>
+        Every webhook payload includes <code>unvms.hostEmail</code> alongside the Adaptive Card. In <b>Power Automate</b>, add action <b>"Post card in a chat or channel"</b> (Post as: <i>Flow bot</i>, Post in: <i>Chat with Flow bot</i>) and set <b>Recipient</b> to:<br>
+        <code style="display:inline-block;margin-top:5px;padding:3px 7px;background:#fff;border:1px solid #c7d2fe;border-radius:5px;color:#1e3a8a">triggerBody()?['unvms']?['hostEmail']</code>
+      </div>
+    </div>
+
+    <div class="acts" style="justify-content:flex-end;gap:8px">
+      <button class="btn" id="tm_guide_prev" type="button">👁️ Preview Adaptive Card</button>
+      <button class="btn pri" id="mNo" type="button" style="background:#464EB8;border-color:#464EB8;font-weight:700">Got It</button>
+    </div>
+  </div>`;
+  m.hidden = false;
+  $("#mNo").onclick = $("#mX").onclick = () => { m.hidden = true; };
+  const gp = $("#tm_guide_prev");
+  if (gp) gp.onclick = () => openTeamsTestModal("arrival");
+}
+
 const VW_settings=()=>{
   const sitesTxt=SETTINGS.sites.map(s=>`${s.name}: ${s.buildings.join(", ")}`).join("\n");
   return head("Settings","Adapt the system to your site without changing code. Changes apply to every station straight away.")+
@@ -5998,6 +6429,74 @@ const VW_settings=()=>{
     </div>
   </div>
 
+  <!-- Microsoft Teams & Power Automate Adaptive Cards Webhook Hub -->
+  ${(() => {
+    const tc = TeamsWebhook.getConfig();
+    const ready = TeamsWebhook.isReady("reception") || TeamsWebhook.isReady("security");
+    const logCnt = TeamsWebhook.getLog().length;
+    return `<div class="panel" style="border-top:4px solid #464EB8;background:linear-gradient(180deg,#ffffff,#f5f6ff);border-radius:14px;padding:22px;box-shadow:0 4px 20px rgba(70,78,184,0.08);margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="width:26px;height:26px;border-radius:6px;background:#464EB8;color:#fff;display:inline-grid;place-items:center;font-weight:800;font-size:13px">T</span>
+            <h2 style="margin:0;font-size:18px;color:#2b3087">Microsoft Teams &amp; Power Automate Adaptive Cards</h2>
+            <span class="pill" style="background:${ready ? '#dcfce7' : '#e0e7ff'};color:${ready ? '#166534' : '#3730a3'};font-weight:700;font-size:11px;border:1px solid ${ready ? '#86efac' : '#c7d2fe'}">${ready ? '● WEBHOOK ACTIVE' : '○ CONFIGURE WEBHOOK'}</span>
+          </div>
+          <p class="small" style="margin:4px 0 0;color:#334155;max-width:780px;line-height:1.45">
+            Instant <b>Adaptive Card v1.4</b> alerts posted straight into Microsoft Teams channels or 1:1 host chats via Power Automate Workflows the moment a visitor checks in at Station 3 or triggers a UNDSS Watchlist, Overstay, or Forensic alert.
+          </p>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="btn" id="btn_teams_guide" type="button" style="font-weight:600;font-size:12px">📘 Power Automate Guide</button>
+          <button class="btn" id="btn_teams_preview" type="button" style="font-weight:600;font-size:12px;border-color:#c7d2fe;color:#3730a3;background:#eef2ff">👁️ Preview Card &amp; JSON</button>
+          <button class="btn pri" id="btn_teams_test" type="button" style="background:#464EB8;border-color:#464EB8;font-weight:700;font-size:12px;color:#fff;box-shadow:0 2px 8px rgba(70,78,184,.3)">⚡ Send Test Card</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px">
+        <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#2b3087;cursor:pointer;background:#eef2ff;border:1px solid #c7d2fe;padding:7px 12px;border-radius:8px">
+          <input id="st_teams_on" type="checkbox" ${tc.enabled ? 'checked' : ''}>
+          <span>Enable Microsoft Teams / Power Automate Webhook Dispatch</span>
+        </label>
+        ${logCnt ? `<span class="small" style="margin-left:10px;color:#475569">${logCnt} recent dispatch${logCnt === 1 ? '' : 'es'} logged</span>` : ''}
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px">
+        <div class="f">
+          <label for="st_teams_url" style="font-weight:700">Reception &amp; Host Arrival Webhook URL</label>
+          <input id="st_teams_url" type="url" value="${esc(tc.receptionWebhookUrl)}" placeholder="https://prod-xx.westeurope.logic.azure.com:443/workflows/..." style="font-size:12.5px;font-family:var(--mono)">
+          <span class="small" style="color:var(--muted)">Posts Station 3 Arrival Adaptive Cards (includes <code>unvms.hostEmail</code> for 1:1 host Teams DMs).</span>
+        </div>
+
+        <div class="f">
+          <label for="st_teams_sec_url" style="font-weight:700">UNDSS Security Operations Channel URL <span style="font-weight:400;color:var(--muted)">(Optional)</span></label>
+          <input id="st_teams_sec_url" type="url" value="${esc(tc.securityWebhookUrl)}" placeholder="Leave blank to reuse primary webhook URL" style="font-size:12.5px;font-family:var(--mono)">
+          <span class="small" style="color:var(--muted)">Routes Watchlist matches, Overstay escalations, and Suspicious Forensic logins to a private UNDSS channel.</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #c7d2fe;font-size:13px">
+        <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer">
+          <input id="st_teams_arrival" type="checkbox" ${tc.notifyArrival ? 'checked' : ''}>
+          <b>Station 3 Arrival Cards</b>
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer">
+          <input id="st_teams_watch" type="checkbox" ${tc.notifyWatchlist ? 'checked' : ''}>
+          <b>Watchlist / Sanctions Hits</b>
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer">
+          <input id="st_teams_overstay" type="checkbox" ${tc.notifyOverstay ? 'checked' : ''}>
+          <b>Overstay Alerts</b>
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer">
+          <input id="st_teams_forensic" type="checkbox" ${tc.notifyForensic ? 'checked' : ''}>
+          <b>Suspicious Forensic Logins</b>
+        </label>
+      </div>
+    </div>`;
+  })()}
+
   <div class="panel" style="border-top:3px solid #009edb;background:linear-gradient(180deg,#ffffff,#f8fbff)">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
       <div>
@@ -6044,6 +6543,9 @@ function wireSettings(){
   const bIct=$("#btn_open_ict_brief"); if(bIct) bIct.onclick=openIctBriefModal;
   const bM365Test=$("#btn_m365_test"); if(bM365Test) bM365Test.onclick=openM365TestModal;
   const bM365Guide=$("#btn_m365_guide"); if(bM365Guide) bM365Guide.onclick=openM365GuideModal;
+  const bTmGuide=$("#btn_teams_guide"); if(bTmGuide) bTmGuide.onclick=openTeamsGuideModal;
+  const bTmPrev=$("#btn_teams_preview"); if(bTmPrev) bTmPrev.onclick=()=>openTeamsTestModal("arrival");
+  const bTmTest=$("#btn_teams_test"); if(bTmTest) bTmTest.onclick=()=>openTeamsTestModal("arrival");
   const b=$("#st_save"); if(!b) return;
   b.onclick=async()=>{
     const lines=id=>$("#"+id).value.split("\n").map(x=>x.trim()).filter(Boolean);
@@ -6065,6 +6567,16 @@ function wireSettings(){
       status: "ready"
     };
 
+    const teamsConfig = {
+      enabled: $("#st_teams_on") ? $("#st_teams_on").checked : false,
+      receptionWebhookUrl: ($("#st_teams_url") ? $("#st_teams_url").value.trim() : ""),
+      securityWebhookUrl: ($("#st_teams_sec_url") ? $("#st_teams_sec_url").value.trim() : ""),
+      notifyArrival: $("#st_teams_arrival") ? $("#st_teams_arrival").checked : true,
+      notifyWatchlist: $("#st_teams_watch") ? $("#st_teams_watch").checked : true,
+      notifyOverstay: $("#st_teams_overstay") ? $("#st_teams_overstay").checked : true,
+      notifyForensic: $("#st_teams_forensic") ? $("#st_teams_forensic").checked : true
+    };
+
     const publicNotice = {
       enabled: $("#st_notice_on") ? $("#st_notice_on").checked : false,
       level: ($("#st_notice_lvl") ? $("#st_notice_lvl").value : "info") || "info",
@@ -6083,12 +6595,15 @@ function wireSettings(){
       rulesFr:fr,
       rulesVersion:changed?"UNH-"+new Date().toISOString().slice(0,10)+"-"+Date.now().toString(36).slice(-4):AGREEMENT.version,
       m365: m365Config,
+      teams: teamsConfig,
       publicNotice,
       updatedAt:now(),
       updatedBy:op()
     };
     SETTINGS.m365 = m365Config;
+    SETTINGS.teams = teamsConfig;
     SETTINGS.publicNotice = publicNotice;
+    try{localStorage.setItem("unhTeamsWebhook",JSON.stringify(teamsConfig))}catch(e){}
     try{localStorage.setItem("unhPublicNotice",JSON.stringify(publicNotice))}catch(e){}
     try{await db.collection("config").doc("settings").set(d); applySettings(d); render(); toast("Settings saved."+(changed?" Visitor rules are now version "+d.rulesVersion+".":""))}catch(e){toast("Could not save: "+e.message)}
   };
@@ -11910,15 +12425,21 @@ function doAct(a,v){
     };
 
     if(autoSuccess){
+      const teamsReady = typeof TeamsWebhook !== "undefined" && TeamsWebhook.isReady("reception") && TeamsWebhook.getConfig().notifyArrival;
       patch.hostNotified = opNow(v, 4);
       patch.hostAutoNotified = true;
-      patch.hostNotifiedVia = hostPhone && hostEmail ? "SMS/WhatsApp & M365 Email" : (hostPhone ? "SMS/WhatsApp" : "M365 Email");
+      patch.hostNotifiedVia = (hostPhone && hostEmail ? "SMS/WhatsApp & M365 Email" : (hostPhone ? "SMS/WhatsApp" : "M365 Email")) + (teamsReady ? " + Teams Card" : "");
       patch.notifiedPhone = hostPhone;
       patch.notifiedEmail = hostEmail;
-      patch.hostNotifiedNote = `Automated Station 3 check-in alert dispatched via M365 Exchange to ${hostEmail || ""} ${hostPhone || ""}`;
+      patch.hostNotifiedNote = `Automated Station 3 check-in alert dispatched via M365 Exchange${teamsReady ? " & Microsoft Teams Adaptive Card" : ""} to ${hostEmail || ""} ${hostPhone || ""}`;
       if(hostEmail && typeof dispatchM365ArrivalAlert === "function"){
         try { dispatchM365ArrivalAlert(v, hostEmail, hostPhone); } catch(e){ console.error("M365 dispatch error:", e); }
       }
+      if(typeof TeamsWebhook !== "undefined" && TeamsWebhook.notifyArrival){
+        try { TeamsWebhook.notifyArrival({ ...v, ...patch }, hostEmail, hostPhone); } catch(e){ console.error("Teams dispatch error:", e); }
+      }
+    } else if(typeof TeamsWebhook !== "undefined" && TeamsWebhook.isReady("reception") && TeamsWebhook.getConfig().notifyArrival){
+      try { TeamsWebhook.notifyArrival({ ...v, ...patch }, "", ""); } catch(e){}
     }
 
     const logAction = autoSuccess
@@ -12463,6 +12984,15 @@ if(!willUseFirebase){view=defaultView(); render();} connect();
 setInterval(()=>{
   loadDemoInvites();
   loadDemoGuests();
+  if(typeof TeamsWebhook!=="undefined" && TeamsWebhook.isReady("security") && TeamsWebhook.getConfig().notifyOverstay){
+    window._unhTeamsOverstaySent = window._unhTeamsOverstaySent || {};
+    (visitors||[]).forEach(v=>{
+      if(overstay(v) && !window._unhTeamsOverstaySent[v.id]){
+        window._unhTeamsOverstaySent[v.id] = now();
+        try{ TeamsWebhook.notifyOverstay(v); }catch(e){}
+      }
+    });
+  }
   if(!$("#modal").hidden||["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName))return;
   render();
 },8000);
