@@ -7523,13 +7523,6 @@ V.register=()=>{
   const isFsmApprover = ["sec_admin","sec_deputy","admin"].includes(myRole());
 
   return head("Register visitors","Host-managed visitor registration. Authorized UN staff register visitors directly; clearance authorization flows to the Facilities Security Manager (FSM) for UNDSS screening.")+
-  
-  `<div class="note" style="background:#eff6ff;border:1.5px solid #bfdbfe;color:#1e40af;margin-bottom:14px;padding:12px 16px;border-radius:10px;display:flex;align-items:center;gap:12px;font-size:13px">
-    <span style="font-size:22px">🛡️</span>
-    <div>
-      <b>UNDSS Strict Host-Registration Protocol:</b> As a compound security measure, visitor self-registration links are not shared with guests. <b>The hosting UN staff member completes visitor details directly</b>. Clearance flows to the Facilities Security Manager (FSM) before visitors are admitted at Station 1.
-    </div>
-  </div>`+
 
   (totalPending > 0 ? `
   <div class="panel" style="border-top:4px solid #0284c7;background:linear-gradient(180deg,#f0f9ff,#ffffff);border-radius:12px;box-shadow:0 3px 12px rgba(2,132,199,.08);margin-bottom:16px">
