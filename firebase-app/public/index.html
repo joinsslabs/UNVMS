@@ -505,12 +505,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
           <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><b>Security screening</b><span>Bags and parcels will be screened at the gate.</span></div></li>
           <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><b>Visitor pass &amp; host escort</b><span>Wear your colour-coded pass visibly at all times; your host will receive you at reception.</span></div></li>
         </ul>
-        <p style="margin:auto 0 24px;padding-top:20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <a class="pill rules-link pill-sm" href="app.html?rules">Read the visitor rules
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <button type="button" class="pill pill-sm subtle-act-btn print-brief-btn" onclick="window.print()">Print briefing
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
-        </p>
+        <p style="margin:auto 0 24px;padding-top:20px"><a class="pill rules-link pill-sm" href="app.html?rules">Read the visitor rules
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
 
         <!-- Self-Service Live Pass Lookup -->
         <div class="pass-lookup-card">
@@ -821,7 +817,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       'Portez votre badge couleur de manière visible ; votre hôte vous accueillera à la réception.'
     ]);
     swapKeepSvg('.info .rules-link', 'Lire le règlement des visiteurs');
-    swapKeepSvg('.print-brief-btn', 'Imprimer la fiche');
     swapKeepSvg('#copyAddrBtn', 'Copier l’adresse');
     swapText('.plc-head-left h4', 'Vérifier l’état de votre laissez-passer');
     swapText('.plc-head-left p', 'Saisissez votre référence et l’e-mail enregistré pour consulter votre autorisation.');
