@@ -1289,21 +1289,25 @@ function connectFirebase(){
   db.collection("config").doc("settings").onSnapshot(s=>{applySettings(s.data());if(me&&me.role!=="pending")render();if(QS.has("rules"))showRules()},()=>{});
   if(QS.has("rules")){ document.body.classList.add("guest-mode"); $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML=""; setSync(true,"Visitor rules"); return showRules(); }
   const passCode=QS.get("pass");
-  // Demo invite and pass links carry their data in the URL and are not real records.
-  // On the live system they show a notice instead of a working form or pass.
-  if(passCode==="demo"||QS.get("invite")==="demo"){
-    document.body.classList.add("guest-mode"); $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML=""; $("#nav").style.display="none";
-    setSync(true,"Demonstration link");
-    const isPass=passCode==="demo";
-    $("#main").innerHTML=`<div class="panel" style="max-width:480px;width:100%;margin:24px auto;text-align:center;padding:28px 24px">
-      <img src="un-emblem.svg" alt="United Nations" style="height:48px;margin:0 auto 14px;display:block">
-      <h1 style="font-size:20px;margin:0 0 8px">This is a demonstration link</h1>
-      <p class="sub" style="margin:0 0 16px;line-height:1.55">It was created in the system's sample-data demo and can't be used for a real visit${isPass?" or to enter UN House":""}. ${isPass?"Real visitor passes are issued after Security clears your visit.":"Real invitations come from your UN host and look like <span class=\"mono\">unhousengvms.com/app?invite=…</span> followed by a long code."}</p>
-      <div class="acts" style="justify-content:center;gap:8px;flex-wrap:wrap"><a class="btn pri" href="/">UN House visitor information</a><a class="btn" href="/app?demo">Explore the demo</a></div>
-    </div>`;
-    return;
+  if(passCode==="demo"){
+    try{
+      const p=JSON.parse(decodeURIComponent(escape(atob(QS.get("d")||""))));
+      db={collection:()=>({doc:()=>({onSnapshot:f=>{f({exists:true,id:"demo",data:()=>p});return()=>{}}})})};
+    }catch(e){}
+    document.body.classList.add("guest-mode","pass-mode");
+    $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML=""; $("#nav").style.display="none";
+    setSync(true,"Visitor pass (demo preview)");
+    return showPass(passCode);
   }
-  if(passCode==="demo"){ try{const p=JSON.parse(decodeURIComponent(escape(atob(QS.get("d")||""))));db={collection:()=>({doc:()=>({onSnapshot:f=>{f({exists:true,id:"demo",data:()=>p});return()=>{}}})})}}catch(e){} }
+  if(QS.get("invite")==="demo"){
+    try{
+      const inv=unb64(QS.get("d")||"");
+      db={collection:()=>({doc:()=>({get:async()=>({exists:true,id:inv.id,data:()=>inv}),
+        update:async p=>{ try{localStorage.setItem("unhDemoInvite:"+inv.id,JSON.stringify({...p,at:now()}))}catch(e){} }})})};
+    }catch(e){}
+    document.body.classList.add("guest-mode"); $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML="";
+    setSync(false,"Visitor pre-registration"); return showInvite("demo");
+  }
   if(passCode){ document.body.classList.add("guest-mode","pass-mode"); $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML=""; $("#nav").style.display="none"; setSync(true,"Visitor pass"); return showPass(passCode); }
   const inviteTok=new URLSearchParams(location.search).get("invite");
   if(inviteTok==="demo"){ try{ const inv=unb64(QS.get("d")||"");
@@ -2871,9 +2875,9 @@ async function openPass(v){
           ${(v.tag||v.assignedTag||v.type==="vip") ? `
             <div style="padding-top:4px;font-size:13px">
               <dt>Physical Tag</dt>
-              <dd>
+              <dd style="display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap">
                 ${v.type==="vip"?`<span class="mono" style="font-weight:800;background:#e0e7ff;color:#1e3a8a;border:1px solid #c7d2fe;padding:2px 8px;border-radius:6px;display:inline-block">⭐ VIP PASS (Protocol Escort)</span>`:
-                `<span class="mono" style="font-weight:800;background:${col.tagBg};color:${col.tagColor};border:1px solid ${col.tagBorder};padding:2px 8px;border-radius:6px;display:inline-block">🏷️ ${esc(v.tag||v.assignedTag)}${isOut?" (Returned)":""}</span> <span style="font-size:11px;font-weight:700;color:${col.primary}">[${col.lanyardText} Lanyard]</span>`}
+                `<span class="mono" style="font-weight:800;background:${col.tagBg};color:${col.tagColor};border:1px solid ${col.tagBorder};padding:2px 8px;border-radius:6px;display:inline-flex;align-items:center;gap:4px">🏷️ ${esc(v.tag||v.assignedTag)}${isOut?" (Returned)":""}</span><span style="font-size:10.5px;font-weight:750;color:${col.primary};background:${col.lightBg};border:1px solid ${col.border};padding:2px 6px;border-radius:4px;white-space:nowrap">${col.lanyardText} Lanyard</span>`}
               </dd>
             </div>
           ` : `<div style="padding-top:4px;font-size:13px"><dt>Physical Tag</dt><dd style="color:var(--muted);font-weight:600">Issued at Station 1 (${col.tagPrefix}-Series · ${col.lanyardText})</dd></div>`}
@@ -4485,15 +4489,15 @@ function showPass(code){
           ${(p.tag||p.type==="vip") ? `
             <div>
               <dt>${T.tag}</dt>
-              <dd>
+              <dd style="display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap">
                 ${p.type==="vip"?`<span class="mono" style="font-weight:800;background:#e0e7ff;color:#1e3a8a;border:1px solid #c7d2fe;padding:2px 8px;border-radius:6px;display:inline-block">⭐ VIP PASS (Protocol Escort)</span>`:
-                `<span class="mono" style="font-weight:800;background:${col.tagBg};color:${col.tagColor};border:1px solid ${col.tagBorder};padding:2px 8px;border-radius:6px;display:inline-block">🏷️ ${esc(p.tag)}${done?" (Returned)":""}</span> <span style="font-size:11px;font-weight:700;color:${col.primary}">[${col.lanyardText} Lanyard]</span>`}
+                `<span class="mono" style="font-weight:800;background:${col.tagBg};color:${col.tagColor};border:1px solid ${col.tagBorder};padding:2px 8px;border-radius:6px;display:inline-flex;align-items:center;gap:4px">🏷️ ${esc(p.tag)}${done?" (Returned)":""}</span><span style="font-size:10.5px;font-weight:750;color:${col.primary};background:${col.lightBg};border:1px solid ${col.border};padding:2px 6px;border-radius:4px;white-space:nowrap">${col.lanyardText} Lanyard</span>`}
               </dd>
             </div>
           ` : `
             <div>
               <dt>${T.tag}</dt>
-              <dd style="color:var(--muted);font-size:12.5px">Given at Gate 1 upon ID check</dd>
+              <dd style="color:var(--muted);font-size:12.5px;font-weight:600">Issued at Station 1 (${col.tagPrefix}-Series · ${col.lanyardText})</dd>
             </div>
           `}
           ${done&&p.outAt?`<div><dt>Departed</dt><dd class="mono">${new Date(p.outAt).toLocaleTimeString(dateLoc(),{hour:'2-digit',minute:'2-digit'})}</dd></div>`:""}
