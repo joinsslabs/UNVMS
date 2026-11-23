@@ -58,16 +58,16 @@ header{position:sticky;top:0;z-index:50;border-bottom:3px solid #009edb;backgrou
 .pill-ghost:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55)}
 
 /* Hero (Executive Technical Briefing) */
-.hero{background:linear-gradient(165deg,#04132c 0%,#041e42 45%,#0a3270 100%);color:#fff;padding:60px 0 54px;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.1)}
+.hero{background:linear-gradient(165deg,#04132c 0%,#041e42 45%,#0a3270 100%);color:#fff;padding:56px 0 50px;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.1)}
 .hero::after{content:"";position:absolute;inset:0;opacity:.1;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
 .hero .wrap{position:relative;z-index:1}
 .doc-meta{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:4px;background:rgba(0,158,219,.2);border:1px solid rgba(125,211,252,.35);font-family:var(--font-mono);font-size:11px;font-weight:600;color:#7dd3fc;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
 .eyebrow{font-family:var(--font-cond);font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#38bdf8}
 .hero h1{margin:10px 0 14px;font-size:clamp(30px,4.2vw,44px);line-height:1.1;letter-spacing:-.02em;max-width:880px}
-.hero p.lead{margin:0 0 26px;font-size:16px;color:#cbd5e1;max-width:780px;line-height:1.6}
+.hero p.lead{margin:0 0 24px;font-size:15.5px;color:#cbd5e1;max-width:780px;line-height:1.6}
 
 /* Executive KPI / Compliance Facts Ribbon */
-.kpi-ribbon{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:28px}
+.kpi-ribbon{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:26px}
 .kpi-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
 .kpi-box b{font-family:var(--font-cond);font-size:13px;font-weight:700;color:#e0f2fe;letter-spacing:.02em}
 .kpi-box span{font-size:11.5px;color:#94a3b8;line-height:1.35}
@@ -75,16 +75,16 @@ header{position:sticky;top:0;z-index:50;border-bottom:3px solid #009edb;backgrou
 .hero-acts .subtext{font-size:12px;color:#94a3b8;margin-left:4px}
 
 /* Sections */
-section{padding:56px 0}
+section{padding:54px 0}
 section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sec-head{margin-bottom:32px;max-width:820px}
+.sec-head{margin-bottom:30px;max-width:820px}
 .sec-head .eyebrow{color:var(--blue)}
 .sec-head h2{margin:6px 0 0;font-size:clamp(24px,3vw,32px);color:var(--navy);letter-spacing:-.015em;line-height:1.18}
 .sec-head h2::after{content:"";display:block;width:52px;height:3px;background:#009edb;margin:10px 0 12px}
 .sec-head p{margin:0;color:var(--muted);font-size:15px}
 
 /* Due-Diligence Quick-Nav Pills */
-.dd-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.dd-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:14px}
 .dd-tab-btn{background:#fff;border:1px solid var(--line-dark);padding:7px 14px;border-radius:6px;font-family:var(--font-cond);font-size:12.5px;font-weight:700;color:var(--navy);cursor:pointer;transition:all .15s}
 .dd-tab-btn:hover{background:#f0f9ff;border-color:#7dd3fc;color:var(--blue-dark)}
 .dd-tab-btn.active{background:#041e42;border-color:#041e42;color:#fff}
@@ -93,17 +93,17 @@ section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px s
 .dd-stack{display:flex;flex-direction:column;gap:20px}
 .audit-card{background:var(--card-bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px -8px rgba(4,30,66,.08);overflow:hidden;transition:border-color .15s,box-shadow .15s}
 .audit-card:hover{border-color:#cbd5e1;box-shadow:0 6px 20px -6px rgba(4,30,66,.12)}
-.audit-card-head{padding:20px 24px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.audit-card-head{padding:18px 22px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .audit-num{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:#0077b8;background:#f0f9ff;padding:3px 8px;border-radius:4px;border:1px solid #bae6fd;text-transform:uppercase}
 .audit-card.green .audit-num{color:#047857;background:#ecfdf5;border-color:#a7f3d0}
 .audit-card.indigo .audit-num{color:#4338ca;background:#eef2ff;border-color:#c7d2fe}
 .audit-card.amber .audit-num{color:#b45309;background:#fffbeb;border-color:#fde68a}
 .audit-card.navy .audit-num{color:#041e42;background:#f1f5f9;border-color:#cbd5e1}
 .audit-card-title{flex:1;min-width:280px}
-.audit-card-title h3{margin:8px 0 0;font-size:18px;color:var(--navy);line-height:1.3}
+.audit-card-title h3{margin:8px 0 0;font-size:17.5px;color:var(--navy);line-height:1.3}
 .audit-verdict{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:6px;font-size:12px;font-weight:700;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;white-space:nowrap}
-.audit-card-body{padding:22px 24px}
-.audit-lead{margin:0 0 18px;font-size:14.5px;color:#334155;line-height:1.6}
+.audit-card-body{padding:20px 22px}
+.audit-lead{margin:0 0 16px;font-size:14.5px;color:#334155;line-height:1.6}
 .audit-proofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
 .proof-box{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:5px}
 .proof-box b{font-size:13.5px;color:var(--navy);display:flex;align-items:center;gap:6px}
@@ -123,28 +123,52 @@ section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px s
 .st-green{background:#dcfce7;color:#166534}
 .st-purple{background:#f3e8ff;color:#6b21a8}
 
-/* Server-Enforced RBAC Governance Table */
-.tbl-container{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 2px 10px -4px rgba(4,30,66,.08)}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
-thead th{background:#041e42;color:#fff;text-align:left;padding:13px 16px;font-family:var(--font-cond);font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid #009edb}
-tbody td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
-tbody tr:last-child td{border-bottom:0}
-tbody tr:nth-child(even){background:#f8fafc}
-.role-badge{display:inline-block;padding:2px 7px;border-radius:4px;font-family:var(--font-mono);font-size:11px;font-weight:600;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
-.role-badge.sec{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
-.role-badge.ops{background:#fef3c7;color:#b45309;border-color:#fde68a}
-.status-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:4px;font-size:11.5px;font-weight:700;white-space:nowrap}
+/* Elevated Server-Enforced RBAC Governance Table */
+.tbl-container{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 4px 16px -8px rgba(4,30,66,.08)}
+table.rbac-table{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
+table.rbac-table thead th{background:#041e42;color:#fff;text-align:left;padding:14px 16px;font-family:var(--font-cond);font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-bottom:3px solid #009edb}
+table.rbac-table tbody tr{border-bottom:1px solid var(--line);transition:background .15s}
+table.rbac-table tbody tr:hover{background:#f1f5f9}
+table.rbac-table tbody tr.tier-header td{background:#f8fafc;padding:8px 16px;font-family:var(--font-cond);font-size:11.5px;font-weight:700;color:#0077b8;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--line-dark)}
+table.rbac-table tbody td{padding:12px 16px;vertical-align:middle}
+table.rbac-table tbody tr:last-child td{border-bottom:0}
+
+/* Role Identifier Block */
+.role-entry{display:flex;flex-direction:column;gap:3px}
+.role-title{font-size:13.5px;font-weight:700;color:var(--navy)}
+.role-tokens{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.token-badge{display:inline-block;padding:1px 6px;border-radius:3px;font-family:var(--font-mono);font-size:10.5px;font-weight:600;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.token-badge.sec{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+.token-badge.ops{background:#fef3c7;color:#b45309;border-color:#fde68a}
+
+/* Scope & Personnel */
+.scope-entry{font-size:12.5px;color:#334155;line-height:1.45}
+.scope-entry small{display:block;color:#64748b;font-size:11.5px}
+
+/* Enhanced Status Pills */
+.sp{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:5px;font-size:11.5px;font-weight:700;white-space:nowrap;line-height:1.2}
 .sp-ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.sp-blue{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
 .sp-block{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
 .sp-warn{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
-.sp-no{color:#94a3b8;font-size:12px}
-.tbl-note{padding:12px 16px;background:#f8fafc;border-top:1px solid var(--line);font-size:12px;color:#475569;display:flex;align-items:center;gap:8px}
+.sp-no{background:#f8fafc;color:#94a3b8;border:1px solid #e2e8f0}
+
+/* Elevated Server-Side Enforcement Notice */
+.rbac-callout{padding:20px 24px;background:#f0f9ff;border-top:2px solid #009edb;display:flex;gap:18px;align-items:flex-start}
+.rbac-callout-icon{width:40px;height:40px;border-radius:8px;background:#e0f2fe;display:flex;align-items:center;justify-content:center;color:#0077b8;flex-shrink:0}
+.rbac-callout-text h4{margin:0 0 4px;font-size:15px;color:var(--navy);font-weight:700}
+.rbac-callout-text p{margin:0 0 10px;font-size:13px;color:#334155;line-height:1.55}
+.rbac-rule-tags{display:flex;gap:6px;flex-wrap:wrap}
+.rbac-rule-tags code{font-size:11px;background:#fff;border-color:#bae6fd;color:#0369a1}
 
 /* Built-in Compliance Safeguards Deck */
 .guards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .guard-card{background:#fff;border:1px solid var(--line);border-left:4px solid #009edb;border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 8px -2px rgba(4,30,66,.05)}
 .guard-card b{font-size:14px;color:var(--navy)}
 .guard-card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+
+/* Print-Only Elements (Hidden on Screen) */
+.print-only{display:none}
 
 /* Footer */
 footer{background:#04132c;color:#94a3b8;padding:38px 0;font-size:13px;border-top:3px solid #009edb}
@@ -153,7 +177,7 @@ footer a{color:#7dd3fc;font-weight:600}
 footer a:hover{text-decoration:underline}
 .foot-meta{display:flex;align-items:center;gap:10px;font-size:12px;color:#64748b}
 
-/* Responsive & Print Styles */
+/* Responsive & Mobile Layout */
 @media (max-width:980px){
   .links{display:none}
   .topo-grid{grid-template-columns:1fr 1fr}
@@ -164,26 +188,113 @@ footer a:hover{text-decoration:underline}
   .brand small{display:none}
   .audit-card-head{flex-direction:column}
 }
+
+/* ==========================================================================
+   STRICT 2-PAGE EXECUTIVE A4 PRINT ENGINE
+   Page 1: Executive Briefing & 5 Due Diligence Questions
+   Page 2: System Topology, Elevated RBAC Matrix & Compliance Safeguards
+   ========================================================================== */
 @media print{
-  @page{size:A4;margin:12mm 13mm}
+  @page{size:A4 portrait;margin:8mm 10mm}
   header,.hero-acts,.dd-tabs,footer{display:none!important}
-  body{background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .hero{background:#fff!important;color:#041e42!important;padding:0 0 16px!important;border-bottom:2.5px solid #009edb!important}
-  .hero::after{display:none}
-  .hero h1{color:#041e42!important;font-size:20px!important}
-  .hero p.lead{color:#334155!important;font-size:11.5px!important;margin-bottom:12px!important}
-  .kpi-ribbon{grid-template-columns:repeat(3,1fr)!important;gap:6px!important;margin-bottom:10px!important}
-  .kpi-box{background:#f8fafc!important;border-color:#cbd5e1!important;padding:6px 8px!important}
-  .kpi-box b{color:#041e42!important;font-size:11px!important}
-  .kpi-box span{color:#475569!important;font-size:9.5px!important}
-  section{padding:14px 0!important}
-  .audit-card,.topo-card,.guard-card{break-inside:avoid;box-shadow:none!important;border:1px solid #cbd5e1!important}
-  .audit-card-head{padding:12px 14px!important;background:#f8fafc!important}
-  .audit-card-body{padding:12px 14px!important}
-  .proof-box{background:#fff!important;border:1px solid #e2e8f0!important;padding:8px 10px!important}
-  .tbl-container{border:1px solid #cbd5e1!important}
-  thead th{background:#041e42!important;color:#fff!important;padding:8px 10px!important}
-  tbody td{padding:7px 10px!important;font-size:11px!important}
+  .print-only{display:block!important}
+  body{background:#fff!important;color:#0f172a!important;font-size:9pt!important;line-height:1.32!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .wrap{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}
+  
+  /* Print Header (Pages 1 & 2) */
+  .print-head{display:flex!important;justify-content:space-between;align-items:center;border-bottom:2px solid #009edb;padding-bottom:5px;margin-bottom:7px}
+  .print-head-brand{display:flex;align-items:center;gap:8px}
+  .print-head-brand img{height:28px;width:auto}
+  .print-head-brand b{display:block;font-size:9.5pt;font-family:var(--font-cond);text-transform:uppercase;color:#041e42;letter-spacing:.05em}
+  .print-head-brand small{display:block;font-size:7.5pt;color:#64748b}
+  .print-head-meta{text-align:right;font-size:7.5pt;color:#475569;line-height:1.3;font-family:var(--font-mono)}
+
+  /* PAGE 1: Header + Due Diligence */
+  .hero{background:#fff!important;color:#041e42!important;padding:0 0 4px!important;border-bottom:1px solid #cbd5e1!important;margin-bottom:6px!important}
+  .hero::after,.doc-meta{display:none!important}
+  .hero .eyebrow{font-size:7.5pt!important;margin-bottom:2px!important;color:#0077b8!important}
+  .hero h1{font-size:13pt!important;margin:1px 0 3px!important;color:#041e42!important;line-height:1.15!important}
+  .hero p.lead{font-size:8pt!important;color:#334155!important;margin:0 0 5px!important;line-height:1.25!important}
+  
+  .kpi-ribbon{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:4px!important;margin-bottom:6px!important}
+  .kpi-box{background:#f8fafc!important;border:1px solid #cbd5e1!important;padding:3px 5px!important;border-radius:4px!important}
+  .kpi-box b{font-size:7pt!important;color:#041e42!important;display:block!important}
+  .kpi-box span{font-size:6.2pt!important;color:#64748b!important;display:block!important}
+
+  #diligence{padding:0!important;page-break-after:always!important;break-after:page!important}
+  #diligence .sec-head{margin-bottom:5px!important}
+  #diligence .sec-head .eyebrow{font-size:7.5pt!important;color:#0077b8!important}
+  #diligence .sec-head h2{font-size:10pt!important;margin:1px 0!important}
+  #diligence .sec-head h2::after{display:none!important}
+  #diligence .sec-head p{font-size:7.5pt!important;color:#64748b!important}
+
+  .dd-stack{display:grid!important;grid-template-columns:1fr 1fr!important;gap:5px!important}
+  .audit-card{border:1px solid #cbd5e1!important;border-radius:4px!important;box-shadow:none!important;break-inside:avoid!important}
+  .audit-card#q5{grid-column:span 2!important}
+  .audit-card-head{padding:4px 6px!important;background:#f8fafc!important;border-bottom:1px solid #cbd5e1!important;gap:4px!important}
+  .audit-num{font-size:6.5pt!important;padding:1px 3px!important}
+  .audit-card-title h3{font-size:8pt!important;margin:1px 0 0!important;font-weight:700!important}
+  .audit-verdict{font-size:6.5pt!important;padding:1px 4px!important}
+  .audit-card-body{padding:4px 6px!important}
+  .audit-lead{font-size:7pt!important;margin:0 0 3px!important;line-height:1.2!important}
+  .audit-proofs{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:4px!important}
+  .proof-box{background:#fff!important;border:1px solid #e2e8f0!important;padding:3px 4px!important;border-radius:3px!important}
+  .proof-box b{font-size:6.8pt!important}
+  .proof-box b::before{display:none!important}
+  .proof-box p{font-size:6.2pt!important;line-height:1.15!important;color:#475569!important}
+
+  /* PAGE 2: Topology, RBAC & Safeguards */
+  #topology{padding:0!important;margin-bottom:6px!important}
+  #topology .sec-head{margin-bottom:4px!important}
+  #topology .sec-head .eyebrow{font-size:7.5pt!important;color:#0077b8!important}
+  #topology .sec-head h2{font-size:10pt!important;margin:1px 0!important}
+  #topology .sec-head h2::after{display:none!important}
+  #topology .sec-head p{font-size:7.5pt!important;color:#64748b!important}
+
+  .topo-grid{grid-template-columns:repeat(4,1fr)!important;gap:4px!important}
+  .topo-card{border:1px solid #cbd5e1!important;border-radius:4px!important;padding:5px 6px!important;box-shadow:none!important;break-inside:avoid!important}
+  .topo-badge{font-size:6.2pt!important;padding:1px 3px!important}
+  .topo-card h4{font-size:7.5pt!important;margin:2px 0!important}
+  .topo-card ul{padding-left:11px!important;font-size:6.5pt!important;gap:1.5px!important}
+
+  #rbac{padding:0!important;margin-bottom:6px!important}
+  #rbac .sec-head{margin-bottom:4px!important}
+  #rbac .sec-head .eyebrow{font-size:7.5pt!important;color:#0077b8!important}
+  #rbac .sec-head h2{font-size:10pt!important;margin:1px 0!important}
+  #rbac .sec-head h2::after{display:none!important}
+  #rbac .sec-head p{font-size:7.5pt!important;color:#64748b!important}
+
+  .tbl-container{border:1px solid #cbd5e1!important;border-radius:4px!important;box-shadow:none!important}
+  table.rbac-table{min-width:100%!important;font-size:6.8pt!important}
+  table.rbac-table thead th{background:#041e42!important;color:#fff!important;padding:4px 6px!important;font-size:6.8pt!important}
+  table.rbac-table tbody tr.tier-header td{background:#f1f5f9!important;padding:3px 6px!important;font-size:6.5pt!important;color:#0077b8!important}
+  table.rbac-table tbody td{padding:3px 6px!important;font-size:6.5pt!important;border-bottom:1px solid #e2e8f0!important}
+  .role-title{font-size:7pt!important}
+  .token-badge{font-size:6pt!important;padding:1px 3px!important}
+  .scope-entry{font-size:6.5pt!important}
+  .scope-entry small{font-size:6pt!important}
+  .sp{font-size:6.2pt!important;padding:1px 4px!important}
+  
+  .rbac-callout{padding:5px 8px!important;gap:8px!important}
+  .rbac-callout-icon{width:22px!important;height:22px!important}
+  .rbac-callout-icon svg{width:14px!important;height:14px!important}
+  .rbac-callout-text h4{font-size:7.5pt!important;margin:0 0 2px!important}
+  .rbac-callout-text p{font-size:6.5pt!important;margin:0 0 3px!important;line-height:1.2!important}
+  .rbac-rule-tags code{font-size:5.8pt!important;padding:1px 3px!important}
+
+  #safeguards{padding:0!important;margin-bottom:6px!important}
+  #safeguards .sec-head{margin-bottom:4px!important}
+  #safeguards .sec-head .eyebrow{font-size:7.2pt!important;color:#0077b8!important}
+  #safeguards .sec-head h2{font-size:9.5pt!important;margin:1px 0!important}
+  #safeguards .sec-head h2::after{display:none!important}
+  #safeguards .sec-head p{font-size:7pt!important;color:#64748b!important}
+
+  .guards-grid{grid-template-columns:repeat(4,1fr)!important;gap:4px!important}
+  .guard-card{border:1px solid #cbd5e1!important;border-left:3px solid #009edb!important;border-radius:4px!important;padding:4px 6px!important;box-shadow:none!important;break-inside:avoid!important}
+  .guard-card b{font-size:7.2pt!important}
+  .guard-card p{font-size:6.2pt!important;line-height:1.2!important}
+
+  .print-signoff{display:flex!important;justify-content:space-between;align-items:center;border-top:1px solid #cbd5e1;padding-top:4px;margin-top:5px;font-size:6.2pt;color:#64748b;font-family:var(--font-mono)}
 }
 </style>
 </head>
@@ -224,6 +335,25 @@ footer a:hover{text-decoration:underline}
   </div>
 </header>
 
+<!-- PRINT-ONLY HEADER FOR PAGE 1 -->
+<div class="print-only">
+  <div class="wrap">
+    <div class="print-head">
+      <div class="print-head-brand">
+        <img src="un-emblem.svg" alt="United Nations">
+        <div>
+          <b>United Nations Common Services · UN House Abuja</b>
+          <small>ICT, UNDSS Security &amp; OMT Technical Dossier · Executive Due Diligence</small>
+        </div>
+      </div>
+      <div class="print-head-meta">
+        <div>Doc ID: <b>UNVMS-SEC-2026-v2.4</b></div>
+        <div>Classification: <b>OFFICIAL / UN RESTRICTED</b> · Page <b>1 of 2</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <section class="hero">
   <div class="wrap">
     <div class="doc-meta">UNVMS-SEC-2026-v2.4 · Technical Reference Dossier · UN Common Services</div>
@@ -259,9 +389,9 @@ footer a:hover{text-decoration:underline}
     </div>
 
     <div class="hero-acts">
-      <button type="button" class="pill pill-pri" onclick="window.print()">🖨️ Print / Save PDF Dossier</button>
+      <button type="button" class="pill pill-pri" onclick="window.print()">🖨️ Print / Save 2-Page Executive PDF Dossier</button>
       <a class="pill pill-ghost" href="app.html?demo">⚡ Explore Live Interactive Sandbox →</a>
-      <span class="subtext">A4 Executive Print Optimized · Verified for 2026 UN Compound Audits</span>
+      <span class="subtext">A4 Executive Print Ready · Formatted as an Exact 2-Page Briefing Document</span>
     </div>
   </div>
 </section>
@@ -427,6 +557,25 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
+<!-- PRINT-ONLY HEADER FOR PAGE 2 -->
+<div class="print-only">
+  <div class="wrap">
+    <div class="print-head">
+      <div class="print-head-brand">
+        <img src="un-emblem.svg" alt="United Nations">
+        <div>
+          <b>United Nations Common Services · UN House Abuja</b>
+          <small>System Topology, Server-Enforced RBAC Governance Matrix &amp; Hardened Safeguards</small>
+        </div>
+      </div>
+      <div class="print-head-meta">
+        <div>Doc Ref: <b>UNVMS-SEC-2026-v2.4</b></div>
+        <div>Classification: <b>OFFICIAL / UN RESTRICTED</b> · Page <b>2 of 2</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <section class="alt" id="topology">
   <div class="wrap">
     <div class="sec-head">
@@ -487,84 +636,187 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Section 03 · Access Control &amp; Segregation of Duties</div>
-      <h2>Server-Enforced RBAC Matrix.</h2>
+      <h2>Server-Enforced RBAC Governance Matrix.</h2>
       <p>Every role boundary below is verified on the database server in <code>firestore.rules</code> — never trusted solely to client-side UI controls.</p>
     </div>
 
     <div class="tbl-container">
-      <table>
+      <table class="rbac-table">
         <thead>
           <tr>
-            <th>Role Identifier</th>
-            <th>Personnel Designation &amp; Scope</th>
-            <th>Approve Visits</th>
-            <th>Watchlist Override</th>
-            <th>Station Operations (Gate / Tag / Out)</th>
-            <th>Forensic Audit &amp; IP Block</th>
+            <th style="width:23%">Role Identifier &amp; Token</th>
+            <th style="width:25%">Personnel Designation &amp; Scope</th>
+            <th style="width:13%">Approve Visits</th>
+            <th style="width:13%">Watchlist Override</th>
+            <th style="width:14%">Station Operations</th>
+            <th style="width:12%">Forensic Audit &amp; Lock</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td><span class="role-badge sec">sec_admin</span> <span class="role-badge">admin</span></td>
-            <td><b>UNDSS Facilities Security Manager (FSM)</b> &amp; ICT Admin</td>
-            <td><span class="status-pill sp-ok">✓ Primary (Tier 1)</span></td>
-            <td><span class="status-pill sp-ok">✓ With Logged Reason</span></td>
-            <td><span class="status-pill sp-ok">✓ Full Compound Oversight</span></td>
-            <td><span class="status-pill sp-ok">✓ View, Flag &amp; Block</span></td>
+          <!-- Tier 1 -->
+          <tr class="tier-header">
+            <td colspan="6">Tier 1 · Security Command &amp; Systems Administration</td>
           </tr>
           <tr>
-            <td><span class="role-badge sec">sec_deputy</span> <span class="role-badge ops">approver</span></td>
-            <td><b>Deputy Security Officer</b> / Designated Alternate</td>
-            <td><span class="status-pill sp-ok">✓ Alternate (Not Own)</span></td>
-            <td><span class="status-pill sp-warn">⚠ Flag Only</span></td>
-            <td><span class="status-pill sp-ok">✓ Gate, Reception &amp; Out</span></td>
-            <td><span class="status-pill sp-no">— Restricted to FSM</span></td>
+            <td>
+              <div class="role-entry">
+                <span class="role-title">Security Admin &amp; ICT</span>
+                <div class="role-tokens">
+                  <span class="token-badge sec">sec_admin</span>
+                  <span class="token-badge">admin</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="scope-entry">
+                <b>UNDSS Facilities Security Manager (FSM)</b> &amp; Compound ICT Systems Admin
+                <small>Tier 1 compound-wide security &amp; policy override authority</small>
+              </div>
+            </td>
+            <td><span class="sp sp-ok">✓ Full Authority</span></td>
+            <td><span class="sp sp-ok">✓ Logged Reason</span></td>
+            <td><span class="sp sp-ok">✓ Full Oversight</span></td>
+            <td><span class="sp sp-ok">✓ View, Flag &amp; Block</span></td>
           </tr>
           <tr>
-            <td><span class="role-badge ops">gate</span></td>
-            <td><b>Station 1 Gate Officer</b> (Primary Perimeter)</td>
-            <td><span class="status-pill sp-warn">⚠ Emergency Alt.</span></td>
-            <td><span class="status-pill sp-block">✕ Blocked by Server</span></td>
-            <td><span class="status-pill sp-ok">✓ Admit Gate 1 &amp; Out</span></td>
-            <td><span class="status-pill sp-no">— No Access</span></td>
+            <td>
+              <div class="role-entry">
+                <span class="role-title">Deputy Security Officer</span>
+                <div class="role-tokens">
+                  <span class="token-badge sec">sec_deputy</span>
+                  <span class="token-badge ops">approver</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="scope-entry">
+                <b>Deputy Security Officer (DSO)</b> / Designated Alternate Approver
+                <small>Operational delegate for visitor clearance &amp; watch monitoring</small>
+              </div>
+            </td>
+            <td><span class="sp sp-blue">✓ Alternate Only</span></td>
+            <td><span class="sp sp-warn">⚠ Flag Only</span></td>
+            <td><span class="sp sp-blue">✓ Gate 1 &amp; Rec</span></td>
+            <td><span class="sp sp-no">— Restricted</span></td>
+          </tr>
+
+          <!-- Tier 2 -->
+          <tr class="tier-header">
+            <td colspan="6">Tier 2 · Compound Security Posts &amp; Station Operators</td>
           </tr>
           <tr>
-            <td><span class="role-badge ops">docs</span></td>
-            <td><b>Station 2 Documentation Officer</b> (ID Custody)</td>
-            <td><span class="status-pill sp-no">— No Access</span></td>
-            <td><span class="status-pill sp-block">✕ Blocked by Server</span></td>
-            <td><span class="status-pill sp-ok">✓ Issue Lanyard &amp; Out</span></td>
-            <td><span class="status-pill sp-no">— No Access</span></td>
+            <td>
+              <div class="role-entry">
+                <span class="role-title">Perimeter Gate Officer</span>
+                <div class="role-tokens"><span class="token-badge ops">gate</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="scope-entry">
+                <b>Station 1 · Main Gate Reception Officer</b>
+                <small>QR pass verification, vehicle clearance &amp; watchlist screening</small>
+              </div>
+            </td>
+            <td><span class="sp sp-warn">⚠ Emergency Alt</span></td>
+            <td><span class="sp sp-block">✕ Server Blocked</span></td>
+            <td><span class="sp sp-blue">✓ Gate 1 &amp; Out</span></td>
+            <td><span class="sp sp-no">— No Access</span></td>
           </tr>
           <tr>
-            <td><span class="role-badge ops">reception</span></td>
-            <td><b>Station 3 Main Reception Desk</b></td>
-            <td><span class="status-pill sp-no">— No Access</span></td>
-            <td><span class="status-pill sp-block">✕ Blocked by Server</span></td>
-            <td><span class="status-pill sp-ok">✓ Check-in, Alert &amp; Out</span></td>
-            <td><span class="status-pill sp-no">— No Access</span></td>
+            <td>
+              <div class="role-entry">
+                <span class="role-title">Documentation &amp; Custody</span>
+                <div class="role-tokens"><span class="token-badge ops">docs</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="scope-entry">
+                <b>Station 2 · ID Custody &amp; Documentation Officer</b>
+                <small>Physical ID verification, air-gap safe keeping &amp; lanyard issuance</small>
+              </div>
+            </td>
+            <td><span class="sp sp-no">— No Access</span></td>
+            <td><span class="sp sp-block">✕ Server Blocked</span></td>
+            <td><span class="sp sp-blue">✓ Tag Custody &amp; Out</span></td>
+            <td><span class="sp sp-no">— No Access</span></td>
           </tr>
           <tr>
-            <td><span class="role-badge">vip</span></td>
-            <td><b>Station 4 Protocol Officer</b> (Diplomatic Escort)</td>
-            <td><span class="status-pill sp-no">— No Access</span></td>
-            <td><span class="status-pill sp-block">✕ Blocked by Server</span></td>
-            <td><span class="status-pill sp-ok">✓ VIP Fast-Track &amp; Out</span></td>
-            <td><span class="status-pill sp-no">— No Access</span></td>
+            <td>
+              <div class="role-entry">
+                <span class="role-title">Main Reception Desk</span>
+                <div class="role-tokens"><span class="token-badge ops">reception</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="scope-entry">
+                <b>Station 3 · Main Complex Receptionist</b>
+                <small>Host arrival notification (Teams webhook), badge check &amp; escort handover</small>
+              </div>
+            </td>
+            <td><span class="sp sp-no">— No Access</span></td>
+            <td><span class="sp sp-block">✕ Server Blocked</span></td>
+            <td><span class="sp sp-blue">✓ Check-in &amp; Alert</span></td>
+            <td><span class="sp sp-no">— No Access</span></td>
           </tr>
           <tr>
-            <td><span class="role-badge">host</span></td>
-            <td><b>Verified UN Agency Staff Member</b></td>
-            <td><span class="status-pill sp-block">✕ Cannot Self-Approve</span></td>
-            <td><span class="status-pill sp-no">— No Access</span></td>
-            <td><span class="status-pill sp-warn">⚠ Own Guests Only</span></td>
-            <td><span class="status-pill sp-no">— No Access</span></td>
+            <td>
+              <div class="role-entry">
+                <span class="role-title">Protocol &amp; Diplomatic</span>
+                <div class="role-tokens"><span class="token-badge">vip</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="scope-entry">
+                <b>Station 4 · Diplomatic Protocol Officer</b>
+                <small>Fast-track escort for Ambassadors, Ministers, Heads of Agency &amp; VIPs</small>
+              </div>
+            </td>
+            <td><span class="sp sp-no">— No Access</span></td>
+            <td><span class="sp sp-block">✕ Server Blocked</span></td>
+            <td><span class="sp sp-blue">✓ VIP Track &amp; Out</span></td>
+            <td><span class="sp sp-no">— No Access</span></td>
+          </tr>
+
+          <!-- Tier 3 -->
+          <tr class="tier-header">
+            <td colspan="6">Tier 3 · Resident UN Agencies &amp; Staff Personnel</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="role-entry">
+                <span class="role-title">UN Agency Host Staff</span>
+                <div class="role-tokens"><span class="token-badge">host</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="scope-entry">
+                <b>Verified UN Agency Staff Member</b>
+                <small>Authenticated staff across UNDP, UNICEF, WHO, WFP, UNHCR, etc.</small>
+              </div>
+            </td>
+            <td><span class="sp sp-block">✕ Cannot Self-Approve</span></td>
+            <td><span class="sp sp-no">— No Access</span></td>
+            <td><span class="sp sp-warn">⚠ Own Guests Only</span></td>
+            <td><span class="sp sp-no">— No Access</span></td>
           </tr>
         </tbody>
       </table>
-      <div class="tbl-note">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0077b8" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-        <span><b>Enforcement Note:</b> All permissions above are hard-coded in <code>firestore.rules</code>. Bypassing client-side JavaScript or sending forged API requests produces immediate database permission errors (<code>PERMISSION_DENIED</code>).</span>
+
+      <!-- Server-Side Enforcement Notice -->
+      <div class="rbac-callout">
+        <div class="rbac-callout-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="rbac-callout-text">
+          <h4>Server-Side Engine Enforcement Guaranteed</h4>
+          <p>All role boundaries above are compiled and evaluated server-side in <code>firestore.rules</code>. Because security rules run on the cloud database engine prior to committing any document write, client-side UI tampering, modified JavaScript state, or spoofed direct API calls are rejected instantly with <code>PERMISSION_DENIED</code> (HTTP 403).</p>
+          <div class="rbac-rule-tags">
+            <code>request.auth != null</code>
+            <code>request.auth.token.email.matches('.*@(un\\.org|undp\\.org|who\\.int|...)')</code>
+            <code>resource.data.hostUid != request.auth.uid</code>
+            <code>!exists(/databases/$(database)/documents/accessBlocks/$(request.auth.uid))</code>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -595,6 +847,12 @@ footer a:hover{text-decoration:underline}
         <b>Strict Content Security Policy (CSP)</b>
         <p>Locks script execution, forbids framing (<code>frame-ancestors 'none'</code>), and isolates compound operations from third-party advertising trackers or external analytics.</p>
       </div>
+    </div>
+
+    <!-- Print Sign-off Footer -->
+    <div class="print-signoff">
+      <span>UN House Abuja · UN Common Services · Official Technical Dossier v2.4</span>
+      <span>Certified by UNDSS Facilities Security Management &amp; Inter-Agency ICT Taskforce</span>
     </div>
   </div>
 </section>
