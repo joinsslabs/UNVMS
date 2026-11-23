@@ -6198,14 +6198,47 @@ V.dashboard=()=>{
   const al=alerts();
   return head("Live overview",`Everything happening across the four stations right now. Visiting hours: 08:00 – 17:00. Updated ${fmtT(now())}.`)+
   (visitors.some(v=>v.example)?`<div class="banner"><span>These are example records for testing.</span><div class="acts"><button class="btn" id="loadEx">Reset sample records</button><button class="btn" id="clearEx">Remove example records</button></div></div>`:!DEMO?`<div class="note" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>${visitors.length?"Showing live records only.":"No visitors recorded yet. Register the first one under <b>Register visitors</b>, or load sample records to try the workflow."}</span><div class="acts"><button class="btn pri" id="loadEx">Load sample records</button><a class="btn" href="?demo">Guided demo</a></div></div>`:"")+
-  `<style>.kpi-click{cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative}.kpi-click:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(15,23,42,.35)}.kpi-click:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}.kpi-click::after{content:"View ›";position:absolute;right:10px;bottom:8px;font-size:10.5px;font-weight:700;opacity:.5}.kpi-click:hover::after{opacity:1}</style>
+  `<style>
+    .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:18px}
+    .kpi{background:#ffffff;border:1px solid #e2e8f0;border-top:3.5px solid #0284c7;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 3px rgba(0,0,0,0.04);transition:all .16s ease;min-height:92px}
+    .kpi-click{cursor:pointer;position:relative}
+    .kpi-click:hover{transform:translateY(-2px);box-shadow:0 8px 20px -6px rgba(2,132,199,0.18);border-color:#0284c7}
+    .kpi-click:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+    .kpi-click::after{content:"View ›";position:absolute;right:12px;bottom:10px;font-size:10px;font-weight:750;color:#94a3b8;transition:color .15s}
+    .kpi-click:hover::after{color:#0284c7}
+    .kpi .n{font-size:32px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1;margin-bottom:6px;color:#082244}
+    .kpi .l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748b;line-height:1.3}
+    .kpi.ok{border-top-color:#10b981}.kpi.ok .n{color:#047857}
+    .kpi.alert{border-top-color:#f59e0b;background:#fffdf7}.kpi.alert .n{color:#b45309}
+    .kpi.hot-alert{border-top-color:#ef4444;background:#fffafa}.kpi.hot-alert .n{color:#dc2626}
+    @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:620px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  </style>
   <div class="kpis">
-    <div class="kpi kpi-click" role="button" tabindex="0" aria-label="Show list" onclick="kpiOpen('expected')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('expected')}"><div class="n">${exp.length}</div><div class="l">Expected today</div></div>
-    <div class="kpi kpi-click ok" role="button" tabindex="0" aria-label="Show list" onclick="kpiOpen('inside')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('inside')}"><div class="n">${inside.length}</div><div class="l">On premises</div></div>
-    <div class="kpi kpi-click" role="button" tabindex="0" aria-label="Show list" onclick="kpiOpen('waiting')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('waiting')}"><div class="n">${wait.length}</div><div class="l">Waiting for host</div></div>
-    <div class="kpi kpi-click ${pend.length?"alert":""}" role="button" tabindex="0" aria-label="Show list" onclick="kpiOpen('pending')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('pending')}"><div class="kpi ${pend.length?"alert":""}"><div class="n">${pend.length}</div><div class="l">Pending clearances</div></div>
-    <div class="kpi kpi-click" role="button" tabindex="0" aria-label="Show list" onclick="kpiOpen('tags')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('tags')}"><div class="n">${tagsOut.length}</div><div class="l">Tags issued</div></div>
-    <div class="kpi kpi-click ${exc.length?"alert":""}" role="button" tabindex="0" aria-label="Show list" onclick="kpiOpen('exceptions')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('exceptions')}"><div class="kpi ${exc.length?"alert":""}"><div class="n">${exc.length}</div><div class="l">Exceptions</div></div>
+    <div class="kpi kpi-click" role="button" tabindex="0" aria-label="Show expected visitors" onclick="kpiOpen('expected')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('expected')}">
+      <div class="n">${exp.length}</div>
+      <div class="l">Expected Today</div>
+    </div>
+    <div class="kpi kpi-click ok" role="button" tabindex="0" aria-label="Show visitors on premises" onclick="kpiOpen('inside')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('inside')}">
+      <div class="n">${inside.length}</div>
+      <div class="l">On Premises</div>
+    </div>
+    <div class="kpi kpi-click" role="button" tabindex="0" aria-label="Show waiting visitors" onclick="kpiOpen('waiting')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('waiting')}">
+      <div class="n">${wait.length}</div>
+      <div class="l">Waiting for Host</div>
+    </div>
+    <div class="kpi kpi-click ${pend.length?'alert':''}" role="button" tabindex="0" aria-label="Show pending clearances" onclick="kpiOpen('pending')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('pending')}">
+      <div class="n">${pend.length}</div>
+      <div class="l">Pending Clearances</div>
+    </div>
+    <div class="kpi kpi-click" role="button" tabindex="0" aria-label="Show issued tags" onclick="kpiOpen('tags')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('tags')}">
+      <div class="n">${tagsOut.length}</div>
+      <div class="l">Tags Issued</div>
+    </div>
+    <div class="kpi kpi-click ${exc.length?'hot-alert':''}" role="button" tabindex="0" aria-label="Show security exceptions" onclick="kpiOpen('exceptions')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('exceptions')}">
+      <div class="n">${exc.length}</div>
+      <div class="l">Security Exceptions</div>
+    </div>
   </div>
   <div class="grid2">
     <div class="panel"><h2>Occupancy by building</h2>
