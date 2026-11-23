@@ -2879,6 +2879,52 @@ async function openPass(v){
 }
 /* The visitor's own pass page: app.html?pass=CODE (no sign-in). */
 
+/* Helper: prompt 1-click dispatch for digital pass upon approval */
+async function promptPassDispatch(v){
+  if(!v) return;
+  let p; try{ p = await ensurePass(v); }catch(e){ return; }
+  const url = passUrl(p.id);
+  const digits = String(v.phone||"").replace(/[^\d]/g,"").replace(/^0/,"234");
+  const msg = `Hello ${v.name}, your security clearance for UN House Abuja has been approved for ${new Date(v.expected||now()).toLocaleDateString()}. Show your official digital pass at the gate along with your photo ID:\n${url}`;
+  
+  const m = $("#modal");
+  m.innerHTML = `<div class="modal" style="max-width:520px;padding:22px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <div style="width:44px;height:44px;border-radius:12px;background:#ecfdf5;color:#059669;display:grid;place-items:center;font-size:22px;border:1.5px solid #a7f3d0">✉️</div>
+      <div style="flex:1">
+        <h2 style="margin:0;font-size:18px;color:#064e3b">Security Clearance Granted: Dispatch Pass</h2>
+        <p class="small" style="margin:2px 0 0;color:var(--muted)">${esc(v.name)} is now cleared. Dispatch their digital access pass link below.</p>
+      </div>
+      <button class="modal-x" id="mX" type="button" title="Close">×</button>
+    </div>
+
+    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin:12px 0;font-size:13px;line-height:1.5">
+      <div><b>Visitor:</b> ${esc(v.name)} ${v.org?`(${esc(v.org)})`:""}</div>
+      <div><b>Email:</b> <span class="mono" style="color:#0284c7">${esc(v.visitorEmail || "No email on record")}</span></div>
+      <div><b>Mobile / WhatsApp:</b> <span class="mono">${esc(v.phone || "—")}</span></div>
+      <div><b>Host:</b> ${esc(v.host)} (${esc(v.agency)})</div>
+    </div>
+
+    <div class="f" style="margin-bottom:12px">
+      <label style="font-weight:700">Official Pass URL</label>
+      <input id="m_cleared_url" value="${esc(url)}" readonly style="font-size:12.5px;padding:8px 10px;background:#fff">
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+      ${v.visitorEmail ? `<a class="btn pri" id="m_dispatch_email" style="flex:1;justify-content:center;background:#0284c7;font-size:13px;padding:8px 14px" href="mailto:${esc(v.visitorEmail)}?subject=${encodeURIComponent("Your Official UN House Abuja Visitor Pass [" + (v.ref||"") + "]")}&body=${encodeURIComponent(msg)}" target="_blank" rel="noopener">✉️ Send Email via Outlook</a>` : ""}
+      <a class="btn" id="m_dispatch_wa" style="padding:8px 14px;font-size:13px" href="https://wa.me/${digits.length>=10?digits:""}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <button class="btn" id="m_dispatch_copy" style="padding:8px 14px;font-size:13px" type="button">📋 Copy Link</button>
+      <button class="btn" id="mNo" style="padding:8px 14px;font-size:13px" type="button">Done</button>
+    </div>
+  </div>`;
+  m.hidden = false;
+  $("#mNo").onclick = $("#mX").onclick = () => { m.hidden = true; };
+  $("#m_dispatch_copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(url); toast("Digital pass link copied."); }
+    catch(e) { $("#m_cleared_url").select(); }
+  };
+}
+
 /* Scanning: works for digital passes (UNHPASS:code) and paper badges (reference number). */
 async function handleScan(txt){
   txt=String(txt||"").trim(); let v=null, p=null;
@@ -7628,7 +7674,6 @@ V.register=()=>{
 
   `<div class="panel" style="padding:0;overflow:hidden;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)">
     <div style="background:linear-gradient(135deg,#092653 0%,#0b3a7a 100%);color:#fff;padding:20px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-      <div style="width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:22px;flex-shrink:0">👤</div>
       <div style="flex:1;min-width:220px">
         <h2 style="margin:0;color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
           Host-Registered Visitor Form
@@ -10863,7 +10908,10 @@ function doAct(a,v){
       decidedByUid:myUid(),
       decidedAt:now(),
       rejectReason:""
-    }).then(()=>toast(`✓ ${v.name} cleared by UNDSS. Dispatched to Station 1 as Expected Guest.`));
+    }).then(()=>{
+      toast(`✓ ${v.name} cleared by UNDSS. Dispatched to Station 1 as Expected Guest.`);
+      promptPassDispatch(v);
+    });
   }
   if(a==="reject"){
     return modal(`<h2>Reject ${esc(v.name)}'s request?</h2>
