@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>UN House Abuja · Visitor Management System</title>
 <meta name="description" content="Secure visitor pre-registration, UNDSS clearance and gate verification for UN House Abuja.">
-<meta name="theme-color" content="#061a3a">
+<meta name="theme-color" content="#041e42">
+<link rel="manifest" href="manifest.json">
 <link rel="canonical" href="https://unhousengvms.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UN House Abuja">
@@ -15,7 +16,7 @@
 <meta property="og:image" content="https://unhousengvms.com/un-house-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="un-emblem.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="un-emblem.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
@@ -158,6 +159,18 @@ section{padding:92px 0}
 .list span{color:var(--muted);font-size:13.5px}
 .rules-link{background:#f0f9ff;color:var(--blue);border:1.5px solid #bae6fd;box-shadow:none}
 .rules-link:hover{background:#e0f2fe;border-color:#7dd3fc}
+.subtle-act-btn{background:#f8fafc;color:var(--navy);border:1px solid #cbd5e1;box-shadow:none;cursor:pointer;font-family:inherit;font-weight:600}
+.subtle-act-btn:hover{background:#f0f9ff;border-color:#7dd3fc;color:var(--blue-dark)}
+.subtle-act-btn.copied{background:#ecfdf5;border-color:#86efac;color:#166534}
+.subtle-act-btn svg{width:14px;height:14px}
+.advisory-bar{margin-bottom:26px;padding:11px 14px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;line-height:1.45;backdrop-filter:blur(8px);border:1px solid rgba(125,211,252,.35);background:rgba(0,158,219,.16);color:#f0f9ff}
+.advisory-bar[hidden]{display:none}
+.advisory-bar.warn{background:rgba(245,158,11,.18);border-color:rgba(252,211,77,.45);color:#fef3c7}
+.advisory-bar.alert{background:rgba(220,38,38,.24);border-color:rgba(252,165,165,.55);color:#fee2e2}
+.advisory-in{display:flex;align-items:center;gap:10px;min-width:0}
+.advisory-tag{font-family:var(--font-cond);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:4px;background:rgba(255,255,255,.18);flex-shrink:0}
+.advisory-x{border:0;background:rgba(255,255,255,.12);color:inherit;width:24px;height:24px;border-radius:4px;cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center;flex-shrink:0}
+.advisory-x:hover{background:rgba(255,255,255,.24)}
 .pass-lookup-card{padding-top:24px;border-top:1px solid var(--line)}
 .plc-head-left{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .plc-icon{width:34px;height:34px;border-radius:10px;background:#e0f2fe;color:var(--blue);display:grid;place-items:center;flex-shrink:0}
@@ -258,7 +271,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 @media print{
   @page{size:A4;margin:12mm 14mm}
   html,body{background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  header,.skip,.hero,.who,.passes,#faq,#security,.cta,.agencies-sec,footer,.pass-lookup-card,.rules-link,.mc-foot{display:none!important}
+  header,.skip,.hero,.who,.passes,#faq,#security,.cta,.agencies-sec,footer,.pass-lookup-card,.rules-link,.mc-foot,.subtle-act-btn,.advisory-bar{display:none!important}
   .reveal{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
   .wrap{width:100%!important;max-width:none!important;margin:0!important}
   .print-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:10px;margin-bottom:14px;border-bottom:2.5px solid #009edb}
@@ -354,6 +367,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 </div>
 <section class="hero">
   <img class="wm" src="un-emblem.svg" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div id="compoundAdvisory" class="advisory-bar" hidden role="status" aria-live="polite">
+      <div class="advisory-in">
+        <span class="advisory-tag" id="advisoryTag">UNDSS Notice</span>
+        <span id="advisoryText"></span>
+      </div>
+      <button type="button" class="advisory-x" id="advisoryClose" aria-label="Dismiss notice">×</button>
+    </div>
+  </div>
   <div class="wrap hero-grid">
     <div>
       <span class="badge"><i></i><span id="clock">Abuja · Visitor services open</span></span>
@@ -483,8 +505,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
           <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><b>Security screening</b><span>Bags and parcels will be screened at the gate.</span></div></li>
           <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><b>Visitor pass &amp; host escort</b><span>Wear your colour-coded pass visibly at all times; your host will receive you at reception.</span></div></li>
         </ul>
-        <p style="margin:auto 0 24px;padding-top:20px"><a class="pill rules-link pill-sm" href="app.html?rules">Read the visitor rules
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+        <p style="margin:auto 0 24px;padding-top:20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <a class="pill rules-link pill-sm" href="app.html?rules">Read the visitor rules
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <button type="button" class="pill pill-sm subtle-act-btn print-brief-btn" onclick="window.print()">Print briefing
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+        </p>
 
         <!-- Self-Service Live Pass Lookup -->
         <div class="pass-lookup-card">
@@ -531,9 +557,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
               </li>
             </ul>
           </div>
-          <div class="mc-foot">
+          <div class="mc-foot" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <a class="pill rules-link pill-sm" href="https://www.google.com/maps/search/?api=1&query=UN+House+Diplomatic+Drive+Abuja" target="_blank" rel="noopener">Get directions on Google Maps
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <button type="button" class="pill pill-sm subtle-act-btn copy-addr-btn" id="copyAddrBtn">Copy address
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
           </div>
         </div>
       </div>
@@ -793,6 +821,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       'Portez votre badge couleur de manière visible ; votre hôte vous accueillera à la réception.'
     ]);
     swapKeepSvg('.info .rules-link', 'Lire le règlement des visiteurs');
+    swapKeepSvg('.print-brief-btn', 'Imprimer la fiche');
+    swapKeepSvg('#copyAddrBtn', 'Copier l’adresse');
     swapText('.plc-head-left h4', 'Vérifier l’état de votre laissez-passer');
     swapText('.plc-head-left p', 'Saisissez votre référence et l’e-mail enregistré pour consulter votre autorisation.');
     swapAttr('#lookupInput', 'placeholder', 'Réf. badge (UNH-…)');
@@ -851,6 +881,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       'Services Communs des Nations Unies · Maison des NU Abuja · Plot 617/618 Diplomatic Drive, Abuja FCT',
       'Niveau de sécurité UNDSS 2 · Toute visite doit être préenregistrée par un hôte NU'
     ]);
+    if (typeof window.renderPublicAdvisory === 'function') window.renderPublicAdvisory();
   };
 
   document.querySelectorAll('[data-set-lang]').forEach(function(b){
@@ -917,6 +948,78 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       '<a href="' + targetUrl + '" style="color:#0077b8;font-weight:700;text-decoration:underline">' + (fr ? 'Ouvrir →' : 'Open →') + '</a>');
     setTimeout(function(){ window.location.href = targetUrl; }, 550);
   };
+
+  // Copy UN House Abuja address button
+  var copyBtn = document.getElementById('copyAddrBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function(){
+      var addr = 'UN House Abuja, Plot 617/618 Diplomatic Drive, Central Business District, Abuja FCT, Nigeria';
+      var done = function(){
+        var fr = currentLang === 'fr';
+        copyBtn.classList.add('copied');
+        swapKeepSvg('#copyAddrBtn', fr ? '✓ Adresse copiée' : '✓ Address copied');
+        var txtNode = copyBtn.firstChild;
+        if (txtNode && txtNode.nodeType === 3) txtNode.nodeValue = (fr ? '✓ Adresse copiée' : '✓ Address copied') + '\n              ';
+        setTimeout(function(){
+          copyBtn.classList.remove('copied');
+          if (txtNode && txtNode.nodeType === 3) txtNode.nodeValue = (currentLang === 'fr' ? 'Copier l’adresse' : 'Copy address') + '\n              ';
+        }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(done, function(){
+          try { var ta = document.createElement('textarea'); ta.value = addr; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); } catch (e) {}
+        });
+      } else {
+        try { var ta = document.createElement('textarea'); ta.value = addr; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); } catch (e) {}
+      }
+    });
+  }
+
+  // Public Compound Advisory Banner (managed in Settings -> config/settings.publicNotice)
+  var activeAdvisory = null;
+  var advisoryDismissed = false;
+  window.renderPublicAdvisory = function(){
+    var bar = document.getElementById('compoundAdvisory');
+    var tag = document.getElementById('advisoryTag');
+    var txt = document.getElementById('advisoryText');
+    if (!bar || !tag || !txt) return;
+    if (!activeAdvisory || !activeAdvisory.enabled || advisoryDismissed) { bar.hidden = true; return; }
+    var fr = currentLang === 'fr';
+    var msgText = (fr && activeAdvisory.textFr) ? activeAdvisory.textFr : activeAdvisory.text;
+    if (!msgText) { bar.hidden = true; return; }
+    var lvl = activeAdvisory.level || 'info';
+    bar.className = 'advisory-bar' + (lvl === 'warn' ? ' warn' : lvl === 'alert' ? ' alert' : '');
+    tag.textContent = lvl === 'alert'
+      ? (fr ? 'Alerte UNDSS' : 'UNDSS Alert')
+      : lvl === 'warn'
+        ? (fr ? 'Avis opérationnel' : 'Operational Notice')
+        : (fr ? 'Avis aux visiteurs' : 'Compound Notice');
+    txt.textContent = msgText;
+    bar.hidden = false;
+  };
+  var advClose = document.getElementById('advisoryClose');
+  if (advClose) advClose.addEventListener('click', function(){ advisoryDismissed = true; window.renderPublicAdvisory(); });
+
+  (function loadPublicAdvisory(){
+    try {
+      var localN = JSON.parse(localStorage.getItem('unhPublicNotice') || 'null');
+      if (localN && localN.enabled && localN.text) { activeAdvisory = localN; window.renderPublicAdvisory(); }
+    } catch (e) {}
+    if (typeof fetch !== 'function') return;
+    fetch('https://firestore.googleapis.com/v1/projects/unhouse-vms-abj26/databases/(default)/documents/config/settings')
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(doc){
+        var pn = doc && doc.fields && doc.fields.publicNotice && doc.fields.publicNotice.mapValue && doc.fields.publicNotice.mapValue.fields;
+        if (!pn) return;
+        activeAdvisory = {
+          enabled: !!(pn.enabled && pn.enabled.booleanValue),
+          level: (pn.level && pn.level.stringValue) || 'info',
+          text: (pn.text && pn.text.stringValue) || '',
+          textFr: (pn.textFr && pn.textFr.stringValue) || ''
+        };
+        window.renderPublicAdvisory();
+      }).catch(function(){});
+  })();
 })();
 </script>
 </body>

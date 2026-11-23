@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1e2f52"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#041e42"><link rel="manifest" href="manifest.json"><link rel="icon" href="un-emblem.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="un-emblem.svg">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -14,8 +14,8 @@ if(/[?&]mode=signIn\b/.test(location.search)&&/[?&]oobCode=/.test(location.searc
 </script>
 </head><body>
 <title>UN House Visitor Management System</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="un-emblem.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="un-emblem.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700&family=Roboto:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: operations console — station bar on top, sidebar nav, work area with dense tables */
@@ -1001,6 +1001,11 @@ main{gap:20px}
   body.print-badge-mode .con-badge-card{box-shadow:none!important;border:2px solid #000!important}
 }
 
+.net-banner{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 16px;font-size:12.5px;font-weight:700;text-align:center;z-index:25;position:sticky;top:0}
+.net-banner.off{background:#fef2f2;color:#991b1b;border-bottom:2px solid #f87171}
+.net-banner.back{background:#f0fdf4;color:#166534;border-bottom:2px solid #4ade80}
+.kbd-key{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 6px;border-radius:5px;border:1px solid #cbd5e1;background:#f8fafc;color:var(--navy);font-family:var(--mono);font-size:11.5px;font-weight:700;box-shadow:0 1px 0 #cbd5e1}
+
 </style>
 
 <header class="top">
@@ -1030,8 +1035,10 @@ main{gap:20px}
     </select></div>
   </div>
   <div class="sync"><span class="dot" id="dot"></span><span id="syncTxt">Connecting…</span></div>
+  <button class="tbtn" id="kbdBtn" type="button" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"/></svg></button>
   <button class="tbtn" id="soundBtn" type="button" title="Toggle sound &amp; notification alerts" aria-label="Toggle sound alerts"></button>
   </header>
+<div id="netBanner" class="net-banner" hidden role="status" aria-live="polite"></div>
 <div class="wrap">
   <nav id="nav"></nav>
   <main id="main"></main>
@@ -5573,6 +5580,7 @@ const siteOf=id=>SETTINGS.sites.find(s=>s.id===id)||SETTINGS.sites[0];
 function applySettings(d){
   d=d||{};
   if(d.m365) SETTINGS.m365=d.m365;
+  if(d.publicNotice) SETTINGS.publicNotice=d.publicNotice;
   if(Array.isArray(d.sites)&&d.sites.length) SETTINGS.sites=d.sites;
   if(d.orgName) SETTINGS.orgName=d.orgName;
   if(Array.isArray(d.agencies)&&d.agencies.length){AGENCIES.length=0;d.agencies.forEach(a=>AGENCIES.push(a))}
@@ -5990,6 +5998,37 @@ const VW_settings=()=>{
     </div>
   </div>
 
+  <div class="panel" style="border-top:3px solid #009edb;background:linear-gradient(180deg,#ffffff,#f8fbff)">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+      <div>
+        <h2 style="margin:0;font-size:16px;color:var(--navy)">📢 Public Compound Advisory Banner</h2>
+        <p class="small" style="margin:2px 0 0;color:var(--muted)">Publish an optional UNDSS or holiday notice shown at the top of the Public Visitor Portal (<code>index.html</code>).</p>
+      </div>
+      <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--navy);cursor:pointer;background:#f0f9ff;border:1px solid #bae6fd;padding:6px 12px;border-radius:8px">
+        <input id="st_notice_on" type="checkbox" ${(SETTINGS.publicNotice && SETTINGS.publicNotice.enabled) ? 'checked' : ''}>
+        <span>Show banner on public portal</span>
+      </label>
+    </div>
+    <div style="display:grid;grid-template-columns:220px 1fr;gap:12px;align-items:start">
+      <div class="f">
+        <label for="st_notice_lvl" style="font-weight:700">Advisory Level</label>
+        <select id="st_notice_lvl" style="height:40px;font-size:13px">
+          <option value="info" ${(!SETTINGS.publicNotice || SETTINGS.publicNotice.level === 'info') ? 'selected' : ''}>UN Blue · Compound Notice</option>
+          <option value="warn" ${(SETTINGS.publicNotice && SETTINGS.publicNotice.level === 'warn') ? 'selected' : ''}>Amber · Operational Notice</option>
+          <option value="alert" ${(SETTINGS.publicNotice && SETTINGS.publicNotice.level === 'alert') ? 'selected' : ''}>Red · Closure / UNDSS Alert</option>
+        </select>
+      </div>
+      <div class="f">
+        <label for="st_notice_en" style="font-weight:700">Notice Message (English)</label>
+        <input id="st_notice_en" value="${esc((SETTINGS.publicNotice && SETTINGS.publicNotice.text) || '')}" placeholder="e.g. High-level summit in progress — allow an extra 15 minutes for Gate 1 screening." style="font-size:13.5px">
+      </div>
+    </div>
+    <div class="f" style="margin-top:10px">
+      <label for="st_notice_fr" style="font-weight:700">Notice Message (French · Optional)</label>
+      <input id="st_notice_fr" value="${esc((SETTINGS.publicNotice && SETTINGS.publicNotice.textFr) || '')}" placeholder="ex. Sommet de haut niveau en cours — prévoyez 15 minutes supplémentaires au Portail 1." style="font-size:13.5px">
+    </div>
+  </div>
+
   <div class="panel" style="border-top:3px solid #1e3a8a">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
       <div>
@@ -6026,6 +6065,15 @@ function wireSettings(){
       status: "ready"
     };
 
+    const publicNotice = {
+      enabled: $("#st_notice_on") ? $("#st_notice_on").checked : false,
+      level: ($("#st_notice_lvl") ? $("#st_notice_lvl").value : "info") || "info",
+      text: ($("#st_notice_en") ? $("#st_notice_en").value.trim() : ""),
+      textFr: ($("#st_notice_fr") ? $("#st_notice_fr").value.trim() : ""),
+      updatedAt: now(),
+      updatedBy: op()
+    };
+
     const d={
       orgName:$("#st_org").value.trim()||"UN Common Services",
       sites,
@@ -6035,10 +6083,13 @@ function wireSettings(){
       rulesFr:fr,
       rulesVersion:changed?"UNH-"+new Date().toISOString().slice(0,10)+"-"+Date.now().toString(36).slice(-4):AGREEMENT.version,
       m365: m365Config,
+      publicNotice,
       updatedAt:now(),
       updatedBy:op()
     };
     SETTINGS.m365 = m365Config;
+    SETTINGS.publicNotice = publicNotice;
+    try{localStorage.setItem("unhPublicNotice",JSON.stringify(publicNotice))}catch(e){}
     try{await db.collection("config").doc("settings").set(d); applySettings(d); render(); toast("Settings saved."+(changed?" Visitor rules are now version "+d.rulesVersion+".":""))}catch(e){toast("Could not save: "+e.message)}
   };
 }
@@ -12334,9 +12385,77 @@ $("#yr").textContent=new Date().getFullYear();
   syncSound();
   if(sBtn) sBtn.onclick=()=>{soundOn=!soundOn;try{localStorage.setItem("soundAlerts",soundOn?"1":"0")}catch(e){}syncSound();if(soundOn){playChime();try{if("Notification" in window&&Notification.permission==="default")Notification.requestPermission()}catch(e){}toast("Station sound & desktop alerts enabled.")}else toast("Station sound alerts muted.")};
 })();
+(function initConnectivityMonitor(){
+  const bar=$("#netBanner"), dot=$("#dot"), txt=$("#syncTxt");
+  let backT=null;
+  const setOffline=()=>{
+    if(backT){clearTimeout(backT);backT=null}
+    if(bar){bar.className="net-banner off";bar.innerHTML='<span>⚠️ Offline Mode — Wi-Fi or data disconnected. Gate &amp; reception actions are queued locally and will auto-sync when connection returns.</span>';bar.hidden=false}
+    if(dot){dot.style.background="#f59e0b"}
+    if(txt){txt.textContent="Offline (queued)"}
+  };
+  const setOnline=(wasOffline)=>{
+    if(dot){dot.style.background=""}
+    if(txt&&txt.textContent==="Offline (queued)"){txt.textContent=fb?"Live sync":"Demo mode"}
+    if(wasOffline&&bar){
+      bar.className="net-banner back";
+      bar.innerHTML='<span>✓ Connection restored — syncing queued station updates with UN House Cloud…</span>';
+      bar.hidden=false;
+      backT=setTimeout(()=>{bar.hidden=true},5000);
+      if(typeof toast==="function") toast("Connection restored. Live sync resumed.");
+    }else if(bar){bar.hidden=true}
+  };
+  window.addEventListener("offline",()=>setOffline());
+  window.addEventListener("online",()=>setOnline(true));
+  if(navigator.onLine===false) setOffline();
+})();
+function openShortcutsModal(){
+  const m=$("#modal");
+  m.innerHTML=`<div class="modal" style="max-width:440px">
+    <button class="modal-x" id="mX" type="button" title="Close (Esc)" aria-label="Close" style="position:absolute;top:14px;right:14px">×</button>
+    <h2 style="margin:0 0 6px;font-size:18px;color:var(--navy)">⌨️ Gate &amp; Reception Keyboard Shortcuts</h2>
+    <p class="small" style="margin:0 0 12px;color:var(--muted)">Press these keys anywhere outside an input field to move faster through queues.</p>
+    <div style="display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface2)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span>Jump to Visitor Search / QR Lookup</span><span class="kbd-key">/</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span>Open New Visitor Registration</span><span class="kbd-key">N</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span>Close open dialog or clear search</span><span class="kbd-key">Esc</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span>Show this shortcut reference</span><span class="kbd-key">?</span></div>
+    </div>
+    <div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="btn pri" id="mNo" type="button">Got it</button></div>
+  </div>`;
+  m.hidden=false; $("#mNo").onclick=$("#mX").onclick=()=>m.hidden=true; $("#mNo").focus();
+}
+const kbdBtn=$("#kbdBtn");
+if(kbdBtn) kbdBtn.onclick=()=>openShortcutsModal();
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"&&!$("#modal").hidden){clearInterval(openPass.t);$("#modal").hidden=true;return}
-  if(e.key==="/"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)){const q=$("#q");if(q){e.preventDefault();q.focus();q.select()}}
+  if(e.key==="Escape"){
+    if(!$("#modal").hidden){clearInterval(openPass.t);$("#modal").hidden=true;return}
+    if(document.activeElement&&["INPUT","TEXTAREA"].includes(document.activeElement.tagName)&&document.activeElement.value){
+      document.activeElement.value="";
+      document.activeElement.dispatchEvent(new Event("input",{bubbles:true}));
+      return;
+    }
+    return;
+  }
+  const inField=["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)||document.activeElement?.isContentEditable;
+  if(inField||e.ctrlKey||e.metaKey||e.altKey) return;
+  if(e.key==="/"){
+    const q=$("#q")||$("#g_q")||$("#clr_q")||document.querySelector('main input[type="search"],main input[placeholder*="Search" i],main input[placeholder*="Filter" i]');
+    if(q){e.preventDefault();q.focus();if(q.select)q.select()}
+    return;
+  }
+  if((e.key==="n"||e.key==="N")&&$("#modal").hidden){
+    if(typeof canSee==="function"&&!canSee("register")) return;
+    e.preventDefault();
+    view="register"; render();
+    setTimeout(()=>{const f=$("#r_name")||document.querySelector("main input:not([type=hidden])");if(f)f.focus()},60);
+    if(typeof toast==="function") toast("New Visitor Registration (Shortcut: N)");
+    return;
+  }
+  if(e.key==="?"&&$("#modal").hidden){
+    e.preventDefault();
+    openShortcutsModal();
+  }
 });
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal"){clearInterval(openPass.t);$("#modal").hidden=true}});
 const willUseFirebase=window.FIREBASE_CONFIG&&window.firebase&&!/PASTE/.test(window.FIREBASE_CONFIG.apiKey||"");
