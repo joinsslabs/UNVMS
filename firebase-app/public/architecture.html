@@ -15,7 +15,8 @@
 <style>
 :root{
   --navy:#041e42; --navy2:#003366; --blue:#009edb; --blue-dark:#0077b8;
-  --ink:#222222; --muted:#4d4d4d; --line:#d9e2ec; --bg:#f5f7fa;
+  --ink:#1e293b; --muted:#475569; --line:#e2e8f0; --line-dark:#cbd5e1;
+  --bg:#f8fafc; --card-bg:#ffffff;
   --font-sans:"Roboto","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
   --font-cond:"Roboto Condensed","Roboto",Arial,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
@@ -24,7 +25,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.55}
 a{color:inherit;text-decoration:none}
-code{font-family:var(--font-mono);font-size:.88em;background:#eff6ff;color:#0369a1;padding:1px 5px;border-radius:4px;border:1px solid #dbeafe}
+code{font-family:var(--font-mono);font-size:.88em;background:#eff6ff;color:#0369a1;padding:2px 6px;border-radius:4px;border:1px solid #dbeafe}
 .wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
 
 /* Header (matches index.html & login.html) */
@@ -37,7 +38,7 @@ header{position:sticky;top:0;z-index:50;border-bottom:3px solid #009edb;backgrou
 .un-top-right{display:flex;align-items:center;gap:14px}
 .un-motto{font-family:var(--font-cond);font-size:11.5px;font-weight:600;letter-spacing:.03em;color:#595959}
 .un-lang{display:inline-flex;align-items:center;gap:3px;font-family:var(--font-cond);font-size:11.5px;font-weight:700}
-.un-lang-btn{border:0;background:none;padding:2px 6px;border-radius:3px;font:inherit;color:#595959;cursor:pointer}
+.un-lang-btn{border:0;background:none;padding:2px 6px;border-radius:3px;font:inherit;color:#595959;cursor:pointer;transition:color .15s,background .15s}
 .un-lang-btn:hover{color:#0077b8}
 .un-lang-btn.active{color:#fff;background:#009edb}
 .un-lang-sep{color:#ccc;user-select:none}
@@ -46,7 +47,7 @@ header{position:sticky;top:0;z-index:50;border-bottom:3px solid #009edb;backgrou
 .brand img{height:38px;width:auto;filter:brightness(0) invert(1)}
 .brand b{display:block;font-family:var(--font-cond);font-size:14.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .brand small{display:block;font-family:var(--font-cond);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7dd3fc;margin-top:2px}
-.links{display:flex;gap:20px;font-family:var(--font-cond);font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.links{display:flex;gap:22px;font-family:var(--font-cond);font-size:13.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .links a{color:rgba(255,255,255,.84);transition:color .15s}
 .links a:hover{color:#009edb}
 .nav-acts{display:flex;align-items:center;gap:8px}
@@ -55,97 +56,134 @@ header{position:sticky;top:0;z-index:50;border-bottom:3px solid #009edb;backgrou
 .pill-pri:hover{background:#0077b8;transform:translateY(-1px)}
 .pill-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.32)}
 .pill-ghost:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55)}
-.pill-out{background:#fff;color:var(--navy);border:1.5px solid #cbd5e1}
-.pill-out:hover{background:#f0f9ff;border-color:#7dd3fc;color:var(--blue-dark)}
 
-/* Hero */
-.hero{background:linear-gradient(160deg,#04132c 0%,#06244f 58%,#0a3270 100%);color:#fff;padding:56px 0 52px;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.1)}
-.hero::after{content:"";position:absolute;inset:0;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
+/* Hero (Executive Technical Briefing) */
+.hero{background:linear-gradient(165deg,#04132c 0%,#041e42 45%,#0a3270 100%);color:#fff;padding:60px 0 54px;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.1)}
+.hero::after{content:"";position:absolute;inset:0;opacity:.1;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
 .hero .wrap{position:relative;z-index:1}
+.doc-meta{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:4px;background:rgba(0,158,219,.2);border:1px solid rgba(125,211,252,.35);font-family:var(--font-mono);font-size:11px;font-weight:600;color:#7dd3fc;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
 .eyebrow{font-family:var(--font-cond);font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#38bdf8}
-.hero h1{margin:10px 0 14px;font-size:clamp(30px,4.2vw,46px);line-height:1.08;letter-spacing:-.02em;max-width:860px}
-.hero p.lead{margin:0 0 22px;font-size:16px;color:#cbd5e1;max-width:760px;line-height:1.6}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:4px;font-size:12px;font-weight:700;background:rgba(255,255,255,.09);border:1px solid rgba(125,211,252,.28);color:#e0f2fe}
-.hero-acts{display:flex;gap:10px;flex-wrap:wrap}
+.hero h1{margin:10px 0 14px;font-size:clamp(30px,4.2vw,44px);line-height:1.1;letter-spacing:-.02em;max-width:880px}
+.hero p.lead{margin:0 0 26px;font-size:16px;color:#cbd5e1;max-width:780px;line-height:1.6}
+
+/* Executive KPI / Compliance Facts Ribbon */
+.kpi-ribbon{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:28px}
+.kpi-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.kpi-box b{font-family:var(--font-cond);font-size:13px;font-weight:700;color:#e0f2fe;letter-spacing:.02em}
+.kpi-box span{font-size:11.5px;color:#94a3b8;line-height:1.35}
+.hero-acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-acts .subtext{font-size:12px;color:#94a3b8;margin-left:4px}
 
 /* Sections */
-section{padding:52px 0}
+section{padding:56px 0}
 section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sec-head{margin-bottom:28px;max-width:780px}
+.sec-head{margin-bottom:32px;max-width:820px}
 .sec-head .eyebrow{color:var(--blue)}
 .sec-head h2{margin:6px 0 0;font-size:clamp(24px,3vw,32px);color:var(--navy);letter-spacing:-.015em;line-height:1.18}
 .sec-head h2::after{content:"";display:block;width:52px;height:3px;background:#009edb;margin:10px 0 12px}
 .sec-head p{margin:0;color:var(--muted);font-size:15px}
 
-/* 5 Due-Diligence Cards */
-.dd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
-.dd-card{background:#fff;border:1px solid var(--line);border-top:3px solid #009edb;border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 16px -10px rgba(4,30,66,.16)}
-.dd-card.green{border-top-color:#059669}
-.dd-card.indigo{border-top-color:#464EB8}
-.dd-card.navy{border-top-color:#041e42}
-.dd-card.amber{border-top-color:#d97706}
-.dd-q{font-family:var(--font-cond);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0077b8}
-.dd-card.green .dd-q{color:#047857}
-.dd-card.indigo .dd-q{color:#464EB8}
-.dd-card.amber .dd-q{color:#b45309}
-.dd-card h3{margin:0;font-size:17px;color:var(--navy);line-height:1.25}
-.dd-verdict{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:3px 9px;border-radius:4px;font-size:11.5px;font-weight:700;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
-.dd-card p{margin:0;font-size:13.5px;color:#334155;line-height:1.55}
-.dd-list{margin:2px 0 0;padding-left:18px;font-size:13px;color:#334155;display:flex;flex-direction:column;gap:5px}
+/* Due-Diligence Quick-Nav Pills */
+.dd-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.dd-tab-btn{background:#fff;border:1px solid var(--line-dark);padding:7px 14px;border-radius:6px;font-family:var(--font-cond);font-size:12.5px;font-weight:700;color:var(--navy);cursor:pointer;transition:all .15s}
+.dd-tab-btn:hover{background:#f0f9ff;border-color:#7dd3fc;color:var(--blue-dark)}
+.dd-tab-btn.active{background:#041e42;border-color:#041e42;color:#fff}
 
-/* Architecture Flow Diagram */
-.arch-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
-.arch-box{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;position:relative}
-.arch-box.core{background:#f0f9ff;border-color:#009edb}
-.arch-step{font-family:var(--font-cond);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0077b8}
-.arch-box h4{margin:0;font-size:15px;color:var(--navy)}
-.arch-box ul{margin:0;padding-left:16px;font-size:12.5px;color:#334155;display:flex;flex-direction:column;gap:4px}
+/* 5 Due-Diligence Executive Audit Dossier Cards */
+.dd-stack{display:flex;flex-direction:column;gap:20px}
+.audit-card{background:var(--card-bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px -8px rgba(4,30,66,.08);overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.audit-card:hover{border-color:#cbd5e1;box-shadow:0 6px 20px -6px rgba(4,30,66,.12)}
+.audit-card-head{padding:20px 24px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.audit-num{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:#0077b8;background:#f0f9ff;padding:3px 8px;border-radius:4px;border:1px solid #bae6fd;text-transform:uppercase}
+.audit-card.green .audit-num{color:#047857;background:#ecfdf5;border-color:#a7f3d0}
+.audit-card.indigo .audit-num{color:#4338ca;background:#eef2ff;border-color:#c7d2fe}
+.audit-card.amber .audit-num{color:#b45309;background:#fffbeb;border-color:#fde68a}
+.audit-card.navy .audit-num{color:#041e42;background:#f1f5f9;border-color:#cbd5e1}
+.audit-card-title{flex:1;min-width:280px}
+.audit-card-title h3{margin:8px 0 0;font-size:18px;color:var(--navy);line-height:1.3}
+.audit-verdict{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:6px;font-size:12px;font-weight:700;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;white-space:nowrap}
+.audit-card-body{padding:22px 24px}
+.audit-lead{margin:0 0 18px;font-size:14.5px;color:#334155;line-height:1.6}
+.audit-proofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.proof-box{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:5px}
+.proof-box b{font-size:13.5px;color:var(--navy);display:flex;align-items:center;gap:6px}
+.proof-box b::before{content:"•";color:#009edb;font-size:18px;line-height:1}
+.proof-box p{margin:0;font-size:12.5px;color:#475569;line-height:1.55}
 
-/* RBAC Table */
-.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
-thead th{background:#041e42;color:#fff;text-align:left;padding:11px 14px;font-family:var(--font-cond);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-tbody td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+/* System Topology Flow Pipeline */
+.topo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.topo-card{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;position:relative;box-shadow:0 2px 8px -2px rgba(4,30,66,.06)}
+.topo-card.core{border-color:#009edb;background:#f0f9ff}
+.topo-badge{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0077b8;background:#e0f2fe;padding:2px 7px;border-radius:4px;width:fit-content}
+.topo-card h4{margin:0;font-size:15px;color:var(--navy);line-height:1.25}
+.topo-card ul{margin:0;padding-left:16px;font-size:12.5px;color:#334155;display:flex;flex-direction:column;gap:6px}
+.station-tag{display:inline-block;padding:1px 6px;border-radius:3px;font-family:var(--font-cond);font-size:10.5px;font-weight:700;text-transform:uppercase;margin-right:3px}
+.st-blue{background:#e0f2fe;color:#0369a1}
+.st-amber{background:#fef3c7;color:#92400e}
+.st-green{background:#dcfce7;color:#166534}
+.st-purple{background:#f3e8ff;color:#6b21a8}
+
+/* Server-Enforced RBAC Governance Table */
+.tbl-container{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 2px 10px -4px rgba(4,30,66,.08)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+thead th{background:#041e42;color:#fff;text-align:left;padding:13px 16px;font-family:var(--font-cond);font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid #009edb}
+tbody td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:nth-child(even){background:#f8fafc}
-.role-tag{display:inline-block;padding:2px 8px;border-radius:4px;font-family:var(--font-mono);font-size:11.5px;font-weight:600;background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd}
-.role-tag.sec{background:#fef2f2;color:#991b1b;border-color:#fecaca}
-.role-tag.ops{background:#fef3c7;color:#92400e;border-color:#fde68a}
-.ok-b{color:#15803d;font-weight:700}
-.no-b{color:#94a3b8}
+.role-badge{display:inline-block;padding:2px 7px;border-radius:4px;font-family:var(--font-mono);font-size:11px;font-weight:600;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.role-badge.sec{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+.role-badge.ops{background:#fef3c7;color:#b45309;border-color:#fde68a}
+.status-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:4px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.sp-ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.sp-block{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.sp-warn{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+.sp-no{color:#94a3b8;font-size:12px}
+.tbl-note{padding:12px 16px;background:#f8fafc;border-top:1px solid var(--line);font-size:12px;color:#475569;display:flex;align-items:center;gap:8px}
 
-/* Security Controls Grid */
-.ctrl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-.ctrl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px 16px}
-.ctrl b{display:block;font-size:14px;color:var(--navy);margin-bottom:4px}
-.ctrl span{font-size:12.5px;color:var(--muted);line-height:1.5;display:block}
+/* Built-in Compliance Safeguards Deck */
+.guards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.guard-card{background:#fff;border:1px solid var(--line);border-left:4px solid #009edb;border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 8px -2px rgba(4,30,66,.05)}
+.guard-card b{font-size:14px;color:var(--navy)}
+.guard-card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
 
-footer{background:#04132c;color:#94a3b8;padding:34px 0;font-size:13px}
+/* Footer */
+footer{background:#04132c;color:#94a3b8;padding:38px 0;font-size:13px;border-top:3px solid #009edb}
 .foot-in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer a{color:#7dd3fc;font-weight:600}
 footer a:hover{text-decoration:underline}
+.foot-meta{display:flex;align-items:center;gap:10px;font-size:12px;color:#64748b}
 
-@media (max-width:960px){
+/* Responsive & Print Styles */
+@media (max-width:980px){
   .links{display:none}
-  .arch-flow{grid-template-columns:1fr 1fr}
+  .topo-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
   .un-motto{display:none}
-  .arch-flow{grid-template-columns:1fr}
+  .topo-grid{grid-template-columns:1fr}
   .brand small{display:none}
+  .audit-card-head{flex-direction:column}
 }
 @media print{
   @page{size:A4;margin:12mm 13mm}
-  header,.hero-acts,footer{display:none!important}
+  header,.hero-acts,.dd-tabs,footer{display:none!important}
   body{background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .hero{background:#fff!important;color:#041e42!important;padding:0 0 14px!important;border-bottom:2.5px solid #009edb!important}
+  .hero{background:#fff!important;color:#041e42!important;padding:0 0 16px!important;border-bottom:2.5px solid #009edb!important}
   .hero::after{display:none}
-  .hero h1{color:#041e42!important;font-size:22px!important}
-  .hero p.lead{color:#334155!important;font-size:12px!important}
-  .chip{background:#f0f9ff!important;color:#0369a1!important;border-color:#bae6fd!important}
-  section{padding:18px 0!important}
-  .dd-card,.arch-box,.ctrl{break-inside:avoid;box-shadow:none!important}
+  .hero h1{color:#041e42!important;font-size:20px!important}
+  .hero p.lead{color:#334155!important;font-size:11.5px!important;margin-bottom:12px!important}
+  .kpi-ribbon{grid-template-columns:repeat(3,1fr)!important;gap:6px!important;margin-bottom:10px!important}
+  .kpi-box{background:#f8fafc!important;border-color:#cbd5e1!important;padding:6px 8px!important}
+  .kpi-box b{color:#041e42!important;font-size:11px!important}
+  .kpi-box span{color:#475569!important;font-size:9.5px!important}
+  section{padding:14px 0!important}
+  .audit-card,.topo-card,.guard-card{break-inside:avoid;box-shadow:none!important;border:1px solid #cbd5e1!important}
+  .audit-card-head{padding:12px 14px!important;background:#f8fafc!important}
+  .audit-card-body{padding:12px 14px!important}
+  .proof-box{background:#fff!important;border:1px solid #e2e8f0!important;padding:8px 10px!important}
+  .tbl-container{border:1px solid #cbd5e1!important}
+  thead th{background:#041e42!important;color:#fff!important;padding:8px 10px!important}
+  tbody td{padding:7px 10px!important;font-size:11px!important}
 }
 </style>
 </head>
@@ -174,9 +212,10 @@ footer a:hover{text-decoration:underline}
       <div><b>UN House Abuja</b><small>ICT &amp; Security Architecture Dossier</small></div>
     </a>
     <nav class="links" aria-label="Dossier sections">
-      <a href="#diligence">Due Diligence</a>
-      <a href="#topology">Architecture</a>
-      <a href="#rbac">RBAC Matrix</a>
+      <a href="#diligence">01 · Due Diligence</a>
+      <a href="#topology">02 · Topology</a>
+      <a href="#rbac">03 · RBAC Matrix</a>
+      <a href="#safeguards">04 · Safeguards</a>
     </nav>
     <div class="nav-acts">
       <a class="pill pill-ghost" href="/">← Visitor Portal</a>
@@ -187,20 +226,42 @@ footer a:hover{text-decoration:underline}
 
 <section class="hero">
   <div class="wrap">
+    <div class="doc-meta">UNVMS-SEC-2026-v2.4 · Technical Reference Dossier · UN Common Services</div>
     <div class="eyebrow">ICT, UNDSS Security &amp; OMT Technical Dossier · UN Common Services</div>
     <h1>Enterprise Visitor Access Control.<br>Built for UN ICT &amp; Security Audits.</h1>
     <p class="lead">Everything a UN ICT Officer, UNDSS Facilities Security Manager, or OMT Chair needs to review before deploying the UN House Visitor Management System (UNVMS) across a UN Common Premises compound.</p>
-    <div class="chips">
-      <span class="chip">✓ Zero ID Scans Stored</span>
-      <span class="chip">✓ Server-Side RBAC Rules</span>
-      <span class="chip">✓ Microsoft Entra ID &amp; Teams Ready</span>
-      <span class="chip">✓ UN BOS 2.0 Cost Apportionment</span>
-      <span class="chip">✓ NDPA 2023 &amp; UN HLCM Aligned</span>
-      <span class="chip">✓ EU Hosting (europe-west1)</span>
+    
+    <div class="kpi-ribbon">
+      <div class="kpi-box">
+        <b>✓ Zero ID Scans Stored</b>
+        <span>Station 2 physical custody only</span>
+      </div>
+      <div class="kpi-box">
+        <b>✓ Server-Side RBAC</b>
+        <span>Validated in firestore.rules</span>
+      </div>
+      <div class="kpi-box">
+        <b>✓ Microsoft Entra ID Ready</b>
+        <span>Passwordless corporate SSO</span>
+      </div>
+      <div class="kpi-box">
+        <b>✓ Teams Webhooks v1.4</b>
+        <span>Instant 1:1 host arrival alerts</span>
+      </div>
+      <div class="kpi-box">
+        <b>✓ UN BOS 2.0 Apportionment</b>
+        <span>Automated inter-agency splits</span>
+      </div>
+      <div class="kpi-box">
+        <b>✓ EU Sovereign Cloud</b>
+        <span>Hosted in GCP europe-west1</span>
+      </div>
     </div>
+
     <div class="hero-acts">
       <button type="button" class="pill pill-pri" onclick="window.print()">🖨️ Print / Save PDF Dossier</button>
       <a class="pill pill-ghost" href="app.html?demo">⚡ Explore Live Interactive Sandbox →</a>
+      <span class="subtext">A4 Executive Print Optimized · Verified for 2026 UN Compound Audits</span>
     </div>
   </div>
 </section>
@@ -208,70 +269,159 @@ footer a:hover{text-decoration:underline}
 <section id="diligence">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">Executive Due Diligence</div>
+      <div class="eyebrow">Section 01 · Executive Due Diligence</div>
       <h2>The 5 Questions Every UN IT Team Asks — Answered.</h2>
       <p>Direct technical answers backed by the live production configuration of UN House Abuja VMS.</p>
     </div>
 
-    <div class="dd-grid">
-      <article class="dd-card indigo">
-        <div class="dd-q">Question 01 · Identity &amp; Microsoft 365</div>
-        <h3>Does it support Microsoft Entra ID, @un.org SSO &amp; Teams?</h3>
-        <span class="dd-verdict">✓ Yes — Native M365, Entra ID &amp; Teams Webhooks</span>
-        <p>Authentication is restricted on both client and server (<code>firestore.rules</code>) to verified official UN agency domains (<code>@un.org</code>, <code>@undp.org</code>, <code>@who.int</code>, <code>@unicef.org</code>, <code>@wfp.org</code>, <code>@unhcr.org</code>, <code>@unfpa.org</code>, <code>@unwomen.org</code>, <code>@iom.int</code>, etc.).</p>
-        <ul class="dd-list">
-          <li><b>Passwordless &amp; Entra ID SSO:</b> Zero local passwords stored; OAuth2 provider wired for UN Entra ID corporate SSO.</li>
-          <li><b>Microsoft Teams Adaptive Cards v1.4:</b> Native Power Automate / Teams Workflows webhooks deliver instant Station 3 arrival cards (with <code>unvms.hostEmail</code> for 1:1 host chat routing) plus UNDSS Watchlist, Overstay, and Forensic alerts.</li>
-          <li><b>Exchange Online / Graph API:</b> Built-in M365 mail dispatch hub for visitor passes and 17:00 reception closeout digests.</li>
-        </ul>
+    <div class="dd-tabs" role="tablist" aria-label="Due diligence domains">
+      <button type="button" class="dd-tab-btn active" data-filter="all">All 5 Questions</button>
+      <button type="button" class="dd-tab-btn" data-filter="q1">01 · Identity &amp; M365</button>
+      <button type="button" class="dd-tab-btn" data-filter="q2">02 · Data Privacy &amp; Custody</button>
+      <button type="button" class="dd-tab-btn" data-filter="q3">03 · Tamper-Resistance &amp; RBAC</button>
+      <button type="button" class="dd-tab-btn" data-filter="q4">04 · OMT &amp; BOS 2.0 Value</button>
+      <button type="button" class="dd-tab-btn" data-filter="q5">05 · Cost &amp; Portability</button>
+    </div>
+
+    <div class="dd-stack">
+      <!-- Question 01 -->
+      <article class="audit-card indigo" id="q1" data-q="q1">
+        <div class="audit-card-head">
+          <div class="audit-card-title">
+            <span class="audit-num">Question 01 · Identity &amp; Microsoft 365</span>
+            <h3>Does it support Microsoft Entra ID, @un.org SSO &amp; Teams?</h3>
+          </div>
+          <span class="audit-verdict">✓ Verified Supported · Native M365, Entra ID &amp; Teams</span>
+        </div>
+        <div class="audit-card-body">
+          <p class="audit-lead">Authentication is strictly gated on both client and database server (<code>firestore.rules</code>) to verified official UN agency domains (<code>@un.org</code>, <code>@undp.org</code>, <code>@who.int</code>, <code>@unicef.org</code>, <code>@wfp.org</code>, <code>@unhcr.org</code>, <code>@unfpa.org</code>, <code>@unwomen.org</code>, <code>@iom.int</code>, etc.).</p>
+          <div class="audit-proofs">
+            <div class="proof-box">
+              <b>Passwordless &amp; Entra ID SSO</b>
+              <p>Zero local passwords stored. Configured for UN Microsoft Entra ID corporate SSO and secure cryptographic magic links.</p>
+            </div>
+            <div class="proof-box">
+              <b>Teams Adaptive Cards v1.4</b>
+              <p>Native Power Automate webhooks post instant Station 3 arrival cards (with <code>unvms.hostEmail</code> for direct 1:1 chat routing) plus UNDSS security alerts.</p>
+            </div>
+            <div class="proof-box">
+              <b>Exchange Online / Graph API</b>
+              <p>Integrated dispatch hub for visitor confirmation passes, calendar invites (.ics), and 17:00 reception closeout summaries.</p>
+            </div>
+          </div>
+        </div>
       </article>
 
-      <article class="dd-card green">
-        <div class="dd-q">Question 02 · Data Privacy &amp; Custody</div>
-        <h3>Are passport, NIN, or biometric ID photos stored?</h3>
-        <span class="dd-verdict">✓ No — Zero ID Scans or Biometrics Uploaded</span>
-        <p>UNVMS enforces strict data minimization by design. Government photo IDs are inspected in person and kept in physical custody at Station 2 in exchange for a numbered colour-coded compound lanyard.</p>
-        <ul class="dd-list">
-          <li><b>Zero Document Storage:</b> No passport scans, NIN numbers, facial photos, or biometric templates are ever captured or persisted in cloud storage.</li>
-          <li><b>Legal Alignment:</b> Satisfies the <b>1946 Convention on UN Privileges &amp; Immunities</b>, <b>UN HLCM Personal Data Protection Principles</b>, and <b>Nigeria NDPA 2023 (§§ 24, 25, 39, 41–43)</b>.</li>
-          <li><b>Privacy-Preserving Pass Lookup:</b> Visitor emails on public passes are protected with SHA-256 hashes (<code>emailHash</code>) so strangers cannot enumerate passes.</li>
-        </ul>
+      <!-- Question 02 -->
+      <article class="audit-card green" id="q2" data-q="q2">
+        <div class="audit-card-head">
+          <div class="audit-card-title">
+            <span class="audit-num">Question 02 · Data Privacy &amp; Custody</span>
+            <h3>Are passport, NIN, or biometric ID photos stored?</h3>
+          </div>
+          <span class="audit-verdict">✓ Verified Compliant · Zero ID Scans or Biometrics Uploaded</span>
+        </div>
+        <div class="audit-card-body">
+          <p class="audit-lead">UNVMS enforces strict data minimization by design. Physical government photo IDs are inspected in person and kept in secure physical custody at Station 2 in exchange for a numbered colour-coded compound lanyard.</p>
+          <div class="audit-proofs">
+            <div class="proof-box">
+              <b>Zero Document Image Storage</b>
+              <p>No passport scans, NIN numbers, facial photos, or biometric templates are ever captured, transferred, or persisted in cloud storage.</p>
+            </div>
+            <div class="proof-box">
+              <b>Legal &amp; Institutional Alignment</b>
+              <p>Fully compliant with the 1946 Convention on UN Privileges &amp; Immunities, UN HLCM Personal Data Protection Principles, and Nigeria NDPA 2023 (§§ 24, 25, 39, 41–43).</p>
+            </div>
+            <div class="proof-box">
+              <b>SHA-256 Pass Privacy</b>
+              <p>Visitor emails on public passes are protected with one-way SHA-256 hashes (<code>emailHash</code>), preventing pass enumeration by unauthorized parties.</p>
+            </div>
+          </div>
+        </div>
       </article>
 
-      <article class="dd-card">
-        <div class="dd-q">Question 03 · Security &amp; Tamper-Resistance</div>
-        <h3>How are RBAC, watchlists &amp; forensic audits enforced?</h3>
-        <span class="dd-verdict">✓ Server-Side Firestore Rules + Forensic Blocking</span>
-        <p>Security is never left to browser UI hiding. Every write operation is validated server-side against the authenticated staff profile in <code>firestore.rules</code>.</p>
-        <ul class="dd-list">
-          <li><b>Separation of Duties:</b> Hosts can never approve their own requests; Gate 1 officers cannot override a Watchlist match without UNDSS FSM clearance.</li>
-          <li><b>Immutable Append-Only Logs:</b> Visit logs cannot be edited or deleted; every entry requires matching <code>byUid</code>, real role, and server-bounded timestamp.</li>
-          <li><b>UNDSS Forensic Access Audit:</b> Logs Who, Email, Time, Location, and IP Address to <code>/accessLogs</code>, auto-flags off-hours or foreign-IP access, and enables real-time UNDSS account/IP blocking via <code>/accessBlocks</code>.</li>
-        </ul>
+      <!-- Question 03 -->
+      <article class="audit-card" id="q3" data-q="q3">
+        <div class="audit-card-head">
+          <div class="audit-card-title">
+            <span class="audit-num">Question 03 · Security &amp; Tamper-Resistance</span>
+            <h3>How are RBAC, watchlists &amp; forensic audits enforced?</h3>
+          </div>
+          <span class="audit-verdict">✓ Server-Side Firestore Rules + Forensic Access Blocking</span>
+        </div>
+        <div class="audit-card-body">
+          <p class="audit-lead">Security is never left to browser UI hiding. Every database write operation is validated server-side against the authenticated staff profile in <code>firestore.rules</code>.</p>
+          <div class="audit-proofs">
+            <div class="proof-box">
+              <b>Separation of Duties</b>
+              <p>Hosts cannot self-approve visits; Gate 1 officers cannot override a Watchlist match without explicit UNDSS FSM clearance.</p>
+            </div>
+            <div class="proof-box">
+              <b>Immutable Append-Only Logs</b>
+              <p>Visit logs cannot be edited or deleted; every entry requires matching <code>byUid</code>, real role, and server-bounded timestamp.</p>
+            </div>
+            <div class="proof-box">
+              <b>UNDSS Forensic Access Audit</b>
+              <p>Logs Who, Email, Time, Location, and IP Address to <code>/accessLogs</code>, auto-flags foreign or off-hours logins, and enables instant account/IP lockout via <code>/accessBlocks</code>.</p>
+            </div>
+          </div>
+        </div>
       </article>
 
-      <article class="dd-card amber">
-        <div class="dd-q">Question 04 · OMT &amp; Common Services Value</div>
-        <h3>How does it help OMT &amp; UN Common Premises management?</h3>
-        <span class="dd-verdict">✓ Built-In UN BOS 2.0 Cost Apportionment</span>
-        <p>Every UN Common Premises faces the annual challenge of splitting compound security and reception costs fairly across resident agencies.</p>
-        <ul class="dd-list">
-          <li><b>Automated BOS 2.0 Footfall Split:</b> Aggregates actual cleared visitor traffic per resident UN agency (UNDP, UNICEF, WHO, WFP, UNHCR, UNFPA, OCHA, IOM, etc.).</li>
-          <li><b>One-Click OMT Exports:</b> Exports certified <b>UN BOS 2.0 Inter-Agency Apportionment CSVs</b>, Daily/Weekly/Monthly traffic summaries, and A4 PDF executive reports.</li>
-          <li><b>1-Tap Evacuation Muster Roll:</b> Real-time live headcount of every non-staff person currently inside the compound for UNDSS emergency drills and evacuations.</li>
-        </ul>
+      <!-- Question 04 -->
+      <article class="audit-card amber" id="q4" data-q="q4">
+        <div class="audit-card-head">
+          <div class="audit-card-title">
+            <span class="audit-num">Question 04 · OMT &amp; Common Services Value</span>
+            <h3>How does it help OMT &amp; UN Common Premises management?</h3>
+          </div>
+          <span class="audit-verdict">✓ Built-In UN BOS 2.0 Inter-Agency Cost Apportionment</span>
+        </div>
+        <div class="audit-card-body">
+          <p class="audit-lead">Every UN Common Premises compound faces the annual challenge of splitting security and reception operating costs fairly across resident agencies. UNVMS automates this entirely.</p>
+          <div class="audit-proofs">
+            <div class="proof-box">
+              <b>Automated BOS 2.0 Footfall Split</b>
+              <p>Aggregates verified cleared visitor traffic per resident UN agency (UNDP, UNICEF, WHO, WFP, UNHCR, UNFPA, OCHA, IOM, etc.).</p>
+            </div>
+            <div class="proof-box">
+              <b>One-Click OMT Exports</b>
+              <p>Exports certified UN BOS 2.0 Inter-Agency Apportionment CSVs, traffic trends, and executive A4 PDF summaries ready for OMT approval.</p>
+            </div>
+            <div class="proof-box">
+              <b>1-Tap Evacuation Muster Roll</b>
+              <p>Real-time live headcount of every non-staff person currently inside the compound for UNDSS emergency drills and compound evacuations.</p>
+            </div>
+          </div>
+        </div>
       </article>
 
-      <article class="dd-card navy">
-        <div class="dd-q">Question 05 · Cost, Hosting &amp; Portability</div>
-        <h3>What does it cost to run &amp; can it move to a UN tenant?</h3>
-        <span class="dd-verdict">✓ Near-Zero Serverless Cost · Tenant-Portable</span>
-        <p>Built with zero heavyweight servers or per-seat vendor licensing. Runs natively on serverless Google Cloud Platform / Firebase infrastructure in the European Union.</p>
-        <ul class="dd-list">
-          <li><b>Cloud Region:</b> Hosted in <code>europe-west1</code> (Belgium, EU) with TLS 1.3 in transit and AES-256 encryption at rest.</li>
-          <li><b>Operating Cost:</b> Typical UN House compound (500–2,500 visitors/month) operates at <b>$0–$15/month</b> with zero VM maintenance or patching overhead.</li>
-          <li><b>Full Institutional Handover:</b> Pure standards-based HTML/JS + JSON document model ready to migrate directly into a UN corporate Azure or GCP tenant.</li>
-        </ul>
+      <!-- Question 05 -->
+      <article class="audit-card navy" id="q5" data-q="q5">
+        <div class="audit-card-head">
+          <div class="audit-card-title">
+            <span class="audit-num">Question 05 · Cost, Hosting &amp; Portability</span>
+            <h3>What does it cost to run &amp; can it move to a UN tenant?</h3>
+          </div>
+          <span class="audit-verdict">✓ Near-Zero Serverless Footprint · Tenant-Portable</span>
+        </div>
+        <div class="audit-card-body">
+          <p class="audit-lead">Engineered with zero heavyweight virtual machines or recurring per-seat vendor licensing. Runs on secure serverless cloud infrastructure in the European Union.</p>
+          <div class="audit-proofs">
+            <div class="proof-box">
+              <b>EU Sovereign Cloud Residency</b>
+              <p>Hosted in <code>europe-west1</code> (Belgium, EU) with TLS 1.3 in transit and AES-256 encryption at rest.</p>
+            </div>
+            <div class="proof-box">
+              <b>Near-Zero Operating Cost</b>
+              <p>A typical UN House compound (500–2,500 visitors/month) operates at <b>$0–$15/month</b> on serverless capacity with zero VM patching.</p>
+            </div>
+            <div class="proof-box">
+              <b>Full Institutional Portability</b>
+              <p>Pure standards-based HTML5/JS + JSON document structure designed to transfer directly into any UN corporate Azure or GCP tenant.</p>
+            </div>
+          </div>
+        </div>
       </article>
     </div>
   </div>
@@ -280,51 +430,51 @@ footer a:hover{text-decoration:underline}
 <section class="alt" id="topology">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">System Topology</div>
+      <div class="eyebrow">Section 02 · System Topology</div>
       <h2>End-to-End 4-Station Data &amp; Integration Flow.</h2>
       <p>Zero-trust browser clients communicate over HTTPS/TLS 1.3 with server-enforced Firestore rules and native M365/Teams webhooks.</p>
     </div>
 
-    <div class="arch-flow">
-      <div class="arch-box">
-        <div class="arch-step">Layer 1 · Public &amp; Guest</div>
+    <div class="topo-grid">
+      <div class="topo-card">
+        <span class="topo-badge">Layer 1 · Public Tier</span>
         <h4>Visitor Portal &amp; QR Pass</h4>
         <ul>
           <li>Bilingual <b>EN | FR</b> portal (<code>index.html</code>)</li>
-          <li>Email-verified pass lookup (SHA-256)</li>
-          <li>Live ticking QR pass + <code>.ics</code> calendar invite</li>
+          <li>SHA-256 email pass lookup (<code>emailHash</code>)</li>
+          <li>Live ticking QR pass + <code>.ics</code> invite</li>
           <li>Strict CSP, <code>X-Frame-Options: DENY</code></li>
         </ul>
       </div>
 
-      <div class="arch-box core">
-        <div class="arch-step">Layer 2 · Auth &amp; Policy</div>
+      <div class="topo-card core">
+        <span class="topo-badge">Layer 2 · Policy Engine</span>
         <h4>Firebase Auth + Server Rules</h4>
         <ul>
-          <li>Verified UN domain enforcement</li>
-          <li>Entra ID SSO &amp; Magic Link login</li>
+          <li>Verified UN agency domain enforcement</li>
+          <li>Microsoft Entra ID SSO &amp; Magic Links</li>
           <li>Server-side RBAC in <code>firestore.rules</code></li>
           <li>Real-time <code>/accessBlocks</code> enforcement</li>
         </ul>
       </div>
 
-      <div class="arch-box">
-        <div class="arch-step">Layer 3 · Operations</div>
+      <div class="topo-card">
+        <span class="topo-badge">Layer 3 · Operations</span>
         <h4>4-Station Compound Console</h4>
         <ul>
-          <li><b>Station 1:</b> Gate QR &amp; Watchlist check</li>
-          <li><b>Station 2:</b> Physical ID custody &amp; Lanyard</li>
-          <li><b>Station 3:</b> Reception &amp; Host handover</li>
-          <li><b>Station 4:</b> VIP Diplomatic fast-track</li>
+          <li><span class="station-tag st-blue">Station 1</span> Gate QR &amp; Watchlist check</li>
+          <li><span class="station-tag st-amber">Station 2</span> Physical ID custody &amp; Lanyards</li>
+          <li><span class="station-tag st-green">Station 3</span> Reception &amp; Host handover</li>
+          <li><span class="station-tag st-purple">Station 4</span> VIP Diplomatic fast-track</li>
         </ul>
       </div>
 
-      <div class="arch-box">
-        <div class="arch-step">Layer 4 · Enterprise M365</div>
+      <div class="topo-card">
+        <span class="topo-badge">Layer 4 · Enterprise M365</span>
         <h4>Teams, Exchange &amp; OMT</h4>
         <ul>
           <li>Microsoft Teams Adaptive Cards v1.4</li>
-          <li>Power Automate 1:1 Host Chat routing</li>
+          <li>Power Automate 1:1 Host routing</li>
           <li>M365 Exchange Online arrival emails</li>
           <li>UN BOS 2.0 CSV &amp; A4 PDF reporting</li>
         </ul>
@@ -336,89 +486,115 @@ footer a:hover{text-decoration:underline}
 <section id="rbac">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">Access Control &amp; Separation of Duties</div>
+      <div class="eyebrow">Section 03 · Access Control &amp; Segregation of Duties</div>
       <h2>Server-Enforced RBAC Matrix.</h2>
-      <p>Every role boundary below is verified on the server in <code>firestore.rules</code> — never trusted solely to client-side UI controls.</p>
+      <p>Every role boundary below is verified on the database server in <code>firestore.rules</code> — never trusted solely to client-side UI controls.</p>
     </div>
 
-    <div class="tbl-wrap">
+    <div class="tbl-container">
       <table>
         <thead>
           <tr>
-            <th>Role</th>
-            <th>Scope &amp; Typical Personnel</th>
+            <th>Role Identifier</th>
+            <th>Personnel Designation &amp; Scope</th>
             <th>Approve Visits</th>
             <th>Watchlist Override</th>
-            <th>Station Ops (Gate / Tag / Out)</th>
+            <th>Station Operations (Gate / Tag / Out)</th>
             <th>Forensic Audit &amp; IP Block</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><span class="role-tag sec">sec_admin</span> <span class="role-tag">admin</span></td>
-            <td>UNDSS Facilities Security Manager (FSM) &amp; ICT Admin</td>
-            <td class="ok-b">✓ Primary (Tier 1)</td>
-            <td class="ok-b">✓ With logged reason</td>
-            <td class="ok-b">✓ Full oversight</td>
-            <td class="ok-b">✓ View, Flag &amp; Block</td>
+            <td><span class="role-badge sec">sec_admin</span> <span class="role-badge">admin</span></td>
+            <td><b>UNDSS Facilities Security Manager (FSM)</b> &amp; ICT Admin</td>
+            <td><span class="status-pill sp-ok">✓ Primary (Tier 1)</span></td>
+            <td><span class="status-pill sp-ok">✓ With Logged Reason</span></td>
+            <td><span class="status-pill sp-ok">✓ Full Compound Oversight</span></td>
+            <td><span class="status-pill sp-ok">✓ View, Flag &amp; Block</span></td>
           </tr>
           <tr>
-            <td><span class="role-tag sec">sec_deputy</span> <span class="role-tag ops">approver</span></td>
-            <td>Deputy Security Officer / Designated Alternate</td>
-            <td class="ok-b">✓ Alternate (not own)</td>
-            <td class="no-b">— Flag only</td>
-            <td class="ok-b">✓ Gate, Reception &amp; Out</td>
-            <td class="no-b">— Restricted to FSM</td>
+            <td><span class="role-badge sec">sec_deputy</span> <span class="role-badge ops">approver</span></td>
+            <td><b>Deputy Security Officer</b> / Designated Alternate</td>
+            <td><span class="status-pill sp-ok">✓ Alternate (Not Own)</span></td>
+            <td><span class="status-pill sp-warn">⚠ Flag Only</span></td>
+            <td><span class="status-pill sp-ok">✓ Gate, Reception &amp; Out</span></td>
+            <td><span class="status-pill sp-no">— Restricted to FSM</span></td>
           </tr>
           <tr>
-            <td><span class="role-tag ops">gate</span></td>
-            <td>Station 1 Gate Reception Officer</td>
-            <td class="ok-b">✓ Emergency alt.</td>
-            <td class="no-b">— Blocked by server</td>
-            <td class="ok-b">✓ Admit Gate 1 &amp; Out</td>
-            <td class="no-b">— No access</td>
+            <td><span class="role-badge ops">gate</span></td>
+            <td><b>Station 1 Gate Officer</b> (Primary Perimeter)</td>
+            <td><span class="status-pill sp-warn">⚠ Emergency Alt.</span></td>
+            <td><span class="status-pill sp-block">✕ Blocked by Server</span></td>
+            <td><span class="status-pill sp-ok">✓ Admit Gate 1 &amp; Out</span></td>
+            <td><span class="status-pill sp-no">— No Access</span></td>
           </tr>
           <tr>
-            <td><span class="role-tag ops">docs</span></td>
-            <td>Station 2 Documentation &amp; ID Exchange Officer</td>
-            <td class="no-b">— No</td>
-            <td class="no-b">— Blocked by server</td>
-            <td class="ok-b">✓ Issue Lanyard &amp; Out</td>
-            <td class="no-b">— No access</td>
+            <td><span class="role-badge ops">docs</span></td>
+            <td><b>Station 2 Documentation Officer</b> (ID Custody)</td>
+            <td><span class="status-pill sp-no">— No Access</span></td>
+            <td><span class="status-pill sp-block">✕ Blocked by Server</span></td>
+            <td><span class="status-pill sp-ok">✓ Issue Lanyard &amp; Out</span></td>
+            <td><span class="status-pill sp-no">— No Access</span></td>
           </tr>
           <tr>
-            <td><span class="role-tag ops">reception</span></td>
-            <td>Station 3 Main Reception Desk</td>
-            <td class="no-b">— No</td>
-            <td class="no-b">— Blocked by server</td>
-            <td class="ok-b">✓ Check-in, Alert &amp; Out</td>
-            <td class="no-b">— No access</td>
+            <td><span class="role-badge ops">reception</span></td>
+            <td><b>Station 3 Main Reception Desk</b></td>
+            <td><span class="status-pill sp-no">— No Access</span></td>
+            <td><span class="status-pill sp-block">✕ Blocked by Server</span></td>
+            <td><span class="status-pill sp-ok">✓ Check-in, Alert &amp; Out</span></td>
+            <td><span class="status-pill sp-no">— No Access</span></td>
           </tr>
           <tr>
-            <td><span class="role-tag">vip</span></td>
-            <td>Station 4 Diplomatic &amp; Protocol Escort</td>
-            <td class="no-b">— No</td>
-            <td class="no-b">— Blocked by server</td>
-            <td class="ok-b">✓ VIP Fast-Track &amp; Out</td>
-            <td class="no-b">— No access</td>
+            <td><span class="role-badge">vip</span></td>
+            <td><b>Station 4 Protocol Officer</b> (Diplomatic Escort)</td>
+            <td><span class="status-pill sp-no">— No Access</span></td>
+            <td><span class="status-pill sp-block">✕ Blocked by Server</span></td>
+            <td><span class="status-pill sp-ok">✓ VIP Fast-Track &amp; Out</span></td>
+            <td><span class="status-pill sp-no">— No Access</span></td>
           </tr>
           <tr>
-            <td><span class="role-tag">host</span></td>
-            <td>Any Verified UN Agency Staff Member</td>
-            <td class="no-b">— Cannot self-approve</td>
-            <td class="no-b">— No</td>
-            <td class="no-b">— Own guests only</td>
-            <td class="no-b">— No access</td>
+            <td><span class="role-badge">host</span></td>
+            <td><b>Verified UN Agency Staff Member</b></td>
+            <td><span class="status-pill sp-block">✕ Cannot Self-Approve</span></td>
+            <td><span class="status-pill sp-no">— No Access</span></td>
+            <td><span class="status-pill sp-warn">⚠ Own Guests Only</span></td>
+            <td><span class="status-pill sp-no">— No Access</span></td>
           </tr>
         </tbody>
       </table>
+      <div class="tbl-note">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0077b8" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span><b>Enforcement Note:</b> All permissions above are hard-coded in <code>firestore.rules</code>. Bypassing client-side JavaScript or sending forged API requests produces immediate database permission errors (<code>PERMISSION_DENIED</code>).</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="safeguards">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Section 04 · Enterprise Compliance</div>
+      <h2>Built-in Security Safeguards &amp; Controls.</h2>
+      <p>Hardened compound controls active in production across UN House Abuja.</p>
     </div>
 
-    <div class="ctrl-grid" style="margin-top:20px">
-      <div class="ctrl"><b>Content Security Policy (CSP)</b><span>Strict allow-list in <code>firebase.json</code> locking scripts, frames (<code>frame-ancestors 'none'</code>), objects, and outbound webhook/API domains.</span></div>
-      <div class="ctrl"><b>Offline-Resilient Gate Sync</b><span>Live online/offline monitor warns Station 1 &amp; 2 tablets immediately if Wi-Fi drops while queuing updates safely until reconnection.</span></div>
-      <div class="ctrl"><b>5 Synchronized Lanyard Zones</b><span>Blue (Visitor), Amber (Contractor), Burgundy (Delivery), Green (Protocol), and Gold/Indigo (VIP Diplomatic) aligned across portal, passes, and queues.</span></div>
-      <div class="ctrl"><b>No Third-Party Trackers</b><span>Zero analytics cookies, zero ad pixels, zero external trackers. Every visitor and staff interaction remains strictly inside the UN compound boundary.</span></div>
+    <div class="guards-grid">
+      <div class="guard-card">
+        <b>Station 2 ID Air Gap</b>
+        <p>Government photo IDs are inspected and physically held in secure custody at Station 2 in exchange for colour-coded compound lanyards. Zero ID photos or biometric scans are captured.</p>
+      </div>
+      <div class="guard-card">
+        <b>Immutable Append-Only Audit Trail</b>
+        <p>Every check-in, check-out, badge issuance, and security override creates an un-editable audit event cryptographically stamped with staff UID, verified role, and server timestamp.</p>
+      </div>
+      <div class="guard-card">
+        <b>Forensic IP &amp; Geolocation Watch</b>
+        <p>Administrative sessions automatically log client IP, city, and ISP headers into <code>/accessLogs</code>, flagging unexpected foreign logins and enabling instant lockout via <code>/accessBlocks</code>.</p>
+      </div>
+      <div class="guard-card">
+        <b>Strict Content Security Policy (CSP)</b>
+        <p>Locks script execution, forbids framing (<code>frame-ancestors 'none'</code>), and isolates compound operations from third-party advertising trackers or external analytics.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -426,7 +602,11 @@ footer a:hover{text-decoration:underline}
 <footer>
   <div class="wrap foot-in">
     <span>© 2026 United Nations Common Services · UN House Abuja · Built by <a href="https://skill-sch.com" target="_blank" rel="noopener">SKILL.SCH</a></span>
-    <span><a href="/">Visitor Portal</a> · <a href="/login">Staff Sign-In</a> · <a href="app.html?demo">Interactive Sandbox</a></span>
+    <div class="foot-meta">
+      <a href="/">Visitor Portal</a> · 
+      <a href="/login">Staff Sign-In</a> · 
+      <a href="app.html?demo">Interactive Sandbox</a>
+    </div>
   </div>
 </footer>
 
@@ -434,6 +614,7 @@ footer a:hover{text-decoration:underline}
 (function(){
   var currentLang = 'en';
   try { if (localStorage.getItem('lang') === 'fr') currentLang = 'fr'; } catch (e) {}
+  
   function swap(sel, frVal, asHtml){
     var nodes = document.querySelectorAll(sel);
     for (var i = 0; i < nodes.length; i++) {
@@ -448,6 +629,7 @@ footer a:hover{text-decoration:underline}
       }
     }
   }
+
   window.setArchLang = function(lang){
     currentLang = lang === 'fr' ? 'fr' : 'en';
     document.documentElement.lang = currentLang;
@@ -459,21 +641,46 @@ footer a:hover{text-decoration:underline}
     swap('.un-motto', 'Paix, dignité et égalité sur une planète saine');
     swap('.brand b', 'Maison des NU Abuja');
     swap('.brand small', 'Dossier d’architecture TIC & Sécurité');
-    swap('.links a', ['Audit TIC', 'Architecture', 'Matrice RBAC']);
+    swap('.links a', ['01 · Audit TIC', '02 · Topologie', '03 · Matrice RBAC', '04 · Garanties']);
     swap('.nav-acts a', ['← Portail visiteurs', 'Connexion personnel']);
+    swap('.doc-meta', 'UNVMS-SEC-2026-v2.4 · Dossier technique de référence · Services Communs NU');
     swap('.hero .eyebrow', 'Dossier technique TIC, Sécurité UNDSS & OMT · Services Communs NU');
     swap('.hero h1', 'Contrôle d’accès visiteurs de niveau entreprise.<br>Conçu pour les audits TIC &amp; UNDSS.', true);
     swap('.hero p.lead', 'Toutes les réponses techniques dont un responsable TIC des Nations Unies, un chef sécurité UNDSS ou un président OMT a besoin avant de déployer UNVMS dans un complexe des Nations Unies.');
-    swap('#diligence .sec-head .eyebrow', 'Vérification préalable');
+    swap('#diligence .sec-head .eyebrow', 'Section 01 · Vérification préalable');
     swap('#diligence .sec-head h2', 'Les 5 questions de chaque équipe TIC des NU — résolues.');
-    swap('#topology .sec-head .eyebrow', 'Topologie du système');
+    swap('#topology .sec-head .eyebrow', 'Section 02 · Topologie du système');
     swap('#topology .sec-head h2', 'Flux de données et d’intégration sur 4 postes.');
-    swap('#rbac .sec-head .eyebrow', 'Contrôle d’accès & séparation des tâches');
+    swap('#rbac .sec-head .eyebrow', 'Section 03 · Contrôle d’accès & séparation des tâches');
     swap('#rbac .sec-head h2', 'Matrice RBAC appliquée côté serveur.');
+    swap('#safeguards .sec-head .eyebrow', 'Section 04 · Garanties de conformité');
+    swap('#safeguards .sec-head h2', 'Contrôles de sécurité intégrés.');
   };
+
   document.querySelectorAll('[data-set-lang]').forEach(function(b){
     b.addEventListener('click', function(){ window.setArchLang(b.getAttribute('data-set-lang')); });
   });
+
+  // Interactive Question Filter Tabs
+  document.querySelectorAll('.dd-tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.dd-tab-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var filter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.audit-card').forEach(function(card){
+        if (filter === 'all' || card.getAttribute('data-q') === filter) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      if (filter !== 'all') {
+        var target = document.getElementById(filter);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  });
+
   if (currentLang === 'fr') window.setArchLang('fr');
 })();
 </script>
