@@ -3444,7 +3444,7 @@ const VW_myguests=()=>{
   const pastBtns=v=>(v.status==="rejected"?B(v.id,"resubmit","Edit & resubmit","pri"):"")+B(v.id,"detail","Details");
   return head("My guests","Your upcoming and current visitors. Change a time, cancel a visit, or tell reception you are on your way.")+
   (here.length?`<div class="panel"><h2>Here now <span class="cnt">${here.length}</span></h2>${table(here,hostBtns,"")}</div>`:"")+
-  `<div class="panel"><h2>Upcoming <span class="cnt">${up.length}</span></h2>${table(up,v=>B(v.id,"reschedule","Change time")+B(v.id,"cancel","Cancel","bad"),"No upcoming visits. Register a guest or send an invite link.")}</div>
+  `<div class="panel"><h2>Upcoming <span class="cnt">${up.length}</span></h2>${table(up,v=>B(v.id,"reschedule","Change time")+B(v.id,"cancel","Cancel","bad"),"No upcoming visits. Register a visitor using the Host Registration form.")}</div>
   <div class="panel"><h2>Recent</h2>${table(past,pastBtns,"No past visits yet.")}</div>`;
 };
 
