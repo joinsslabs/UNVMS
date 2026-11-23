@@ -2706,7 +2706,7 @@ async function useInvite(arg){
 /* ---------- digital visitor passes ---------- */
 const PASS_PREFIX="UNHPASS:";
 const passUrl=c=>(DEMO||!fb)?location.origin+location.pathname+"?pass=demo&d="+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(passes.find(p=>p.id===c)||{}))))):location.origin+location.pathname+"?pass="+c;
-const passLive=s=>["pending","approved","arrived","tagged","in","out"].includes(s);
+const passLive=s=>["approved","arrived","tagged","in","out"].includes(s);
 function passFor(v){return passes.find(p=>p.visitorId===v.id&&!p.revoked)}
 function passValidUntil(v){
   if(v.type==="contractor"&&v.accessTo) return v.accessTo;
@@ -4430,7 +4430,7 @@ function wireReports(){
 /* ---------- 10. Visitor pages in English and French ---------- */
 const TX={en:{passFor:"Visitor",group:"Delegation",vip:"VIP guest",contractor:"Contractor",loading:"Opening your pass…",notFound:"Pass not found",notFoundSub:"Check you opened the whole link, or ask your host to send it again.",cantOpen:"This pass can't be opened",cantOpenSub:"Check your internet connection and reload the page.",
   st:{out:"Checked out",expired:"Pass expired",pending:"Pending clearance",bad:"Not valid",in:"Checked in with host",tagged:"Documented · Awaiting host",arrived:"En route to Station 2",approved:"Cleared · Expected"},
-  doneMsg:"Thank you for visiting UN House.",expMsg:"This pass is no longer valid. Ask your host for a new one.",badMsg:"This pass can't be used yet. Your host will let you know.",
+  doneMsg:"Thank you for visiting UN House.",expMsg:"This pass is no longer valid. Ask your host for a new one.",badMsg:"This pass is awaiting security clearance by FSM / UNDSS. Your host will notify you once clearance is approved.",
   host:"Host",date:"Date",tag:"Tag",until:"Valid until",ref:"Reference",room:"Meeting room",vehicle:"Vehicle",people:"people",groupPass:"Group pass",
   addCal:"Add to calendar",directions:"Directions",arriveNote:"Bring a government-issued photo ID. Arrive 15 minutes early for gate screening (Plot 617/618 Diplomatic Drive, Central Business District, Abuja).",
   foot:"Show this screen at the gate together with your photo ID. Screenshots are not accepted: the clock must be moving.",
@@ -4439,7 +4439,7 @@ const TX={en:{passFor:"Visitor",group:"Delegation",vip:"VIP guest",contractor:"C
   linkNF:"Link not found",linkNFSub:"Check you copied the whole link, or ask your host for a new one.",linkExp:"This link has expired",linkExpSub:h=>`Ask ${h} to send you a new one.`,sendErr:"Your details could not be sent. The link may have expired. Ask your host for a new one.",mustAgree:"Please accept the visitor rules to continue.",opening:"Opening your invitation…"},
  fr:{passFor:"Visiteur",group:"Délégation",vip:"Invité VIP",contractor:"Prestataire",loading:"Ouverture de votre laissez-passer…",notFound:"Laissez-passer introuvable",notFoundSub:"Vérifiez que vous avez ouvert le lien complet, ou demandez à votre hôte de le renvoyer.",cantOpen:"Impossible d'ouvrir ce laissez-passer",cantOpenSub:"Vérifiez votre connexion Internet et rechargez la page.",
   st:{out:"Visite terminée (Sorti)",expired:"Laissez-passer expiré",pending:"En attente d'autorisation",bad:"Non valide",in:"Enregistré",tagged:"Documenté",arrived:"Admis à l'entrée",approved:"Autorisé"},
-  doneMsg:"Merci de votre visite à UN House.",expMsg:"Ce laissez-passer n'est plus valide. Demandez-en un nouveau à votre hôte.",badMsg:"Ce laissez-passer n'est pas encore utilisable. Votre hôte vous informera.",
+  doneMsg:"Merci de votre visite à UN House.",expMsg:"Ce laissez-passer n'est plus valide. Demandez-en un nouveau à votre hôte.",badMsg:"Ce laissez-passer est en attente d'approbation de sécurité par le FSM / UNDSS. Votre hôte vous informera dès son autorisation.",
   host:"Hôte",date:"Date",tag:"Badge",until:"Valable jusqu'au",ref:"Référence",room:"Salle de réunion",vehicle:"Véhicule",people:"personnes",groupPass:"Laissez-passer de groupe",
   addCal:"Ajouter au calendrier",directions:"Itinéraire",arriveNote:"Apportez une pièce d'identité officielle avec photo. Arrivez 15 minutes à l'avance pour le contrôle (Plot 617/618 Diplomatic Drive, Central Business District, Abuja).",
   foot:"Présentez cet écran à l'entrée avec votre pièce d'identité. Les captures d'écran ne sont pas acceptées : l'horloge doit défiler.",
@@ -6417,14 +6417,15 @@ V.dashboard=()=>{
   (visitors.some(v=>v.example)?`<div class="banner"><span>These are example records for testing.</span><div class="acts"><button class="btn" id="loadEx">Reset sample records</button><button class="btn" id="clearEx">Remove example records</button></div></div>`:!DEMO?`<div class="note" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>${visitors.length?"Showing live records only.":"No visitors recorded yet. Register the first one under <b>Register visitors</b>, or load sample records to try the workflow."}</span><div class="acts"><button class="btn pri" id="loadEx">Load sample records</button><a class="btn" href="?demo">Guided demo</a></div></div>`:"")+
   `<style>
     .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:18px}
-    .kpi{background:#ffffff;border:1px solid #e2e8f0;border-top:3.5px solid #0284c7;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 3px rgba(0,0,0,0.04);transition:all .16s ease;min-height:92px}
+    .kpi{background:#ffffff;border:1px solid #e2e8f0;border-top:3.5px solid #0284c7;border-radius:12px;padding:16px 16px 14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 3px rgba(0,0,0,0.04);transition:all .16s ease;min-height:96px}
     .kpi-click{cursor:pointer;position:relative}
     .kpi-click:hover{transform:translateY(-2px);box-shadow:0 8px 20px -6px rgba(2,132,199,0.18);border-color:#0284c7}
     .kpi-click:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
-    .kpi-click::after{content:"View ›";position:absolute;right:12px;bottom:10px;font-size:10px;font-weight:750;color:#94a3b8;transition:color .15s}
-    .kpi-click:hover::after{color:#0284c7}
-    .kpi .n{font-size:32px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1;margin-bottom:6px;color:#082244}
-    .kpi .l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748b;line-height:1.3}
+    .kpi .kpi-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto}
+    .kpi .kpi-view{font-size:10.5px;font-weight:750;color:#94a3b8;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;transition:color .15s;flex-shrink:0}
+    .kpi-click:hover .kpi-view{color:#0284c7}
+    .kpi .n{font-size:32px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1;margin-bottom:8px;color:#082244}
+    .kpi .l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#64748b;line-height:1.35;flex:1}
     .kpi.ok{border-top-color:#10b981}.kpi.ok .n{color:#047857}
     .kpi.alert{border-top-color:#f59e0b;background:#fffdf7}.kpi.alert .n{color:#b45309}
     .kpi.hot-alert{border-top-color:#ef4444;background:#fffafa}.kpi.hot-alert .n{color:#dc2626}
@@ -6434,27 +6435,45 @@ V.dashboard=()=>{
   <div class="kpis">
     <div class="kpi kpi-click" role="button" tabindex="0" aria-label="Show expected visitors" onclick="kpiOpen('expected')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('expected')}">
       <div class="n">${exp.length}</div>
-      <div class="l">Expected Today</div>
+      <div class="kpi-bottom">
+        <div class="l">Expected Today</div>
+        <span class="kpi-view">View ›</span>
+      </div>
     </div>
     <div class="kpi kpi-click ok" role="button" tabindex="0" aria-label="Show visitors on premises" onclick="kpiOpen('inside')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('inside')}">
       <div class="n">${inside.length}</div>
-      <div class="l">On Premises</div>
+      <div class="kpi-bottom">
+        <div class="l">On Premises</div>
+        <span class="kpi-view">View ›</span>
+      </div>
     </div>
     <div class="kpi kpi-click" role="button" tabindex="0" aria-label="Show waiting visitors" onclick="kpiOpen('waiting')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('waiting')}">
       <div class="n">${wait.length}</div>
-      <div class="l">Waiting for Host</div>
+      <div class="kpi-bottom">
+        <div class="l">Waiting for Host</div>
+        <span class="kpi-view">View ›</span>
+      </div>
     </div>
     <div class="kpi kpi-click ${pend.length?'alert':''}" role="button" tabindex="0" aria-label="Show pending clearances" onclick="kpiOpen('pending')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('pending')}">
       <div class="n">${pend.length}</div>
-      <div class="l">Pending Clearances</div>
+      <div class="kpi-bottom">
+        <div class="l">Pending Clearances</div>
+        <span class="kpi-view">View ›</span>
+      </div>
     </div>
     <div class="kpi kpi-click" role="button" tabindex="0" aria-label="Show issued tags" onclick="kpiOpen('tags')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('tags')}">
       <div class="n">${tagsOut.length}</div>
-      <div class="l">Tags Issued</div>
+      <div class="kpi-bottom">
+        <div class="l">Tags Issued</div>
+        <span class="kpi-view">View ›</span>
+      </div>
     </div>
     <div class="kpi kpi-click ${exc.length?'hot-alert':''}" role="button" tabindex="0" aria-label="Show security exceptions" onclick="kpiOpen('exceptions')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiOpen('exceptions')}">
       <div class="n">${exc.length}</div>
-      <div class="l">Security Exceptions</div>
+      <div class="kpi-bottom">
+        <div class="l">Security Exceptions</div>
+        <span class="kpi-view">View ›</span>
+      </div>
     </div>
   </div>
   <div class="grid2">
