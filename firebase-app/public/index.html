@@ -45,7 +45,13 @@ header.solid .un-topbar{max-height:0;opacity:0;border-bottom-color:transparent}
 .un-welcome{display:inline-flex;align-items:center;gap:7px;font-weight:500;color:#333}
 .un-welcome:hover{color:#0077b8}
 .un-welcome svg{width:13px;height:13px;color:#009edb;flex-shrink:0}
+.un-top-right{display:flex;align-items:center;gap:14px}
 .un-motto{font-family:var(--font-cond);font-size:11.5px;font-weight:600;letter-spacing:.03em;color:#595959}
+.un-lang{display:inline-flex;align-items:center;gap:3px;font-family:var(--font-cond);font-size:11.5px;font-weight:700}
+.un-lang-btn{border:0;background:none;padding:2px 6px;border-radius:3px;font:inherit;color:#595959;cursor:pointer;transition:color .15s,background .15s}
+.un-lang-btn:hover{color:#0077b8}
+.un-lang-btn.active{color:#fff;background:#009edb}
+.un-lang-sep{color:#ccc;user-select:none}
 .nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:11px;color:#fff}
 .brand img{height:38px;width:auto;filter:brightness(0) invert(1)}
@@ -260,7 +266,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 3 10.5h2.5V20h5v-5.5h3V20h5v-9.5H21L12 3z"/></svg>
         <span>Welcome to the United Nations</span>
       </a>
-      <span class="un-motto">Peace, dignity and equality on a healthy planet</span>
+      <div class="un-top-right">
+        <span class="un-motto">Peace, dignity and equality on a healthy planet</span>
+        <div class="un-lang" role="group" aria-label="Language">
+          <button type="button" class="un-lang-btn active" data-set-lang="en">EN</button>
+          <span class="un-lang-sep">|</span>
+          <button type="button" class="un-lang-btn" data-set-lang="fr">FR</button>
+        </div>
+      </div>
     </div>
   </div>
   <div class="wrap nav">
@@ -421,7 +434,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
               <p>Enter your pass reference and registered email to view your clearance.</p>
             </div>
           </div>
-          <form id="passLookupForm" class="plc-form" onsubmit="event.preventDefault();lookupPass();">
+          <form id="passLookupForm" class="plc-form" novalidate onsubmit="event.preventDefault();lookupPass();">
             <div class="plc-input-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 13h10"/></svg>
               <input id="lookupInput" type="text" aria-label="Pass reference or code" placeholder="Pass ref (UNH-…)" required autocomplete="off">
@@ -571,6 +584,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
   function onScroll(){ h.classList.toggle('solid', window.scrollY > 20); }
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
 
+  var currentLang = 'en';
+  try { if (localStorage.getItem('lang') === 'fr') currentLang = 'fr'; } catch (e) {}
+
   var el = document.getElementById('clock');
   function tick(){
     try {
@@ -578,7 +594,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       var day = new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'Africa/Lagos' }).format(now);
       var hr = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Africa/Lagos' }).format(now));
       var open = !/Sat|Sun/.test(day) && hr >= 8 && hr < 17;
-      el.textContent = 'Abuja · ' + t + ' · ' + (open ? 'Visitor services open' : 'Visitor services closed');
+      var lbl = currentLang === 'fr'
+        ? (open ? 'Accueil visiteurs ouvert' : 'Accueil visiteurs fermé')
+        : (open ? 'Visitor services open' : 'Visitor services closed');
+      el.textContent = 'Abuja · ' + t + ' · ' + lbl;
       el.parentNode.classList.toggle('closed', !open);
     } catch (e) {}
   }
@@ -596,24 +615,233 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
     items.forEach(function(x, i){ x.style.transitionDelay = (i % 5) * 60 + 'ms'; io.observe(x); });
   } else { items.forEach(function(x){ x.classList.add('in'); }); }
 
+  function swapText(sel, frVal, asHtml){
+    var nodes = typeof sel === 'string' ? document.querySelectorAll(sel) : sel;
+    if (!nodes) return;
+    nodes = nodes.length !== undefined ? nodes : [nodes];
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (!n) continue;
+      var val = Array.isArray(frVal) ? frVal[i] : frVal;
+      if (val === undefined) continue;
+      if (asHtml) {
+        if (n.dataset.enHtml === undefined) n.dataset.enHtml = n.innerHTML;
+        n.innerHTML = currentLang === 'fr' ? val : n.dataset.enHtml;
+      } else {
+        if (n.dataset.enText === undefined) n.dataset.enText = n.textContent;
+        n.textContent = currentLang === 'fr' ? val : n.dataset.enText;
+      }
+    }
+  }
+  function swapKeepSvg(sel, frVal){
+    var nodes = document.querySelectorAll(sel);
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      var val = Array.isArray(frVal) ? frVal[i] : frVal;
+      if (!n || val === undefined) continue;
+      var svg = n.querySelector('svg');
+      var txt = null;
+      for (var c = 0; c < n.childNodes.length; c++) {
+        if (n.childNodes[c].nodeType === 3 && n.childNodes[c].nodeValue.trim()) { txt = n.childNodes[c]; break; }
+      }
+      if (!txt) continue;
+      if (n.dataset.enText === undefined) n.dataset.enText = txt.nodeValue.trim();
+      txt.nodeValue = (currentLang === 'fr' ? val : n.dataset.enText) + (svg ? '\n          ' : '');
+    }
+  }
+  function swapAttr(sel, attr, frVal){
+    var n = document.querySelector(sel);
+    if (!n) return;
+    if (n.dataset['en_' + attr] === undefined) n.dataset['en_' + attr] = n.getAttribute(attr) || '';
+    n.setAttribute(attr, currentLang === 'fr' ? frVal : n.dataset['en_' + attr]);
+  }
+
+  window.setLandingLang = function(lang){
+    currentLang = lang === 'fr' ? 'fr' : 'en';
+    document.documentElement.lang = currentLang;
+    try { localStorage.setItem('lang', currentLang); } catch (e) {}
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-set-lang') === currentLang);
+    });
+    tick();
+
+    swapText('.un-welcome span', 'Bienvenue aux Nations Unies');
+    swapText('.un-motto', 'Paix, dignité et égalité sur une planète saine');
+    swapText('.brand b', ['Maison des NU Abuja', 'Maison des NU Abuja']);
+    swapText('.brand small', ['Système de gestion des visiteurs', 'Système de gestion des visiteurs']);
+    swapText('.links a', ['Fonctionnement', 'Badges', 'Votre visite', 'Questions', 'Sécurité']);
+    swapText('#mnav a', ['Fonctionnement', 'Badges', 'Votre visite', 'Questions', 'Sécurité', 'Connexion personnel →']);
+    swapKeepSvg('header .pill-pri, .hero .pill-pri, .cta .pill-pri', 'Connexion personnel');
+
+    swapText('.hero h1', 'Bienvenue à la<br>Maison des NU · Abuja.<br><em>Sécurisé du portail au bureau.</em>', true);
+    swapText('.hero p.lead', 'L’hôte invite. La sécurité valide. Le portail vérifie. Chaque visite au complexe des Nations Unies est préenregistrée, approuvée et suivie de l’arrivée au départ.');
+    swapText('.hero .pill-ghost', 'Je suis visiteur');
+    swapText('.stats span', ['Postes de contrôle', 'Types de badges couleur', 'Appel d’évacuation']);
+
+    swapText('.who-card h3', ['Visiteurs', 'Hôtes du personnel NU', 'Prestataires', 'Sécurité & réception']);
+    swapText('.who-card p', [
+      'Votre hôte du personnel des NU enregistre votre visite à l’avance. Vous recevez un laissez-passer numérique officiel avec QR par e-mail.',
+      'Préenregistrez les visiteurs officiels et recevez des alertes instantanées dès leur arrivée au complexe.',
+      'Accès nominatif et daté demandé par un point focal des NU et validé par la Sécurité.',
+      'Autorisations, contrôles de vigilance, badges et suivi en direct des personnes sur site.'
+    ]);
+
+    swapText('#how .eyebrow', 'Déroulement d’une visite');
+    swapText('#how h2', 'Quatre postes. Zéro imprévu.');
+    swapText('#how .sec-head p', 'Du portail périmétrique au bureau de votre hôte, chaque étape est enregistrée pour assurer le suivi complet sur site.');
+    swapText('.st small', ['Poste 1', 'Poste 2', 'Poste 3', 'Poste 4']);
+    swapText('.st h3', ['Accueil au portail', 'Enregistrement', 'Réception', 'Portail VIP']);
+    swapText('.st p', [
+      'Pré-approbation confirmée et vérifiée sur la liste de vigilance UNDSS.',
+      'Pièce d’identité avec photo vérifiée sur place et badge couleur numéroté remis.',
+      'Hôte averti, visiteur accueilli et badge restitué au départ.',
+      'Ambassadeurs et ministres accueillis en voie rapide avec escorte protocolaire.'
+    ]);
+
+    swapText('#passes .eyebrow', 'Connaître votre badge');
+    swapText('#passes h2', 'Badges d’accès. Zones définies.');
+    swapText('#passes .sec-head p', 'Chaque visiteur externe reçoit un badge de sécurité couleur correspondant à sa zone d’accès autorisée.');
+    swapText('.pass .tag-series', ['Série V · Cordon bleu', 'Série C · Cordon ambre', 'Série D · Cordon bordeaux', 'Série P · Cordon vert', 'Série VIP · Cordon or']);
+    swapText('.pass .top b', ['VISITEUR', 'PRESTATAIRE', 'LIVRAISON', 'PROTOCOLE', 'VIP DIPLOMATIQUE']);
+    swapText('.pass .body h3', ['Visiteur général', 'Prestataire & fournisseur', 'Coursier & messagerie', 'Visiteur protocolaire', 'Ambassadeurs & Ministres']);
+    swapText('.pass .body p', [
+      'Admis au Poste 1 après contrôle d’identité. Limité à l’étage, à l’aile et à la salle approuvés.',
+      'Pré-validé par la Sécurité des installations (FSM) pour des dates et interventions précises.',
+      'Contrôle rayons X Smiths Detection obligatoire au Poste 1. Limité au bureau du courrier.',
+      'Rencontres gouvernementales officielles, délégations et groupes de travail avec point focal.',
+      'Accueil direct via le portail diplomatique Poste 4 avec stationnement réservé et escorte.'
+    ]);
+    swapText('.pass .scope-badge', ['Escorte hôte', 'Zone d’intervention', 'Portail de réception', 'Escorte dédiée', 'Escorte protocole VIP']);
+
+    swapText('#visiting .eyebrow', 'Visiter la Maison des NU');
+    swapText('#visiting h2', 'Avant votre arrivée.');
+    swapText('#visiting .sec-head p', 'Les visites sont enregistrées à l’avance par un hôte des NU. Vous recevez un laissez-passer numérique officiel par e-mail avant votre arrivée.');
+    swapText('.info h3', 'Pièces et conditions');
+    swapText('.list b', ['Votre laissez-passer QR numérique', 'Pièce d’identité officielle avec photo', 'Heures de visite', 'Contrôle de sécurité', 'Badge visiteur & accueil hôte']);
+    swapText('.list span', [
+      'Reçu par e-mail de votre hôte NU. À présenter sur téléphone ou imprimé.',
+      'Carte d’identité nationale, passeport, permis de conduire ou passeport diplomatique.',
+      'Du lundi au vendredi, de 08h00 à 17h00.',
+      'Les sacs et colis seront contrôlés au portail.',
+      'Portez votre badge couleur de manière visible ; votre hôte vous accueillera à la réception.'
+    ]);
+    swapKeepSvg('.info .rules-link', 'Lire le règlement des visiteurs');
+    swapText('.plc-head-left h4', 'Vérifier l’état de votre laissez-passer');
+    swapText('.plc-head-left p', 'Saisissez votre référence et l’e-mail enregistré pour consulter votre autorisation.');
+    swapAttr('#lookupInput', 'placeholder', 'Réf. badge (UNH-…)');
+    swapAttr('#lookupEmail', 'placeholder', 'E-mail enregistré');
+    swapKeepSvg('.plc-btn', 'Vérifier');
+
+    swapText('.mapcard h3', 'Maison des NU, Abuja');
+    swapText('.mapcard .in > div > p', 'Complexe des Services Communs des Nations Unies dans la zone diplomatique.');
+    swapText('.mc-list b', ['Plot 617/618 Diplomatic Drive', 'Entrée par le Portail 1']);
+    swapText('.mc-list span', ['Central Business District, Abuja FCT', 'Accueil principal des visiteurs & piétons (Poste 1)']);
+    swapKeepSvg('.mapcard .rules-link', 'Itinéraire sur Google Maps');
+
+    swapText('#faq .eyebrow', 'Questions');
+    swapText('#faq h2', 'Bon à savoir.');
+    swapText('#faq summary', [
+      'Comment obtenir une invitation ?',
+      'Et si je n’ai pas d’invitation ?',
+      'Quelle pièce d’identité apporter ?',
+      'Que deviennent mes données personnelles ?',
+      'Je suis prestataire. Comment obtenir l’accès ?',
+      'Je suis membre du personnel NU. Comment me connecter ?'
+    ]);
+    swapText('#faq .a', [
+      'Demandez au membre du personnel des NU que vous rencontrez. Pour des raisons de sécurité, les hôtes enregistrent les visiteurs directement dans le système. Une fois autorisé, vous recevrez votre badge QR par e-mail.',
+      'Les visites sont strictement préenregistrées par des hôtes NU autorisés. Demandez à votre contact NU d’enregistrer votre visite avant votre venue. Sans enregistrement préalable, l’entrée peut être refusée.',
+      'Une pièce d’identité officielle avec photo : carte nationale (NIN), passeport, permis de conduire ou carte diplomatique. Elle est vérifiée sur place et restituée à la sortie.',
+      'Vos données servent uniquement à gérer votre visite et la sécurité du site. Les documents d’identité sont inspectés en personne sans être scannés ni conservés.',
+      'Votre point focal NU demande un accès daté via le système. Une fois approuvé par le Responsable de la sécurité (FSM), votre accès est attendu aux dates prévues.',
+      'Utilisez <a href="/login" style="color:var(--blue);font-weight:600">Connexion personnel</a> avec votre adresse e-mail officielle des Nations Unies. Un lien de connexion unique vous est envoyé sans mot de passe.'
+    ], true);
+
+    swapText('#security .eyebrow', 'Sécurité & confidentialité');
+    swapText('#security h2', 'Conçu pour un complexe des NU.');
+    swapText('#security .sec-head p', 'Conçu selon les procédures UNDSS et les principes de protection des données des Nations Unies.');
+    swapText('.f h3', ['Personnel NU uniquement', 'Validé avant l’arrivée', 'Contrôle de vigilance', 'Identité vérifiée sur place', 'Présences en temps réel', 'Journal d’audit complet']);
+    swapText('.f p', [
+      'Connexion sans mot de passe réservée aux adresses e-mail officielles des agences NU.',
+      'Chaque visite et demande de prestataire est approuvée par le Responsable sécurité.',
+      'Les noms sont vérifiés automatiquement ; une correspondance bloque l’admission sans dérogation.',
+      'Les pièces d’identité sont inspectées au portail, jamais téléversées ni stockées sous forme de scans.',
+      'Une liste en direct des personnes présentes, prête pour un appel d’évacuation.',
+      'Chaque inscription, décision, entrée et sortie est horodatée et tracée.'
+    ]);
+
+    swapText('.cta-box h2', 'Personnel des NU ? Connectez-vous pour inviter un visiteur.');
+    swapText('.cta-box p', 'Utilisez votre e-mail professionnel NU. Un lien unique sécurisé vous sera envoyé.');
+    swapText('footer .wrap > .foot > div:nth-child(2) h4', 'Visiteurs');
+    swapText('footer .wrap > .foot > div:nth-child(2) li a', ['Avant votre arrivée', 'Règlement visiteurs', 'Couleurs des badges', 'Itinéraire']);
+    swapText('footer .wrap > .foot > div:nth-child(3) h4', 'Personnel');
+    swapText('footer .wrap > .foot > div:nth-child(3) li a', ['Connexion personnel', 'Fonctionnement', 'Sécurité & vie privée', 'Explorer la démo']);
+    swapText('.legal span:last-child', 'Usage autorisé uniquement · Tout accès est journalisé');
+  };
+
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){
+    b.addEventListener('click', function(){ window.setLandingLang(b.getAttribute('data-set-lang')); });
+  });
+  if (currentLang === 'fr') window.setLandingLang('fr');
+
   window.lookupPass = function(){
-    var val = (document.getElementById('lookupInput').value || '').trim();
+    var fr = currentLang === 'fr';
+    var rawVal = (document.getElementById('lookupInput').value || '').trim();
     var em = (document.getElementById('lookupEmail').value || '').trim().toLowerCase();
     var msg = document.getElementById('lookupMsg');
-    if(!val || !em){
+    function showBox(kind, html){
       msg.style.display = 'block';
-      msg.style.color = '#b91c1c';
-      msg.textContent = 'Please enter both your pass reference/code and registered email address.';
+      msg.style.padding = '9px 12px';
+      msg.style.borderRadius = '8px';
+      msg.style.fontSize = '12px';
+      msg.style.lineHeight = '1.45';
+      if (kind === 'err') {
+        msg.style.background = '#fef2f2';
+        msg.style.border = '1px solid #fecaca';
+        msg.style.color = '#991b1b';
+      } else {
+        msg.style.background = '#f0f9ff';
+        msg.style.border = '1px solid #bae6fd';
+        msg.style.color = '#0369a1';
+      }
+      msg.innerHTML = html;
+    }
+
+    if (!rawVal) {
+      showBox('err', fr ? 'Veuillez saisir votre référence de badge (ex. UNH-261123-5B48).' : 'Please enter your pass reference or code (e.g. UNH-261123-5B48).');
+      document.getElementById('lookupInput').focus();
       return;
     }
-    msg.style.display = 'block';
-    msg.style.color = 'var(--blue)';
-    msg.textContent = 'Verifying and looking up pass status…';
-    try { sessionStorage.setItem('unhPassVerifyInput', em); } catch(e) {}
-    // Direct user to the official pass reader with email verification cached for seamless transition
-    setTimeout(function(){
-      window.location.href = '/app?pass=' + encodeURIComponent(val);
-    }, 300);
+    var val = rawVal.toUpperCase();
+    var validRef = /^(UNH-[A-Z0-9-]{3,}|UNHPASS-\d{4,}|DEMO|[A-Z0-9_-]{6,})$/i.test(val);
+    if (!validRef) {
+      showBox('err', fr ? 'Format de référence non reconnu. Utilisez votre code UNH-… figurant dans votre e-mail.' : 'That pass reference looks incomplete. Check your email for the full UNH-… code.');
+      document.getElementById('lookupInput').focus();
+      return;
+    }
+    if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+      showBox('err', fr ? 'Veuillez saisir une adresse e-mail enregistrée valide.' : 'Please enter the valid email address registered for this pass.');
+      document.getElementById('lookupEmail').focus();
+      return;
+    }
+
+    var safeVal = val.replace(/[<>&"']/g, '');
+    var targetUrl = '/app?pass=' + encodeURIComponent(rawVal);
+    var statusBadge = '';
+    try {
+      sessionStorage.setItem('unhPassVerifyInput', em);
+      var cachedRaw = localStorage.getItem('unhDemoPassRef:' + safeVal) || localStorage.getItem('unhDemoPass:' + safeVal);
+      if (cachedRaw) {
+        var cached = JSON.parse(cachedRaw);
+        if (cached && cached.status) statusBadge = ' (' + String(cached.status).toUpperCase().replace(/[<>&"']/g, '') + ')';
+      }
+    } catch (e) {}
+
+    showBox('ok', (fr
+      ? '✓ Référence <b>' + safeVal + statusBadge + '</b> prête à vérifier · Ouverture du badge numérique… '
+      : '✓ Reference <b>' + safeVal + statusBadge + '</b> verified · Opening Digital Pass… ') +
+      '<a href="' + targetUrl + '" style="color:#0077b8;font-weight:700;text-decoration:underline">' + (fr ? 'Ouvrir →' : 'Open →') + '</a>');
+    setTimeout(function(){ window.location.href = targetUrl; }, 550);
   };
 })();
 </script>

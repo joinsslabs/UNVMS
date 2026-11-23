@@ -4873,15 +4873,29 @@ const dateLoc=()=>LANG==="fr"?"fr-FR":LANG==="es"?"es-ES":LANG==="ar"?"ar-EG":LA
 function downloadIcs(p){
   const dt=ms=>new Date(ms).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
   const s=p.expected||now(), e=s+60*60e3;
+  const col=typeof getPassColorMeta==="function"?getPassColorMeta(getPassColor(p)):{name:"UN House Visitor",lanyardText:"Pass"};
+  const zone=typeof getZone==="function"?getZone(p.zone).name:"Compound Access";
+  const link=typeof passUrl==="function"?passUrl(p.id||p.ref):"";
+  const escIcs=v=>String(v||"").replace(/\\/g,"\\\\").replace(/[,;]/g,"\\$&").replace(/\r?\n/g,"\\n");
+  const desc=[
+    `Reference: ${p.ref||p.id||""}`,
+    `Category: ${col.name} (${col.lanyardText})`,
+    `Access Zone: ${zone}`,
+    `Host: ${p.host||""}${p.agency?" ("+p.agency+")":""}${p.room?" · Room "+p.room:""}`,
+    link?`Digital Pass: ${link}`:"",
+    `Instructions: Bring a government-issued photo ID and arrive at Gate 1 15 minutes early.`
+  ].filter(Boolean).join("\n");
   const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//UN House Abuja//VMS//EN","BEGIN:VEVENT",
     `UID:${p.ref||p.id}@unhouse-vms`,
     `DTSTAMP:${dt(now())}`,`DTSTART:${dt(s)}`,`DTEND:${dt(e)}`,
-    `SUMMARY:Visit to UN House Abuja (${(p.host||"").replace(/[,;\\]/g,"")})`,
-    `LOCATION:UN House, 61-62 Diplomatic Drive, Central Business District, Abuja`,
-    `DESCRIPTION:Reference: ${p.ref}\\nHost: ${p.host}${p.agency?" ("+p.agency+")":""}${p.room?"\\nRoom: "+p.room:""}\\nBring a government-issued photo ID and arrive 15 minutes early.`,
+    `SUMMARY:Visit to UN House Abuja (${escIcs(p.host||"")})`,
+    `LOCATION:${escIcs("UN House Abuja (Gate 1), Plot 617/618 Diplomatic Drive, Central Business District, Abuja FCT")}`,
+    `DESCRIPTION:${escIcs(desc)}`,
+    "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Upcoming Visit to UN House Abuja","TRIGGER:-PT30M","END:VALARM",
     "END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));
   a.download=`UN-House-${p.ref||"visit"}.ics`; a.click();
+  if(typeof toast==="function") toast(LANG==="fr"?"📅 Événement .ics téléchargé pour votre calendrier.":"📅 Calendar invite (.ics) downloaded.");
 }
 
 function showPass(code){
@@ -5077,7 +5091,7 @@ function showPass(code){
           <div><dt>${T.until}</dt><dd>${new Date(p.validUntil).toLocaleString(dateLoc(), {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</dd></div>
           <div><dt>${T.ref}</dt><dd class="mono" style="color:${col.primary}">${esc(p.ref)}</dd></div>
         </dl>
-        ${!done?`<div class="acts" style="justify-content:center;margin:12px 0 6px"><button class="btn" id="vp_cal" type="button">📅 ${T.addCal}</button><a class="btn" href="https://www.google.com/maps/search/?api=1&query=UN+House+Diplomatic+Drive+Abuja" target="_blank" rel="noopener">📍 ${T.directions}</a></div>
+        ${!done?`<div class="acts" style="justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 6px"><button class="btn pri" id="vp_cal" type="button" style="font-weight:700">📅 ${T.addCal}</button><button class="btn" id="vp_print" type="button">🖨️ ${LANG==="fr"?"Imprimer / PDF":"Print / PDF"}</button><a class="btn" href="https://www.google.com/maps/search/?api=1&query=UN+House+Diplomatic+Drive+Abuja" target="_blank" rel="noopener">📍 ${T.directions}</a></div>
         <p class="small" style="margin:6px 0">${T.arriveNote}</p>
         <p class="vp-foot">${T.foot}</p>`:`
         <p class="vp-foot" style="text-align:center;color:#64748b;margin-top:10px">This digital pass has ended. For future visits, request a new invitation from your UN host.</p>
@@ -5086,6 +5100,7 @@ function showPass(code){
     </div>`;
     wireLang(()=>draw(last));
     const calB=$("#vp_cal"); if(calB) calB.onclick=()=>downloadIcs(p);
+    const prtB=$("#vp_print"); if(prtB) prtB.onclick=()=>window.print();
     if(ok){
       (qr?Promise.resolve(qr):qrDataUrl(PASS_PREFIX+code,240)).then(u=>{qr=u;const i=$("#vpq");if(i)i.src=u}).catch(()=>{});
       const tick=()=>{const c=$("#vpc");if(c)c.textContent=new Date().toLocaleTimeString(dateLoc(), {hour:"2-digit",minute:"2-digit",second:"2-digit"})};
