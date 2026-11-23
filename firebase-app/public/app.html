@@ -1062,6 +1062,13 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const STATIONS={S1:"Station 1 · Gate Reception",S2:"Station 2 · Documentation",S3:"Station 3 · Reception",S4:"Station 4 · VIP Gate"};
 const BUILDINGS=["Main UN House Building","Access Control Building","Annex A","Conference Centre"];
+const ZONES=[
+  {id:"registry",name:"Ground Floor Registry & Mail Counter Only (Intake Zone)",scope:"Restricted strictly to Station 1 Gate intake and Ground Floor Registry."},
+  {id:"conf",name:"Ground Floor Conference Centre & Public Meeting Rooms",scope:"Access limited to Conference Rooms A/B/C and central foyer."},
+  {id:"agency",name:"Host Agency Wing & Meeting Room (Host Escort Required)",scope:"Floor and wing of hosting agency; continuous staff escort required."},
+  {id:"restricted",name:"Restricted Technical Facility / Server Room (FSM Clearance)",scope:"Special high-security perimeter. Requires Facilities Security authorization."}
+];
+const getZone=(zid)=>ZONES.find(z=>z.id===zid)||ZONES[1];
 const AGENCIES=["UNDP","UNICEF","WHO","UNFPA","UNHCR","WFP","UN Women","OCHA","UNDSS","Common Services"];
 const STATUS={cancelled:"Cancelled by host",pending:"Pending clearance",approved:"Cleared · expected",arrived:"En route to Station 2",tagged:"Documented · Awaiting host",in:"Checked in with host",out:"Checked out",rejected:"Rejected",suspended:"Suspended"};
 let OVERSTAY_H=9;
@@ -1124,7 +1131,8 @@ const ACT_ROLES={
   // Approvals & Contractor Governance
   suspend:["gate","admin","sec_admin","sec_deputy"],
   reinstate:["gate","admin","sec_admin","sec_deputy"],
-  extend:["gate","admin","sec_admin","sec_deputy"]
+  extend:["gate","admin","sec_admin","sec_deputy"],
+  violation:["gate","docs","reception","admin","sec_admin","sec_deputy"]
 };
 const myRole=()=>{
   if(fb){
@@ -2605,7 +2613,8 @@ async function ensurePass(v){
   const code=newToken()+newToken().slice(0,8);
   p={visitorId:v.id,ref:v.ref,name:v.name,org:v.org||"",host:v.host||"",agency:v.agency||"",type:v.type,building:v.building||"",
      expected:v.expected||now(),validUntil:passValidUntil(v),status:v.status,tag:v.tag||"",arrivedAt:v.arrivedAt||null,inAt:v.inAt||null,outAt:v.outAt||null,
-     requestedByUid:v.requestedByUid||"",createdAt:now(),createdBy:me?me.uid:"local",revoked:false,room:v.room||"",vehicle:v.vehicle||""};
+     requestedByUid:v.requestedByUid||"",createdAt:now(),createdBy:me?me.uid:"local",revoked:false,room:v.room||"",vehicle:v.vehicle||"",
+     zone:v.zone||"conf",violations:v.violations||[]};
   if(db) await db.collection("passes").doc(code).set(p);
   p={...p,id:code}; passes.push(p); return p;
 }
@@ -2627,7 +2636,9 @@ async function syncPass(v){
     expected:v.expected||(p?p.expected:now()),
     host:v.host||"",
     building:v.building||"",
-    room:v.room||""
+    room:v.room||"",
+    zone:v.zone||(p?p.zone:"conf"),
+    violations:v.violations||(p?p.violations:[])
   };
   if(["out","rejected","suspended","cancelled"].includes(v.status)) patch.revoked=v.status!=="out"?true:(p?p.revoked:false);
   if(p){
@@ -2843,6 +2854,8 @@ async function openPass(v){
         `}
         <dl class="vp-dl" style="gap:4px">
           <div style="padding-top:4px;font-size:13px"><dt>Host</dt><dd>${esc(v.host)}${v.agency?" · "+esc(v.agency):""}</dd></div>
+          <div style="padding-top:4px;font-size:13px"><dt>Authorized Perimeter</dt><dd style="color:${col.primary};font-weight:750">🛡️ ${esc(getZone(v.zone).name)}</dd></div>
+          ${(v.violations&&v.violations.length)?`<div style="padding-top:4px;font-size:13px"><dt>Disciplinary Standing</dt><dd style="color:#991b1b;font-weight:800">${v.violations.length===1?"🟨 Yellow Card (1 Strike)":v.violations.length===2?"🟥 Red Card (2 Strikes)":"🚫 Compound Ban"}</dd></div>`:""}
           ${v.room?`<div style="padding-top:4px;font-size:13px"><dt>Room</dt><dd>${esc(v.room)}</dd></div>`:""}
           ${v.type==="vip"&&v.vehicle?`<div style="padding-top:4px;font-size:13px"><dt>VIP Motorcade</dt><dd class="mono">${esc(v.vehicle)}</dd></div>`:""}
           ${(v.tag||v.assignedTag||v.type==="vip") ? `
@@ -4418,6 +4431,8 @@ function showPass(code){
         `:`<div class="vp-msg">${expired?T.expMsg:T.badMsg}</div>`}
         ${p.members?`<div class="vp-dl">${p.members.map(x=>`<div><span>${esc(x.name)}</span><span class="small">${esc((T.st[x.status])||x.status)}${x.tag?" · "+esc(x.tag):""}</span></div>`).join("")}</div>`:""}
         <dl class="vp-dl"><div><dt>${T.host}</dt><dd>${esc(p.host)}${p.agency?" · "+esc(p.agency):""}</dd></div>
+        <div><dt>Perimeter</dt><dd style="color:${col.primary};font-weight:750">🛡️ ${esc(getZone(p.zone).name)}</dd></div>
+        ${(p.violations&&p.violations.length)?`<div><dt>Standing</dt><dd style="color:#991b1b;font-weight:800">${p.violations.length===1?"🟨 Yellow Card (1 Strike)":p.violations.length===2?"🟥 Red Card (2 Strikes)":"🚫 Compound Ban"}</dd></div>`:""}
         <div><dt>${T.date}</dt><dd>${new Date(p.expected).toLocaleDateString(dateLoc(), {weekday:"short",day:"numeric",month:"short"})} · ${new Date(p.expected).toLocaleTimeString(dateLoc(), {hour:"2-digit",minute:"2-digit"})}</dd></div>
         ${p.room?`<div><dt>${T.room}</dt><dd>${esc(p.room)}</dd></div>`:""}${p.type==="vip"&&p.vehicle?`<div><dt>VIP Motorcade</dt><dd class="mono">${esc(p.vehicle)}</dd></div>`:""}
         ${(p.tag||p.type==="vip") ? `
@@ -6126,7 +6141,19 @@ function tpill(v){
   
   const unsch = v.unscheduled ? `<span class="pill p-unsch" title="Unscheduled visitor - verified at Station 1">🚶 Walk-in</span> ` : "";
   const escort = ((v.escort || v.restricted) && ["tagged", "in", "arrived"].includes(v.status)) ? ` <span class="pill p-pending" title="Requires designated escort while inside">Escort</span>` : "";
-  return unsch + badgeHtml + escort;
+  
+  // Disciplinary Soccer Card Badges
+  const viols = Array.isArray(v.violations) ? v.violations : [];
+  let violPill = "";
+  if(viols.length >= 3 || v.status === "banned"){
+    violPill = ` <span class="pill" style="background:#450a0a;color:#fecaca;border:1px solid #dc2626;font-weight:800;animation:pulse 2s infinite" title="Compound Ban (${viols.length} Violations) · Blacklisted at all gates">🚫 BANNED (${viols.length})</span>`;
+  } else if(viols.length === 2){
+    violPill = ` <span class="pill" style="background:#7f1d1d;color:#fee2e2;border:1px solid #ef4444;font-weight:800" title="Red Card (2nd Strike) · Escorted Compound Ejection & Access Revoked">🟥 RED CARD</span>`;
+  } else if(viols.length === 1){
+    violPill = ` <span class="pill" style="background:#78350f;color:#fef3c7;border:1px solid #f59e0b;font-weight:800" title="Yellow Card (1st Strike) · Official Security Perimeter Warning Recorded">🟨 YELLOW CARD</span>`;
+  }
+
+  return unsch + badgeHtml + escort + violPill;
 }
 // Expected time, plus the actual arrival, check-in and check-out times once they happen.
 function times(v){
@@ -7338,6 +7365,8 @@ function openUnscheduledIntakeModal(){
       unscheduled: true,
       category: "unscheduled",
       escort: currentCat === "delivery" ? true : false, // Mandatory escort for delivery couriers
+      zone: currentCat === "delivery" ? "registry" : "conf",
+      violations: [],
       restricted: currentCat === "delivery" ? true : false,
       status, // "arrived" (admitted at gate), "pending" (holding at gate), or "rejected"
       expected: now(),
@@ -7599,6 +7628,15 @@ function regForm(walkin){
        <div class="f"><label for="r_backup">Backup Colleague / Delegate (Optional)</label><input id="r_backup" placeholder="e.g. A. Lawal (Ext. 2040)"></div>
        <div class="f"><label for="r_building">Destination Building</label><select id="r_building">${BUILDINGS.map(a=>`<option>${esc(a)}</option>`).join("")}</select></div>
        <div class="f"><label for="r_room">Meeting Room / Office #</label><input id="r_room" placeholder="e.g. Conference Room B"></div>
+       <div class="f full">
+         <label for="r_zone" style="color:#0369a1;font-weight:750">🛡️ Authorized Compound Perimeter / Access Zone *</label>
+         <select id="r_zone" style="border:1.5px solid #0284c7;background:#f0f9ff;font-weight:600">
+           ${ZONES.map(z=>`<option value="${esc(z.id)}">${esc(z.name)}</option>`).join("")}
+         </select>
+         <div id="r_zone_hint" class="small" style="color:#0369a1;margin-top:4px;font-style:italic">
+           ${esc(ZONES[0].scope)}
+         </div>
+       </div>
      </div>
    </div>
 
@@ -10119,12 +10157,31 @@ function wire(){
   if(btnDocsExit) btnDocsExit.onclick = doDocsExit;
 
   const f=$("#reg"); if(f) f.onsubmit=e=>{e.preventDefault();register()};
+  const rZoneEl=$("#r_zone");
+  const rZoneHint=$("#r_zone_hint");
+  if(rZoneEl && rZoneHint){
+    rZoneEl.onchange=()=>{
+      const z = getZone(rZoneEl.value);
+      rZoneHint.textContent = z ? z.scope : "";
+    };
+  }
   const rTypeEl=$("#r_type");
   if(rTypeEl){
     const syncDelBox=()=>{
       const isD = rTypeEl.value === "delivery";
       const scrBox = $("#f_mail_screening");
       if(scrBox) scrBox.style.display = isD ? "block" : "none";
+      if(rZoneEl){
+        if(isD){
+          rZoneEl.value = "registry";
+          rZoneEl.setAttribute("disabled", "disabled");
+          if(rZoneHint) rZoneHint.textContent = "🔒 Locked: Couriers strictly confined to Ground Floor Registry & Mail Counter Intake.";
+        } else {
+          rZoneEl.removeAttribute("disabled");
+          const z = getZone(rZoneEl.value);
+          if(rZoneHint) rZoneHint.textContent = z ? z.scope : "";
+        }
+      }
       if(isD){
         if($("#r_purpose") && !$("#r_purpose").value) $("#r_purpose").value = "Official Mail / Package Delivery to Registry";
         if($("#r_org") && !$("#r_org").value) $("#r_org").value = "Courier / Dispatch Delivery";
@@ -10452,6 +10509,8 @@ async function register(){
     mailScreenedAt: isDelivery && mailScanned ? now() : null,
     mailScreenedBy: isDelivery && mailScanned ? (op() + " (UNDSS Smiths HI-SCAN 6040)") : "",
     ...($("#r_agree").checked ? { agreedAt: now(), agreement: AGREEMENT.version } : {}),
+    zone: isDelivery ? "registry" : ($("#r_zone") ? $("#r_zone").value : "conf"),
+    violations: [],
     restricted: isDelivery ? true : restricted,
     escort: isDelivery ? true : (Boolean($("#r_escort") && $("#r_escort").checked) || restricted), // Deliveries ALWAYS require escort!
     requestedBy: op(),
@@ -11080,14 +11139,171 @@ function doAct(a,v){
     const xl=$("#m_ext_link"); if(xl) xl.onclick=e=>{e.preventDefault();doAct("extendstay",v)};
     return;
   }
+  if(a==="violation"){
+    const viols = Array.isArray(v.violations) ? v.violations : [];
+    const count = viols.length;
+    const nextTier = count === 0 ? 1 : (count === 1 ? 2 : 3);
+    const tierName = nextTier === 1 ? "🟨 1st Strike: Yellow Card Warning" : (nextTier === 2 ? "🟥 2nd Strike: Red Card (Access Revoked & Ejection)" : "🚫 3rd Strike: Permanent Compound Ban (UNDSS Watchlist)");
+    const az = getZone(v.zone);
+
+    return modal(`<h2 style="color:#991b1b">⚠️ Log Compound Perimeter / Zone Security Violation</h2>
+      <div style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:10px;padding:12px;margin:10px 0;font-size:13px">
+        <div><b>Visitor:</b> ${esc(v.name)} (${esc(v.org||"Visitor")}) · <span class="mono">${esc(v.ref)}</span></div>
+        <div><b>Authorized Perimeter:</b> <span style="color:#0369a1;font-weight:700">${esc(az.name)}</span></div>
+        <div style="margin-top:6px;padding-top:6px;border-top:1px dashed #fca5a5;color:#991b1b;font-weight:750">
+          Penalty Level: ${esc(tierName)}
+        </div>
+      </div>
+      <div class="f">
+        <label for="m_viol_zone">Zone / Location Where Visitor Was Intercepted *</label>
+        <select id="m_viol_zone">
+          <option value="Executive Wing & RC Office Suites">Executive Wing & RC Office Suites</option>
+          <option value="Restricted Technical / Server Room Area">Restricted Technical / Server Room Area</option>
+          <option value="Host Agency Office Floor (Without Escort)">Host Agency Office Floor (Without Escort)</option>
+          <option value="Unauthorized Perimeter / Outside Approved Zone">Unauthorized Perimeter / Outside Approved Zone</option>
+          <option value="Perimeter Fence / Access Gate (Non-Intake)">Perimeter Fence / Access Gate (Non-Intake)</option>
+        </select>
+      </div>
+      <div class="f">
+        <label for="m_viol_reason">Violation Details &amp; Officer Observation *</label>
+        <input id="m_viol_reason" placeholder="e.g. Courier found wandering on 2nd Floor UNICEF corridor outside Registry" required>
+      </div>
+      <div class="f">
+        <label for="m_viol_by">Intercepting Security Officer / Station</label>
+        <input id="m_viol_by" value="${esc(op())} (${esc(myRole().toUpperCase())})">
+      </div>
+      <div id="m_err" class="small" style="color:var(--bad)"></div>`,
+      async ()=>{
+        const foundAt = $("#m_viol_zone").value.trim();
+        const reason = $("#m_viol_reason").value.trim();
+        const officer = $("#m_viol_by").value.trim() || op();
+        if(!reason){ $("#m_err").textContent = "Please provide details of the perimeter violation."; return false; }
+        
+        const newViol = {
+          tier: nextTier,
+          card: nextTier === 1 ? "yellow" : (nextTier === 2 ? "red" : "ban"),
+          foundAt,
+          reason,
+          at: now(),
+          by: officer
+        };
+        const updatedViolations = [...viols, newViol];
+
+        if(nextTier === 1){
+          // 1st Strike: Yellow Card
+          await act(v, `⚠️ 🟨 SECURITY WARNING (Yellow Card): Intercepted at ${foundAt} — ${reason}`, {
+            violations: updatedViolations,
+            warningIssued: true,
+            warningIssuedAt: now(),
+            warningIssuedBy: officer
+          });
+          toast(`🟨 Yellow Card warning recorded for ${v.name}. Host alerted.`);
+        } else if(nextTier === 2){
+          // 2nd Strike: Red Card
+          await act(v, `🚨 🟥 ACCESS REVOKED (Red Card 2nd Strike): Intercepted at ${foundAt} — ${reason}. Escorted off compound.`, {
+            violations: updatedViolations,
+            status: "rejected",
+            revoked: true,
+            revokedAt: now(),
+            revokedReason: `Red Card Security Ejection: ${reason}`,
+            ejectedBy: officer
+          });
+          toast(`🟥 Red Card issued to ${v.name}! Access revoked. Escort visitor off compound.`);
+        } else {
+          // 3rd Strike: Permanent Compound Ban -> UNDSS Watchlist
+          const banReason = `3-Strike Perimeter Security Violations: Intercepted in unauthorized zone (${foundAt}) — ${reason}`;
+          const wlEntry = {
+            source: "undss",
+            ref: "BAN-" + Math.floor(1000 + Math.random()*9000),
+            category: "Zone Perimeter Violator (Compound Ban)",
+            name: v.name,
+            aliases: v.org ? `${v.name} (${v.org})` : "",
+            org: v.org || "Blacklisted Individual",
+            reason: banReason,
+            active: true,
+            at: now(),
+            addedBy: officer,
+            addedByUid: myUid()
+          };
+          if(db){
+            try { await db.collection("watchlist").add(wlEntry); } catch(e){}
+          }
+          watchlist.unshift(wlEntry);
+          await act(v, `🚫 COMPOUND BAN (3rd Strike): Blacklisted on UNDSS Watchlist — ${banReason}`, {
+            violations: updatedViolations,
+            status: "banned",
+            revoked: true,
+            bannedAt: now(),
+            bannedReason: banReason,
+            watchFlag: true,
+            watchReason: banReason,
+            watchSource: "undss"
+          });
+          toast(`🚫 ${v.name} PERMANENTLY BANNED from UN House! Added to UNDSS Watchlist.`);
+        }
+      }
+    );
+  }
   if(a==="detail"){
-    const m=$("#modal"); m.innerHTML=`<div class="modal" style="max-width:560px"><button class="modal-x" id="mX" type="button" title="Close (Esc)" aria-label="Close" style="position:absolute;top:14px;right:14px">×</button><h2>${esc(v.name)} ${tpill(v)}</h2><div class="small">${esc(v.org)} · <span class="ref">${esc(v.ref)}</span> · ${pill(v)}${v.type==="vip"&&v.vehicle?` · <span class="mono">🚗 ${esc(v.vehicle)}</span>`:""}</div>
+    const m=$("#modal");
+    const az = getZone(v.zone);
+    const viols = Array.isArray(v.violations) ? v.violations : [];
+    
+    m.innerHTML=`<div class="modal" style="max-width:580px"><button class="modal-x" id="mX" type="button" title="Close (Esc)" aria-label="Close" style="position:absolute;top:14px;right:14px">×</button>
+    <h2>${esc(v.name)} ${tpill(v)}</h2>
+    <div class="small">${esc(v.org)} · <span class="ref">${esc(v.ref)}</span> · ${pill(v)}${v.type==="vip"&&v.vehicle?` · <span class="mono">🚗 ${esc(v.vehicle)}</span>`:""}</div>
+    
+    <!-- Authorized Zone & Disciplinary Standing Banner -->
+    <div style="background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:10px;padding:10px 14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <div>
+        <div style="font-size:11px;font-weight:750;text-transform:uppercase;color:#0369a1;letter-spacing:0.04em">Authorized Compound Perimeter</div>
+        <div style="font-size:13.5px;font-weight:750;color:#0c4a6e;margin-top:1px">🛡️ ${esc(az.name)}</div>
+        <div class="small" style="color:#0369a1;margin-top:2px;font-style:italic">${esc(az.scope)}</div>
+      </div>
+      <div>
+        ${viols.length === 0 ? `<span class="pill" style="background:#dcfce7;color:#166534;border:1px solid #86efac;font-weight:750">✓ Clear Standing (0 Strikes)</span>` :
+          (viols.length === 1 ? `<span class="pill" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;font-weight:800">🟨 Yellow Card (1 Strike)</span>` :
+          (viols.length === 2 ? `<span class="pill" style="background:#fee2e2;color:#991b1b;border:1px solid #ef4444;font-weight:800">🟥 Red Card (2 Strikes)</span>` :
+          `<span class="pill" style="background:#450a0a;color:#fecaca;border:1px solid #dc2626;font-weight:800">🚫 Compound Ban (${viols.length} Strikes)</span>`))}
+      </div>
+    </div>
+
+    <!-- Security Violations History If Any -->
+    ${viols.length ? `
+      <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:10px;padding:10px 12px;margin-bottom:10px">
+        <div style="font-weight:800;color:#991b1b;font-size:12.5px;display:flex;align-items:center;gap:6px;margin-bottom:6px">
+          <span>⚠️</span> Disciplinary Violation Record (${viols.length} Strike${viols.length>1?"s":""})
+        </div>
+        ${viols.map((vl, idx)=>`
+          <div style="font-size:12px;padding:6px 8px;background:#fff;border-radius:6px;border:1px solid #fecaca;margin-bottom:4px;color:#7f1d1d">
+            <div style="display:flex;justify-content:space-between;font-weight:700">
+              <span>${vl.card === "yellow" ? "🟨 Strike 1: Yellow Card Warning" : (vl.card === "red" ? "🟥 Strike 2: Red Card (Access Revoked)" : "🚫 Strike 3: Permanent Ban")}</span>
+              <span class="mono">${fmtD(vl.at)}</span>
+            </div>
+            <div style="margin-top:2px"><b>Location Intercepted:</b> ${esc(vl.foundAt)}</div>
+            <div style="margin-top:1px"><b>Detail:</b> ${esc(vl.reason)} <span style="color:#94a3b8">· by ${esc(vl.by)}</span></div>
+          </div>
+        `).join("")}
+      </div>
+    ` : ""}
+
     ${v.type==="vip"?`<div class="banner" style="background:#e0ecff;color:#1e40af;border-color:#bfdbfe;margin:8px 0;padding:8px 12px;font-size:12.5px"><b>VIP Protocol Note:</b> Pre-cleared diplomatic courtesies. Flag protocol active. Security escort to ${esc(v.room||"RC Office")}. Chauffeur holding bay assigned.</div>`:""}
     <div class="small">Host ${esc(v.host)} (${esc(v.agency)})${v.backupHost?` · Backup: ${esc(v.backupHost)}`:""} · ${esc(v.building)}${v.room?" · "+esc(v.room):""} · ${esc(v.purpose)}${v.escort||v.restricted?" · <b>Escort required</b>":""}</div>
     ${v.escortOfficer?`<div class="small" style="color:var(--ok)">✓ <b>Designated Staff Escort:</b> ${esc(v.escortOfficer)} (${fmtT(v.escortHandshakeAt||v.inAt)})</div>`:""}
-    <div class="small">Requested by ${esc(v.requestedBy||v.host)}${v.decidedBy?` · ${v.status==="rejected"?"Rejected":"Approved"} by <b>${esc(v.decidedBy)}</b>${v.decidedAt?" ("+fmtD(v.decidedAt)+")":""}`:" · awaiting approval"}</div>${v.rejectReason?`<div class="small" style="color:var(--bad)">Rejection reason: <b>${esc(v.rejectReason)}</b></div>`:""}<div class="tw" style="max-height:240px;overflow:auto"><table><tbody>${(v.log||[]).slice().reverse().map(l=>`<tr><td class="mono">${fmtD(l.t)}</td><td>${esc(l.a)}<div class="small">${esc(l.by)} · ${esc(l.st)}</div></td></tr>`).join("")}</tbody></table></div>
-    <div class="acts">${(v.escort||v.restricted)&&["tagged","in","arrived"].includes(v.status)?`<button class="btn pri" id="mEscort">${v.escortOfficer?"Change Escort":"Confirm Staff Escort Handshake"}</button>`:""}${passLive(v.status)&&canAct("pass")?`<button class="btn pri" id="mPass">Live digital pass</button>`:""}${v.status==="rejected"&&canAct("resubmit")?`<button class="btn pri" id="mResub">Edit & resubmit</button>`:""}${v.status==="in"&&canAct("extendstay")?`<button class="btn" id="mExt">Extend stay (host permission)</button>`:""}<button class="btn" id="mNo">Close</button></div></div>`;
-    m.hidden=false; $("#mNo").onclick=$("#mX").onclick=()=>m.hidden=true; if($("#mPass")) $("#mPass").onclick=()=>openPass(v); if($("#mExt")) $("#mExt").onclick=()=>doAct("extendstay",v); if($("#mResub")) $("#mResub").onclick=()=>doAct("resubmit",v);
+    <div class="small">Requested by ${esc(v.requestedBy||v.host)}${v.decidedBy?` · ${v.status==="rejected"?"Rejected":"Approved"} by <b>${esc(v.decidedBy)}</b>${v.decidedAt?" ("+fmtD(v.decidedAt)+")":""}`:" · awaiting approval"}</div>${v.rejectReason?`<div class="small" style="color:var(--bad)">Rejection reason: <b>${esc(v.rejectReason)}</b></div>`:""}<div class="tw" style="max-height:220px;overflow:auto"><table><tbody>${(v.log||[]).slice().reverse().map(l=>`<tr><td class="mono">${fmtD(l.t)}</td><td>${esc(l.a)}<div class="small">${esc(l.by)} · ${esc(l.st)}</div></td></tr>`).join("")}</tbody></table></div>
+    <div class="acts" style="flex-wrap:wrap;gap:6px">
+      ${canAct("violation") ? `<button class="btn bad" id="mViol" style="background:#fef2f2;border-color:#fca5a5;color:#991b1b;font-weight:750">⚠️ Log Security Violation</button>` : ""}
+      ${(v.escort||v.restricted)&&["tagged","in","arrived"].includes(v.status)?`<button class="btn pri" id="mEscort">${v.escortOfficer?"Change Escort":"Confirm Staff Escort Handshake"}</button>`:""}
+      ${passLive(v.status)&&canAct("pass")?`<button class="btn pri" id="mPass">Live digital pass</button>`:""}
+      ${v.status==="rejected"&&canAct("resubmit")?`<button class="btn pri" id="mResub">Edit & resubmit</button>`:""}
+      ${v.status==="in"&&canAct("extendstay")?`<button class="btn" id="mExt">Extend stay (host permission)</button>`:""}
+      <button class="btn" id="mNo">Close</button>
+    </div></div>`;
+    m.hidden=false; $("#mNo").onclick=$("#mX").onclick=()=>m.hidden=true;
+    if($("#mViol")) $("#mViol").onclick=()=>{ m.hidden=true; doAct("violation",v); };
+    if($("#mPass")) $("#mPass").onclick=()=>openPass(v);
+    if($("#mExt")) $("#mExt").onclick=()=>doAct("extendstay",v);
+    if($("#mResub")) $("#mResub").onclick=()=>doAct("resubmit",v);
     if($("#mEscort")) $("#mEscort").onclick=()=>{
       modal(`<h2>Staff Escort Handshake · ${esc(v.name)}</h2><p class="small">Security requires physical handover to a designated staff member for restricted or escorted visits.</p>
         <div class="f"><label for="m_esc">Designated Staff Escort Name</label><input id="m_esc" value="${esc(v.escortOfficer||v.host||op())}"></div>`,
