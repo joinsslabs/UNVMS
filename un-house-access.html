@@ -6547,32 +6547,65 @@ V.gate=()=>{
       </div>
     </div>
 
-    <!-- Feed Controls -->
-    <div style="margin-top:14px;padding:12px 14px;background:var(--surface2);border-radius:8px;border:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
-      <div class="f" style="flex:1;min-width:200px">
-        <label for="tag_feed_batch" class="small"><b>Scan Barcode or Type Tag Numbers</b> (e.g. V-001, D-001, C-001, P-001)</label>
-        <input id="tag_feed_batch" placeholder="Scan tag barcode or enter comma-separated numbers">
+    <!-- Modern Tag Stock Manager -->
+    <style>
+      .tag-mgr{margin-top:16px;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+      .tag-mgr-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid #f1f5f9;padding-bottom:10px}
+      .tag-mgr-title{font-size:13.5px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:6px}
+      .tag-mgr-cols{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:flex-end}
+      .tag-range-box{display:flex;gap:8px;align-items:flex-end;background:#f8fafc;padding:10px 12px;border-radius:9px;border:1px solid #edf2f7}
+      @media(max-width:880px){.tag-mgr-cols{grid-template-columns:1fr}}
+    </style>
+    <div class="tag-mgr">
+      <div class="tag-mgr-head">
+        <div class="tag-mgr-title">
+          <span>📦</span> Stock &amp; Replenish Station 1 Tag Tray
+        </div>
+        <span class="small" style="color:var(--muted)">Tags added here become instantly available for automated allocation</span>
       </div>
-      <div class="f" style="width:200px">
-        <label for="tag_feed_pre" class="small"><b>Category &amp; Tag Type</b></label>
-        <select id="tag_feed_pre">
-          <option value="V">🟦 General Visitor (V- · VISITOR)</option>
-          <option value="D">🟩 Courier &amp; Delivery (D- · DELIVERY)</option>
-          <option value="C">🩵 Contractor (C- · CONTRACTOR)</option>
-          <option value="P">🟪 Protocol Visitor (P- · PROTOCOL)</option>
-        </select>
-      </div>
-      <div class="f" style="width:85px">
-        <label for="tag_feed_from" class="small"><b>From #</b></label>
-        <input type="number" id="tag_feed_from" value="1" min="1" max="999">
-      </div>
-      <div class="f" style="width:85px">
-        <label for="tag_feed_to" class="small"><b>To #</b></label>
-        <input type="number" id="tag_feed_to" value="50" min="1" max="999">
-      </div>
-      <div class="acts" style="margin-bottom:2px">
-        <button class="btn pri" id="btn_feed_range" title="Feed sequential numerical tag range">+ Feed Range</button>
-        <button class="btn" id="btn_feed_batch" title="Add scanned or typed tags">+ Feed Scanned</button>
+
+      <div class="tag-mgr-cols">
+        <!-- Quick Range Stocking -->
+        <div>
+          <label class="small" style="font-weight:700;color:var(--navy);margin-bottom:6px;display:block">
+            Quick Numerical Batch (From — To)
+          </label>
+          <div class="tag-range-box">
+            <div class="f" style="flex:1;min-width:140px;margin:0">
+              <label for="tag_feed_pre" class="small" style="font-size:11px;color:var(--muted)">Category</label>
+              <select id="tag_feed_pre" style="height:36px;font-size:12.5px">
+                <option value="V">🟦 Visitor (V-)</option>
+                <option value="D">🟩 Delivery (D-)</option>
+                <option value="C">🩵 Contractor (C-)</option>
+                <option value="P">🟪 Protocol (P-)</option>
+              </select>
+            </div>
+            <div class="f" style="width:70px;margin:0">
+              <label for="tag_feed_from" class="small" style="font-size:11px;color:var(--muted)">From</label>
+              <input type="number" id="tag_feed_from" value="1" min="1" max="999" style="height:36px;font-size:12.5px;padding:4px 8px">
+            </div>
+            <div class="f" style="width:70px;margin:0">
+              <label for="tag_feed_to" class="small" style="font-size:11px;color:var(--muted)">To</label>
+              <input type="number" id="tag_feed_to" value="50" min="1" max="999" style="height:36px;font-size:12.5px;padding:4px 8px">
+            </div>
+            <button class="btn pri" id="btn_feed_range" style="height:36px;font-size:12px;font-weight:700;padding:0 14px;white-space:nowrap" title="Add numerical tag sequence to available tray">
+              + Add Range
+            </button>
+          </div>
+        </div>
+
+        <!-- Barcode / Manual Input -->
+        <div>
+          <label for="tag_feed_batch" class="small" style="font-weight:700;color:var(--navy);margin-bottom:6px;display:block">
+            Scan Tag Barcode or Enter Numbers
+          </label>
+          <div style="display:flex;gap:8px">
+            <input id="tag_feed_batch" placeholder="Scan barcode or type V-001, V-002..." style="height:36px;font-size:12.5px;flex:1">
+            <button class="btn" id="btn_feed_batch" style="height:36px;font-size:12px;font-weight:700;padding:0 14px;white-space:nowrap" title="Add specific scanned or typed tags">
+              + Add Tags
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
