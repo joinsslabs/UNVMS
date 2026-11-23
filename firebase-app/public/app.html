@@ -6788,30 +6788,60 @@ V.clearance=()=>{
   const batchBar=Object.entries(grps).filter(([,l])=>l.length>1).map(([g,l])=>`<button class="btn pri" data-approve-grp="${esc(g)}">Approve all ${l.length} in "${esc(g)}"</button>`).join("");
 
   const gov = getUndssGov();
+  const viewMode = window._clrViewMode === "cards" ? "cards" : "line";
 
   return head("UNDSS Security Clearance Desk","Real-time pre-arrival screening and Facilities Security Manager (FSM) access authorization.")+
   
   (totalPending > 0 ? `<div class="panel" style="border-top:4px solid #0284c7;background:linear-gradient(180deg,#f0f9ff,#ffffff);border-radius:12px;box-shadow:0 3px 12px rgba(2,132,199,.1);padding:18px 20px;margin-bottom:14px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-      <h2 style="margin:0;font-size:18px;color:#0369a1;display:flex;align-items:center;gap:8px">
-        ⏳ Pending Requests <span class="cnt hot">${totalPending}</span>
-      </h2>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 style="margin:0;font-size:18px;color:#0369a1;display:flex;align-items:center;gap:8px">
+          ⏳ Pending Requests <span class="cnt hot">${totalPending}</span>
+        </h2>
         <span class="pill" style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;font-weight:700">🛡️ Screened: UNDSS · UNSC · National Watchlists</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         ${batchBar ? batchBar : ""}
+        <div class="clr-vsw" role="group" aria-label="Pending requests layout">
+          <button type="button" class="clr-vbtn${viewMode==="line"?" on":""}" data-clr-view="line">☰ Line by Line</button>
+          <button type="button" class="clr-vbtn${viewMode==="cards"?" on":""}" data-clr-view="cards">⊞ Cards</button>
+        </div>
       </div>
     </div>
 
     <style>
+      .clr-vsw{display:inline-flex;background:#e2e8f0;padding:3px;border-radius:9px;gap:2px}
+      .clr-vbtn{border:0;background:transparent;color:#475569;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:7px;cursor:pointer;transition:all .15s ease;font-family:inherit;white-space:nowrap}
+      .clr-vbtn.on{background:#fff;color:#0369a1;box-shadow:0 1px 3px rgba(15,23,42,.12)}
+      .clr-list-wrap{display:flex;flex-direction:column;gap:8px}
+      .clr-thead{display:grid;grid-template-columns:minmax(220px,1.55fr) minmax(130px,1fr) minmax(165px,1.15fr) minmax(150px,1.15fr) minmax(245px,auto);gap:12px;padding:6px 14px 6px 18px;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#64748b;border-bottom:1.5px solid #cbd5e1}
+      .clr-thead>div:last-child{text-align:right}
+      .clr-line{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:11px 14px;display:grid;grid-template-columns:minmax(220px,1.55fr) minmax(130px,1fr) minmax(165px,1.15fr) minmax(150px,1.15fr) minmax(245px,auto);gap:12px;align-items:center;box-shadow:0 1px 4px rgba(15,23,42,.04);transition:box-shadow .15s ease,border-color .15s ease}
+      .clr-line:hover{box-shadow:0 6px 16px -4px rgba(15,23,42,.1);border-color:#cbd5e1}
+      .clr-line.hit{border:1.5px solid #ef4444;background:#fffaf0}
+      .clr-line-name-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+      .clr-line-name{font-size:14px;font-weight:800;color:#082244;letter-spacing:-.01em}
+      .clr-lanyard-pill{font-size:9.5px;font-weight:800;letter-spacing:.05em;padding:2px 6px;border-radius:5px;white-space:nowrap}
+      .clr-cell{min-width:0}
+      .clr-cell-main{font-size:12.5px;font-weight:700;color:#0f172a;line-height:1.35;word-break:break-word}
+      .clr-cell-sub{font-size:11.5px;color:#475569;margin-top:2px;line-height:1.35;word-break:break-word}
+      .clr-m-lbl{display:none;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#64748b;margin-bottom:2px}
+      .clr-unsch-pill{display:inline-flex;align-items:center;gap:5px;margin-top:5px;background:#fffbeb;border:1px solid #fde68a;color:#b45309;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700}
+      .clr-line-acts{display:flex;gap:5px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+      .clr-line-acts .btn{padding:6px 10px;font-weight:700;font-size:12px;border-radius:7px;white-space:nowrap}
+      .clr-line-acts .btn.pri,.clr .acts .btn.pri{background:#0284c7;color:#fff;border-color:#0284c7;box-shadow:0 2px 5px rgba(2,132,199,.22)}
+      .clr-line-acts .btn.pri:hover,.clr .acts .btn.pri:hover{background:#0369a1;border-color:#0369a1}
+      .clr-line-acts .btn.bad,.clr .acts .btn.bad{background:#fff;color:#dc2626;border-color:#fecaca}
+      .clr-line-acts .btn.bad:hover,.clr .acts .btn.bad:hover{background:#fef2f2;border-color:#f87171}
       .clr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
       .clr{background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 14px -3px rgba(15,23,42,.07),0 1px 3px rgba(0,0,0,.04);transition:transform .15s ease,box-shadow .15s ease;position:relative}
       .clr:hover{transform:translateY(-2px);box-shadow:0 10px 24px -5px rgba(15,23,42,.12)}
       .clr.hit{border:2px solid #ef4444;background:#fffaf0}
       .clr-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
       .clr-name{font-size:16px;font-weight:800;color:#082244;letter-spacing:-0.01em;line-height:1.25}
-      .clr-org{font-size:12.5px;color:#64748b;margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-      .clr-org-tag{background:#f1f5f9;color:#334155;font-weight:600;padding:2px 7px;border-radius:6px;font-size:11.5px}
-      .clr-src{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:20px;padding:3.5px 10px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,0.05)}
+      .clr-org{font-size:12px;color:#64748b;margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+      .clr-org-tag{background:#f1f5f9;color:#334155;font-weight:600;padding:2px 7px;border-radius:6px;font-size:11px}
+      .clr-src{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:20px;padding:2.5px 8px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,0.05)}
       .clr-src.inv{background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd}
       .clr-src.staff{background:#e0e7ff;color:#3730a3;border:1px solid #c7d2fe}
       .clr-src.vip{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
@@ -6822,82 +6852,129 @@ V.clearance=()=>{
       .clr-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
       .clr-row-label{color:#64748b;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;flex-shrink:0}
       .clr-row-val{color:#0f172a;font-weight:600;text-align:right;word-break:break-word}
-      .clr-group-pill{display:inline-flex;align-items:center;gap:5px;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:700;padding:3px 9px;border-radius:8px;border:1px solid #bfdbfe;margin-top:2px}
+      .clr-group-pill{display:inline-flex;align-items:center;gap:5px;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:700;padding:2px 8px;border-radius:7px;border:1px solid #bfdbfe;margin-top:2px}
       .clr .acts{margin-top:auto;padding-top:12px;border-top:1px solid #f1f5f9;display:flex;gap:7px;align-items:center}
       .clr .acts .btn{flex:1;justify-content:center;padding:7px 12px;font-weight:700;font-size:12.5px;border-radius:8px;transition:all .15s ease}
-      .clr .acts .btn.pri{background:#0284c7;color:#fff;border-color:#0284c7;box-shadow:0 2px 5px rgba(2,132,199,0.25)}
-      .clr .acts .btn.pri:hover{background:#0369a1;border-color:#0369a1}
-      .clr .acts .btn.bad{background:#fff;color:#dc2626;border-color:#fecaca}
-      .clr .acts .btn.bad:hover{background:#fef2f2;border-color:#f87171}
       .clr-sec{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#b91c1c;margin:6px 0 10px;display:flex;align-items:center;gap:6px}
+      @media (max-width:1024px){
+        .clr-thead{display:none}
+        .clr-line{grid-template-columns:1fr 1fr;gap:10px 14px;align-items:start}
+        .clr-c-who{grid-column:1 / -1}
+        .clr-m-lbl{display:block}
+        .clr-line-acts{grid-column:1 / -1;justify-content:flex-start;padding-top:8px;border-top:1px solid #f1f5f9}
+      }
+      @media (max-width:600px){
+        .clr-line{grid-template-columns:1fr}
+      }
     </style>
     ${(()=>{
       const when=x=>{const n=typeof x==="number"?x:new Date(String(x||"")).getTime();return n?fmtD(n):"—"};
-      const invCards=subInv.map(i=>{
-        const wm=watchMatch(i.guest.name);
-        const src=wm?(wm.source==="unsc"?"UNSC Sanctions":(wm.source==="nigeria"?"Nigerian National":"UNDSS")):"";
-        return {hit:!!wm,html:`<div class="clr${wm?" hit":""}">
-          <div class="clr-top">
-            <div>
-              <div class="clr-name">${esc(i.guest.name)}</div>
-              <div class="clr-org">
-                <span class="clr-org-tag">${esc(i.guest.org||"Visitor")}</span>
-                ${i.guest.phone?`<span>📞 ${esc(i.guest.phone)}</span>`:""}
-              </div>
+      const clearLbl=gov.fsmIndisposed && ["sec_deputy","gate"].includes(myRole()) ? "Alternate" : "✓ Clear";
+      const rows=[
+        ...subInv.map(i=>{
+          const wm=watchMatch(i.guest.name);
+          const src=wm?(wm.source==="unsc"?"UNSC Sanctions":(wm.source==="nigeria"?"Nigerian National":"UNDSS")):"";
+          const col=getPassColorMeta(getPassColor({type:i.guest.type||"visitor",category:i.guest.category||"",purpose:i.guest.purpose||""}));
+          const acts=wm
+            ? `<button class="btn bad" data-watchlist-reject-inv="${esc(i.id)}" style="background:#991b1b;color:#fff">🚫 Reject</button><button class="btn" data-inv-use="${esc(i.id)}">Review</button>`
+            : `<button class="btn pri" data-inv-use="${esc(i.id)}">${gov.fsmIndisposed && ["sec_deputy","gate"].includes(myRole()) ? "Alternate clearance" : "✓ Clear"}</button><button class="btn bad" data-inv-cancel="${esc(i.id)}">Decline</button>`;
+          return {
+            hit:!!wm, src, col,
+            name:i.guest.name, org:i.guest.org||"Visitor", phone:i.guest.phone||"",
+            host:i.host||"—", agency:i.agency||"", expected:when(i.guest.expected),
+            purpose:i.guest.purpose||"Official Meeting", location:i.room||"—", group:"",
+            isUnsch:false, ext:"", wm,
+            typeClass:"inv", typeLabel:"Online invite",
+            lineActs:acts, cardActs:acts
+          };
+        }),
+        ...pend.map(v=>{
+          const wm=watched(v), ext=getHostExt(v.host, v.agency);
+          const isUnsch=Boolean(v.unscheduled && !v.hostConfirmed && !v.verbalApproval);
+          const src=wm?(wm.source==="unsc"?"UNSC Sanctions":(wm.source==="nigeria"?"Nigerian National":"UNDSS")):"";
+          const col=getPassColorMeta(getPassColor(v));
+          const typeClass=v.type==="contractor"?"con":v.type==="vip"?"vip":"staff";
+          const typeLabel=v.type==="contractor"?"Contractor":v.type==="vip"?"VIP":"Staff request";
+          const lineActs=wm
+            ? `<button class="btn bad" data-watchlist-reject-vis="${esc(v.id)}" style="background:#991b1b;color:#fff">🚫 Reject</button>${B(v.id,"detail","Details")}`
+            : `${isUnsch?`<button class="btn btn-confirm-host" data-confirm-host="${esc(v.id)}" title="Call host Ext. ${esc(ext)}">📞 Ext. ${esc(ext)}</button>`:""}${B(v.id,"approve",clearLbl,"pri")}${B(v.id,"reject","Decline","bad")}${B(v.id,"detail","Details")}`;
+          const cardActs=wm
+            ? `<button class="btn bad" data-watchlist-reject-vis="${esc(v.id)}" style="background:#991b1b;color:#fff">🚫 Reject</button>${B(v.id,"detail","Details")}`
+            : (isUnsch?`<button class="btn btn-confirm-host" data-confirm-host="${esc(v.id)}" style="font-size:11.5px;padding:4px 8px;margin-bottom:6px;width:100%">📞 Call host (Ext. ${esc(ext)})</button>`:"")
+              + `<div style="display:flex;gap:6px;width:100%">${B(v.id,"approve",clearLbl,"pri")}${B(v.id,"reject","Decline","bad")}${B(v.id,"detail","Details")}</div>`;
+          return {
+            hit:!!wm, src, col,
+            name:v.name, org:v.org||"Visitor", phone:v.phone||"",
+            host:v.host||"—", agency:v.agency||"", expected:when(v.expected),
+            purpose:v.purpose||"Official visit", location:[v.building,v.room].filter(Boolean).join(" · ")||"—",
+            group:v.group||"", isUnsch, ext, wm,
+            typeClass, typeLabel,
+            lineActs, cardActs
+          };
+        })
+      ].sort((a,b)=>(b.hit?1:0)-(a.hit?1:0));
+      const hits=rows.filter(r=>r.hit).length;
+      const alertBanner=hits?`<div class="clr-sec">🚨 ${hits} watchlist match${hits===1?"":"es"} detected — flagged for priority action</div>`:"";
+
+      if(viewMode==="line"){
+        const lineHtml=rows.map(r=>`<div class="clr-line${r.hit?" hit":""}" style="border-left:4px solid ${r.hit?"#dc2626":r.col.primary}">
+          <div class="clr-cell clr-c-who">
+            <div class="clr-line-name-row">
+              <span class="clr-line-name">${esc(r.name)}</span>
+              <span class="clr-lanyard-pill" style="background:${r.col.pillBg};color:${r.col.pillColor};border:1px solid ${r.col.border}">${esc(r.col.lanyardText)}</span>
+              <span class="clr-src ${r.typeClass}">${esc(r.typeLabel)}</span>
             </div>
-            <span class="clr-src inv">Online invite</span>
-          </div>
-          ${wm?`<div class="clr-hit">🚨 Watchlist match: ${src}<small>${esc(wm.reason)}</small></div>`:""}
-          <div class="clr-meta">
-            <div class="clr-row"><span class="clr-row-label">Host</span><span class="clr-row-val">${esc(i.host)} · <span style="color:#0284c7">${esc(i.agency||"")}</span></span></div>
-            <div class="clr-row"><span class="clr-row-label">Arriving</span><span class="clr-row-val">${esc(when(i.guest.expected))}</span></div>
-            <div class="clr-row"><span class="clr-row-label">Purpose</span><span class="clr-row-val">${esc(i.guest.purpose||"Official Meeting")}</span></div>
-            ${i.room?`<div class="clr-row"><span class="clr-row-label">Where</span><span class="clr-row-val">${esc(i.room)}</span></div>`:""}
-          </div>
-          <div class="acts">
-            ${wm?`<button class="btn bad" data-watchlist-reject-inv="${esc(i.id)}" style="background:#991b1b;color:#fff">🚫 Reject</button><button class="btn" data-inv-use="${esc(i.id)}">Review</button>`
-              :`<button class="btn pri" data-inv-use="${esc(i.id)}">${gov.fsmIndisposed && ["sec_deputy","gate"].includes(myRole()) ? "Alternate clearance" : "✓ Clear"}</button><button class="btn bad" data-inv-cancel="${esc(i.id)}">Decline</button>`}
-          </div>
-        </div>`};
-      });
-      const staffCards=pend.map(v=>{
-        const wm=watched(v), ext=getHostExt(v.host, v.agency);
-        const isUnsch=v.unscheduled && !v.hostConfirmed && !v.verbalApproval;
-        const src=wm?(wm.source==="unsc"?"UNSC Sanctions":(wm.source==="nigeria"?"Nigerian National":"UNDSS")):"";
-        const acts=wm
-          ? `<button class="btn bad" data-watchlist-reject-vis="${esc(v.id)}" style="background:#991b1b;color:#fff">🚫 Reject</button>`+B(v.id,"detail","Details")
-          : (isUnsch?`<button class="btn btn-confirm-host" data-confirm-host="${esc(v.id)}" style="font-size:11.5px;padding:4px 8px;margin-bottom:6px;width:100%">📞 Call host (Ext. ${esc(ext)})</button>`:"")
-            + `<div style="display:flex;gap:6px;width:100%">${B(v.id,"approve", gov.fsmIndisposed && ["sec_deputy","gate"].includes(myRole()) ? "Alternate" : "✓ Clear", "pri")}`
-            + `${B(v.id,"reject","Decline","bad")}${B(v.id,"detail","Details")}</div>`;
-        const typeClass=v.type==="contractor"?"con":v.type==="vip"?"vip":"staff";
-        const typeLabel=v.type==="contractor"?"Contractor":v.type==="vip"?"VIP":"Staff request";
-        return {hit:!!wm,html:`<div class="clr${wm?" hit":""}">
-          <div class="clr-top">
-            <div>
-              <div class="clr-name">${esc(v.name)}</div>
-              <div class="clr-org">
-                <span class="clr-org-tag">${esc(v.org||"Visitor")}</span>
-                ${v.phone?`<span>📞 ${esc(v.phone)}</span>`:""}
-              </div>
+            <div class="clr-org">
+              <span class="clr-org-tag">${esc(r.org)}</span>
+              ${r.phone?`<span>📞 ${esc(r.phone)}</span>`:""}
             </div>
-            <span class="clr-src ${typeClass}">${typeLabel}</span>
+            ${r.wm?`<div class="clr-hit" style="margin-top:6px;padding:6px 10px">🚨 Watchlist match: ${esc(r.src)}<small>${esc(r.wm.reason||"")}</small></div>`:""}
+            ${r.isUnsch&&!r.wm?`<div class="clr-unsch-pill">⚠️ Unscheduled visit · confirm with host</div>`:""}
           </div>
-          ${wm?`<div class="clr-hit">🚨 Watchlist match: ${src}<small>${esc(wm.reason||"")}</small></div>`:""}
-          ${isUnsch&&!wm?`<div class="small" style="background:#fffbeb;border:1px solid #fef3c7;color:#b45309;padding:6px 10px;border-radius:7px;font-weight:600;display:flex;align-items:center;gap:6px">⚠️ Unscheduled visit: confirm with host before clearance.</div>`:""}
-          <div class="clr-meta">
-            <div class="clr-row"><span class="clr-row-label">Host</span><span class="clr-row-val">${esc(v.host||"—")} · <span style="color:#0284c7;font-weight:700">${esc(v.agency||"")}</span></span></div>
-            <div class="clr-row"><span class="clr-row-label">Arriving</span><span class="clr-row-val">📅 ${esc(when(v.expected))}</span></div>
-            <div class="clr-row"><span class="clr-row-label">Purpose</span><span class="clr-row-val">${esc(v.purpose||"Official visit")}</span></div>
-            <div class="clr-row"><span class="clr-row-label">Where</span><span class="clr-row-val">📍 ${esc(v.building||"")}${v.room?" · "+esc(v.room):""}</span></div>
-            ${v.group?`<div class="clr-row" style="margin-top:2px"><span class="clr-row-label">Group</span><span class="clr-row-val"><span class="clr-group-pill">👥 ${esc(v.group)}</span></span></div>`:""}
+          <div class="clr-cell">
+            <div class="clr-m-lbl">Host &amp; Agency</div>
+            <div class="clr-cell-main">${esc(r.host)}</div>
+            <div class="clr-cell-sub" style="color:#0284c7;font-weight:700">${esc(r.agency||"—")}</div>
           </div>
-          <div class="acts" style="${isUnsch?'flex-direction:column;':''}">${acts}</div>
-        </div>`};
-      });
-      const all=[...invCards,...staffCards].sort((a,b)=>(b.hit?1:0)-(a.hit?1:0));
-      const hits=all.filter(c=>c.hit).length;
-      return (hits?`<div class="clr-sec">🚨 ${hits} watchlist match${hits===1?"":"es"} detected — flagged for priority action</div>`:"")
-        + `<div class="clr-grid">${all.map(c=>c.html).join("")}</div>`;
+          <div class="clr-cell">
+            <div class="clr-m-lbl">Arrival &amp; Location</div>
+            <div class="clr-cell-main">📅 ${esc(r.expected)}</div>
+            <div class="clr-cell-sub">📍 ${esc(r.location)}</div>
+          </div>
+          <div class="clr-cell">
+            <div class="clr-m-lbl">Purpose &amp; Group</div>
+            <div class="clr-cell-main">${esc(r.purpose)}</div>
+            ${r.group?`<div class="clr-cell-sub"><span class="clr-group-pill">👥 ${esc(r.group)}</span></div>`:""}
+          </div>
+          <div class="clr-line-acts">${r.lineActs}</div>
+        </div>`).join("");
+        return alertBanner + `<div class="clr-list-wrap"><div class="clr-thead"><div>Visitor &amp; Organization</div><div>Host &amp; Agency</div><div>Arrival &amp; Location</div><div>Purpose &amp; Group</div><div>Actions</div></div>${lineHtml}</div>`;
+      }
+
+      const cardHtml=rows.map(r=>`<div class="clr${r.hit?" hit":""}" style="border-top:4px solid ${r.hit?"#dc2626":r.col.primary}">
+        <div class="clr-top">
+          <div>
+            <div class="clr-name">${esc(r.name)}</div>
+            <div class="clr-org">
+              <span class="clr-org-tag">${esc(r.org)}</span>
+              <span class="clr-lanyard-pill" style="background:${r.col.pillBg};color:${r.col.pillColor};border:1px solid ${r.col.border}">${esc(r.col.lanyardText)}</span>
+              ${r.phone?`<span>📞 ${esc(r.phone)}</span>`:""}
+            </div>
+          </div>
+          <span class="clr-src ${r.typeClass}">${esc(r.typeLabel)}</span>
+        </div>
+        ${r.wm?`<div class="clr-hit">🚨 Watchlist match: ${esc(r.src)}<small>${esc(r.wm.reason||"")}</small></div>`:""}
+        ${r.isUnsch&&!r.wm?`<div class="small" style="background:#fffbeb;border:1px solid #fef3c7;color:#b45309;padding:6px 10px;border-radius:7px;font-weight:600;display:flex;align-items:center;gap:6px">⚠️ Unscheduled visit: confirm with host before clearance.</div>`:""}
+        <div class="clr-meta">
+          <div class="clr-row"><span class="clr-row-label">Host</span><span class="clr-row-val">${esc(r.host)} · <span style="color:#0284c7;font-weight:700">${esc(r.agency||"")}</span></span></div>
+          <div class="clr-row"><span class="clr-row-label">Arriving</span><span class="clr-row-val">📅 ${esc(r.expected)}</span></div>
+          <div class="clr-row"><span class="clr-row-label">Purpose</span><span class="clr-row-val">${esc(r.purpose)}</span></div>
+          <div class="clr-row"><span class="clr-row-label">Where</span><span class="clr-row-val">📍 ${esc(r.location)}</span></div>
+          ${r.group?`<div class="clr-row" style="margin-top:2px"><span class="clr-row-label">Group</span><span class="clr-row-val"><span class="clr-group-pill">👥 ${esc(r.group)}</span></span></div>`:""}
+        </div>
+        <div class="acts" style="${r.isUnsch?"flex-direction:column;":""}">${r.cardActs}</div>
+      </div>`).join("");
+      return alertBanner + `<div class="clr-grid">${cardHtml}</div>`;
     })()}
 
   </div>` : `<div class="note" style="margin-bottom:14px;display:flex;align-items:center;gap:8px;background:#f0fdf4;border-color:#bbf7d0;color:#166534"><span>✓ <b>No pending clearance requests.</b> All visitor invitations have been decided and dispatched to Station 1.</span></div>`);
@@ -10262,6 +10339,14 @@ function wire(){
   const rRest=$("#r_restricted"), rType=$("#r_type"), rEsc=$("#r_escort");
   if(rRest&&rEsc) rRest.onchange=()=>{if(rRest.checked) rEsc.checked=true};
   if(rType&&rEsc) rType.onchange=()=>{if(rType.value==="contractor") rEsc.checked=true};
+  document.querySelectorAll("[data-clr-view]").forEach(b=>b.onclick=()=>{
+    window._clrViewMode=b.dataset.clrView==="cards"?"cards":"line";
+    render();
+  });
+  document.querySelectorAll("[data-confirm-host]").forEach(b=>b.onclick=()=>{
+    const v=visitors.find(x=>x.id===b.dataset.confirmHost);
+    if(v) doAct("approve", v);
+  });
   document.querySelectorAll("[data-approve-grp]").forEach(b=>b.onclick=async()=>{
     const grp=b.dataset.approveGrp, list=visitors.filter(v=>v.status==="pending"&&v.group===grp&&!ownRequest(v));
     if(!list.length) return;
