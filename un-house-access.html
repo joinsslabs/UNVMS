@@ -7626,7 +7626,23 @@ V.register=()=>{
     }, "No staff requests currently pending.")}
   </div>` : "")+
 
-  `<div class="panel"><h2>Host-Registered Visitor Form</h2>${regForm(false)}</div>
+  `<div class="panel" style="padding:0;overflow:hidden;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)">
+    <div style="background:linear-gradient(135deg,#092653 0%,#0b3a7a 100%);color:#fff;padding:20px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      <div style="width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:22px;flex-shrink:0">👤</div>
+      <div style="flex:1;min-width:220px">
+        <h2 style="margin:0;color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          Host-Registered Visitor Form
+          <span style="font-size:11px;font-weight:700;background:rgba(125,211,252,.15);color:#7dd3fc;border:1px solid rgba(125,211,252,.4);border-radius:999px;padding:2px 9px">🔒 Staff Host Registration</span>
+        </h2>
+        <p style="margin:3px 0 0;color:#bfdbfe;font-size:12.5px;line-height:1.45;max-width:680px">
+          Authorized UN staff register official visitors directly. The request flows to the Facilities Security Manager (FSM) for UNDSS clearance, and the visitor receives their digital QR pass upon approval.
+        </p>
+      </div>
+    </div>
+    <div style="padding:22px 24px">
+      ${regForm(false)}
+    </div>
+  </div>
    <div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:8px">
       <div>
