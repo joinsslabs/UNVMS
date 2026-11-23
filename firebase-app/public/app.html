@@ -2837,21 +2837,21 @@ function getPassColorMeta(colorKey){
     green: {
       key: "green",
       name: "Courier & Delivery",
-      passName: "Emerald Pass",
+      passName: "Crimson Pass",
       lanyardText: "DELIVERY",
       badgeCategory: "Courier & Delivery",
-      scope: "Official correspondence & parcels. X-Ray screened at gate intake before recipient handover.",
-      primary: "#059669",
-      headerBg: "linear-gradient(135deg, #10b981 0%, #047857 100%)",
-      lightBg: "#ecfdf5",
-      border: "#a7f3d0",
-      pillBg: "#d1fae5",
-      pillColor: "#065f46",
-      lanyardBg: "#059669",
+      scope: "Official correspondence & parcels. Mandatory Smiths Detection X-Ray screened at Station 1 gate intake.",
+      primary: "#be123c",
+      headerBg: "linear-gradient(135deg, #f43f5e 0%, #be123c 100%)",
+      lightBg: "#fff1f2",
+      border: "#fecdd3",
+      pillBg: "#ffe4e6",
+      pillColor: "#9f1239",
+      lanyardBg: "#be123c",
       tagPrefix: "D",
-      tagBg: "#d1fae5",
-      tagColor: "#065f46",
-      tagBorder: "#a7f3d0"
+      tagBg: "#ffe4e6",
+      tagColor: "#9f1239",
+      tagBorder: "#fecdd3"
     },
     teal: {
       key: "teal",
@@ -3164,9 +3164,9 @@ async function printTagSheet(){
   try{await loadScript(QRLIB)}catch(e){return toast("Could not load the QR code tool.")}
   const kindMeta = {
     V: { name: "General Visitor", lanyard: "VISITOR", color: "#0875df", bg: "#f0f7ff", border: "#bae6fd", scope: "ACCESS LIMITED STRICTLY TO APPROVED FLOOR, WING & CONFERENCE ROOM" },
-    D: { name: "Courier & Delivery", lanyard: "DELIVERY", color: "#059669", bg: "#f0fdf4", border: "#bbf7d0", scope: "OFFICIAL CORRESPONDENCE & PARCELS · X-RAY SCREENED AT GATE INTAKE" },
-    C: { name: "Contractor", lanyard: "CONTRACTOR", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4", scope: "FACILITIES & IT VENDORS · WORK-ORDER RESTRICTED WITH ESCORT BOUNDS" },
-    P: { name: "Protocol Visitor", lanyard: "PROTOCOL", color: "#7c3aed", bg: "#faf5ff", border: "#e9d5ff", scope: "OFFICIAL DIPLOMATIC ENGAGEMENTS · DESIGNATED PROTOCOL ESCORT" }
+    D: { name: "Courier & Delivery", lanyard: "DELIVERY", color: "#be123c", bg: "#fff1f2", border: "#fecdd3", scope: "OFFICIAL CORRESPONDENCE & PARCELS · MANDATORY SMITHS DETECTION X-RAY SCREENED" },
+    C: { name: "Contractor", lanyard: "CONTRACTOR", color: "#d97706", bg: "#fffbeb", border: "#fde68a", scope: "FACILITIES & IT VENDORS · WORK-ORDER RESTRICTED WITH ESCORT BOUNDS" },
+    P: { name: "Protocol Visitor", lanyard: "PROTOCOL", color: "#16a34a", bg: "#f0fdf4", border: "#bbf7d0", scope: "OFFICIAL DIPLOMATIC ENGAGEMENTS · DESIGNATED PROTOCOL ESCORT" }
   };
   const km = kindMeta[pre] || kindMeta.V;
   const cards=[];
@@ -4565,6 +4565,17 @@ function showPass(code){
             </div>
             <div class="small mono" style="color:#94a3b8;font-size:11.5px;margin-top:4px">⏹️ Live timer stopped · Pass inactive</div>
           </div>
+        `:p.status==="pending"?`
+          <div style="background:#fffbeb;border:1.5px solid #fde68a;border-radius:14px;padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;margin:8px 0">
+            <div style="width:52px;height:52px;border-radius:50%;background:#fef3c7;display:grid;place-items:center;font-size:28px;border:1px solid #fde68a">⏳</div>
+            <div style="font-size:18px;font-weight:800;color:#92400e">Waiting for Security Clearance</div>
+            <div style="font-size:13px;line-height:1.5;color:#78350f;max-width:340px">
+              Your visit is currently awaiting security authorization by the <b>Facilities Security Manager (FSM / UNDSS)</b>.
+            </div>
+            <div style="background:#ffffff;border:1px solid #fde68a;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;color:#b45309">
+              Your host will notify you as soon as your pass is cleared
+            </div>
+          </div>
         `:`<div class="vp-msg">${expired?T.expMsg:T.badMsg}</div>`}
 
         ${p.members?`<div class="vp-dl">${p.members.map(x=>`<div><span>${esc(x.name)}</span><span class="small">${esc((T.st[x.status])||x.status)}${x.tag?" · "+esc(x.tag):""}</span></div>`).join("")}</div>`:""}
@@ -4646,6 +4657,51 @@ function showPass(code){
           if(!byRef.empty){
             const doc = byRef.docs[0];
             return draw({...doc.data(), id:doc.id});
+          }
+        }catch(err){}
+        // Check if there is a pending visitor in the visitors/pre-registration list
+        try{
+          const byVisRef = await db.collection("visitors").where("ref","==",code).limit(1).get();
+          if(!byVisRef.empty){
+            const vData = byVisRef.docs[0].data();
+            return draw({
+              id: "pending-" + byVisRef.docs[0].id,
+              visitorId: byVisRef.docs[0].id,
+              ref: vData.ref || code,
+              name: vData.name,
+              org: vData.org || "",
+              host: vData.host || "",
+              agency: vData.agency || "",
+              type: vData.type || "visitor",
+              building: vData.building || "",
+              expected: vData.expected || now(),
+              validUntil: passValidUntil(vData),
+              status: vData.status || "pending",
+              tag: vData.tag || "",
+              zone: vData.zone || "conf"
+            });
+          }
+        }catch(err){}
+        // Also check if any local demo submitted guest has this reference and is awaiting clearance
+        try{
+          const localGuests = JSON.parse(localStorage.getItem("unhDemoSubmittedGuests") || "[]");
+          const matchedG = localGuests.find(g => (g.ref && g.ref.toUpperCase() === code.toUpperCase()) || (g.id && g.id === code));
+          if(matchedG){
+            return draw({
+              id: "pending-demo",
+              ref: matchedG.ref || code,
+              name: matchedG.name,
+              org: matchedG.org || "",
+              host: matchedG.host || "",
+              agency: matchedG.agency || "",
+              type: matchedG.type || "visitor",
+              building: matchedG.building || "",
+              expected: matchedG.expected || now(),
+              validUntil: passValidUntil(matchedG),
+              status: matchedG.status || "pending",
+              tag: "",
+              zone: matchedG.zone || "conf"
+            });
           }
         }catch(err){}
         main.innerHTML=`${langSwitch()}<div class="vpass no"><div class="vp-name">${tx().notFound}</div><p class="vp-msg">${tx().notFoundSub}</p></div>`;
@@ -6776,16 +6832,16 @@ V.gate=()=>{
         <div class="small" style="color:#075985;margin-top:2px">Next: <b>${availV[0]||'Empty'}</b></div>
       </div>
 
-      <!-- Emerald Green: Courier & Delivery -->
-      <div class="tag-card" role="button" tabindex="0" aria-label="Show delivery tags" onclick="tagRackOpen('delivery')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tagRackOpen('delivery')}" style="background:#ecfdf5;border:1.5px solid #a7f3d0;padding:12px 14px;border-radius:10px">
+      <!-- Crimson: Courier & Delivery -->
+      <div class="tag-card" role="button" tabindex="0" aria-label="Show delivery tags" onclick="tagRackOpen('delivery')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tagRackOpen('delivery')}" style="background:#fff1f2;border:1.5px solid #fecdd3;padding:12px 14px;border-radius:10px">
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <span style="font-size:12px;font-weight:700;color:#065f46">Courier [DELIVERY]</span>
-          <span style="font-size:9.5px;font-weight:800;background:#059669;color:#fff;padding:1px 6px;border-radius:4px">EMERALD</span>
+          <span style="font-size:12px;font-weight:700;color:#9f1239">Courier [DELIVERY]</span>
+          <span style="font-size:9.5px;font-weight:800;background:#be123c;color:#fff;padding:1px 6px;border-radius:4px">CRIMSON</span>
         </div>
-        <div style="font-size:22px;font-weight:800;color:#065f46;margin-top:4px">
-          ${availD.length} <span style="font-size:11px;font-weight:500;color:#065f46">ready</span>
+        <div style="font-size:22px;font-weight:800;color:#9f1239;margin-top:4px">
+          ${availD.length} <span style="font-size:11px;font-weight:500;color:#9f1239">ready</span>
         </div>
-        <div class="small" style="color:#065f46;margin-top:2px">Next: <b>${availD[0]||'Empty'}</b></div>
+        <div class="small" style="color:#9f1239;margin-top:2px">Next: <b>${availD[0]||'Empty'}</b></div>
       </div>
 
       <!-- Amber: Contractor -->
@@ -6907,7 +6963,7 @@ V.gate=()=>{
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;max-height:120px;overflow-y:auto;padding:6px;background:var(--surface);border:1px dashed var(--line);border-radius:8px">
         ${availV.slice(0,25).map(t=>`<button class="btn mono tag-chip-btn" data-remove-tag="${esc(t)}" title="Click to remove tag ${esc(t)} from tray" style="font-size:11px;background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:6px;border:1px solid #bae6fd;cursor:pointer;height:24px;line-height:22px">${esc(t)} &times;</button>`).join("")}
-        ${availD.slice(0,15).map(t=>`<button class="btn mono tag-chip-btn" data-remove-tag="${esc(t)}" title="Click to remove tag ${esc(t)} from tray" style="font-size:11px;background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:6px;border:1px solid #a7f3d0;cursor:pointer;height:24px;line-height:22px">${esc(t)} &times;</button>`).join("")}
+        ${availD.slice(0,15).map(t=>`<button class="btn mono tag-chip-btn" data-remove-tag="${esc(t)}" title="Click to remove tag ${esc(t)} from tray" style="font-size:11px;background:#ffe4e6;color:#9f1239;padding:2px 8px;border-radius:6px;border:1px solid #fecdd3;cursor:pointer;height:24px;line-height:22px">${esc(t)} &times;</button>`).join("")}
         ${availC.slice(0,15).map(t=>`<button class="btn mono tag-chip-btn" data-remove-tag="${esc(t)}" title="Click to remove tag ${esc(t)} from tray" style="font-size:11px;background:#ccfbf1;color:#0f766e;padding:2px 8px;border-radius:6px;border:1px solid #99f6e4;cursor:pointer;height:24px;line-height:22px">${esc(t)} &times;</button>`).join("")}
         ${availP.slice(0,12).map(t=>`<button class="btn mono tag-chip-btn" data-remove-tag="${esc(t)}" title="Click to remove tag ${esc(t)} from tray" style="font-size:11px;background:#f3e8ff;color:#6b21a8;padding:2px 8px;border-radius:6px;border:1px solid #e9d5ff;cursor:pointer;height:24px;line-height:22px">${esc(t)} &times;</button>`).join("")}
         ${!availV.length && !availD.length && !availC.length && !availP.length ? `<span class="small" style="color:var(--warn);padding:4px">Tray is currently empty. Click "Standard Preset" or feed a range above to populate available tags.</span>` : ""}
