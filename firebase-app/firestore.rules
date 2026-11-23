@@ -163,7 +163,8 @@ service cloud.firestore {
       allow create: if isStaff() && code.size() >= 32
         && pd().keys().hasOnly(['visitorId', 'ref', 'name', 'org', 'host', 'agency', 'type', 'building', 'expected',
              'validUntil', 'status', 'tag', 'arrivedAt', 'inAt', 'outAt', 'requestedByUid', 'createdAt', 'createdBy', 'revoked',
-             'group', 'members', 'room', 'vehicle', 'escort', 'zone', 'violations', 'category', 'purpose'])
+             'group', 'members', 'room', 'vehicle', 'escort', 'zone', 'violations', 'category', 'purpose',
+             'emailHash', 'emailHint', 'phoneHash', 'hostEmailHash'])
         && (!('members' in pd()) || (pd().members is list && pd().members.size() <= 60))
         && pd().validUntil is int && pd().validUntil < request.time.toMillis() + 31536000000
         && exists(/databases/$(db)/documents/visitors/$(pd().visitorId));

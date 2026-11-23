@@ -1520,12 +1520,14 @@ function startData(){
   }
   conSubscribe();
   { const pq=me.role==="host"?db.collection("passes").where("requestedByUid","==",me.uid):db.collection("passes");
-    const triedBackfill=new Set();
+    const triedBackfill=new Set(), triedHashBackfill=new Set();
     unsubs.push(pq.onSnapshot(s=>{
       passes=s.docs.map(d=>({...d.data(),id:d.id}));
       if(!s.metadata.fromCache){
         const need=visitors.filter(v=>!v.example&&["pending","approved","arrived","tagged","in"].includes(v.status)&&!passFor(v)&&!triedBackfill.has(v.id)).slice(0,10);
         need.forEach(v=>{triedBackfill.add(v.id);ensurePass(v).catch(()=>{});});
+        const needHash=passes.filter(p=>!p.emailHash&&!p.revoked).map(p=>visitors.find(v=>v.id===p.visitorId&&v.visitorEmail&&!triedHashBackfill.has(v.id))).filter(Boolean).slice(0,10);
+        needHash.forEach(v=>{triedHashBackfill.add(v.id);syncPass(v).catch(()=>{});});
       }
     },()=>{})); }
   if(["admin","sec_admin","sec_deputy","approver","gate","reception","host"].includes(me.role)){
@@ -2730,13 +2732,31 @@ function passValidUntil(v){
   const d=new Date(v.expected||now()); d.setHours(23,59,59,0); return Math.max(d.getTime(),v.extendedUntil||0,now()+3600e3);
 }
 function passBtn(v){return canAct("pass")&&passLive(v.status)?`<button class="btn icon${passFor(v)?" has":""}" data-act="pass" data-id="${esc(v.id)}" title="${passFor(v)?"Open live digital pass (with continuous timer & QR)":"Open live digital pass (with continuous timer & QR)"}" aria-label="Digital pass"></button>`:""}
+function maskEmailHint(em){
+  const e=String(em||"").trim().toLowerCase(), i=e.indexOf("@");
+  if(i<=0) return "";
+  const loc=e.slice(0,i), dom=e.slice(i);
+  return (loc.length<=2 ? loc[0]+"*" : loc[0]+"***"+loc[loc.length-1]) + dom;
+}
+async function passAuthMeta(v){
+  const vEm=String((v&&(v.visitorEmail||v.email))||"").trim().toLowerCase();
+  const hEm=String((v&&v.hostEmail)||"").trim().toLowerCase();
+  const ph=lockNorm((v&&v.phone)||"");
+  return {
+    emailHash: vEm ? await sha256Hex(vEm) : "",
+    emailHint: vEm ? maskEmailHint(vEm) : "",
+    phoneHash: ph ? await sha256Hex(ph) : "",
+    hostEmailHash: hEm ? await sha256Hex(hEm) : ""
+  };
+}
 async function ensurePass(v){
   let p=passFor(v); if(p) return p;
   const code=newToken()+newToken().slice(0,8);
+  const authMeta=await passAuthMeta(v);
   p={visitorId:v.id,ref:v.ref,name:v.name,org:v.org||"",host:v.host||"",agency:v.agency||"",type:v.type,building:v.building||"",
      expected:v.expected||now(),validUntil:passValidUntil(v),status:v.status,tag:v.tag||"",arrivedAt:v.arrivedAt||null,inAt:v.inAt||null,outAt:v.outAt||null,
      requestedByUid:v.requestedByUid||"",createdAt:now(),createdBy:me?me.uid:"local",revoked:false,room:v.room||"",vehicle:v.vehicle||"",
-     zone:v.zone||"conf",violations:v.violations||[],category:v.category||"",purpose:v.purpose||""};
+     zone:v.zone||"conf",violations:v.violations||[],category:v.category||"",purpose:v.purpose||"",...authMeta};
   if(db) await db.collection("passes").doc(code).set(p);
   p={...p,id:code}; passes.push(p); return p;
 }
@@ -2748,6 +2768,7 @@ async function syncPass(v){
       if(!q.empty) p={...q.docs[0].data(),id:q.docs[0].id};
     }catch(e){}
   }
+  const authMeta=await passAuthMeta(v);
   const patch={
     status:v.status,
     tag:v.tag||"",
@@ -2760,7 +2781,10 @@ async function syncPass(v){
     building:v.building||"",
     room:v.room||"",
     zone:v.zone||(p?p.zone:"conf"),
-    violations:v.violations||(p?p.violations:[])
+    violations:v.violations||(p?p.violations:[]),
+    ...(authMeta.emailHash?{emailHash:authMeta.emailHash,emailHint:authMeta.emailHint}:{}),
+    ...(authMeta.phoneHash?{phoneHash:authMeta.phoneHash}:{}),
+    ...(authMeta.hostEmailHash?{hostEmailHash:authMeta.hostEmailHash}:{})
   };
   if(["out","rejected","suspended","cancelled"].includes(v.status)) patch.revoked=v.status!=="out"?true:(p?p.revoked:false);
   if(p){
@@ -4515,7 +4539,7 @@ function downloadIcs(p){
 
 function showPass(code){
   const main=$("#main"); main.innerHTML=`<div class="vpass"><div class="vp-load">${tx().loading}</div></div>`;
-  let clockT=null, qr=null, tries=0, last=null;
+  let clockT=null, qr=null, tries=0, last=null, verifiedProof="";
   const QS=new URLSearchParams(location.search);
   let demoP=null;
   if(code==="demo"){
@@ -4529,9 +4553,92 @@ function showPass(code){
     }catch(e){}
     return demoP;
   };
-  const draw=p=>{
+  async function verifyPassInput(p, rawInput){
+    const em=String(rawInput||"").trim().toLowerCase();
+    if(!em||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return false;
+    const h=await sha256Hex(em);
+    if(p.emailHash) return h===p.emailHash||(!!p.hostEmailHash&&h===p.hostEmailHash);
+    const rawVisEm=String(p.visitorEmail||p.email||"").trim().toLowerCase();
+    const rawHostEm=String(p.hostEmail||"").trim().toLowerCase();
+    if(rawVisEm) return em===rawVisEm||(!!rawHostEm&&em===rawHostEm);
+    if(p.hostEmailHash) return h===p.hostEmailHash;
+    if(rawHostEm) return em===rawHostEm;
+    return true;
+  }
+  const draw=async p=>{
     if(!p) return;
     last=p; const T=tx();
+    if(!verifiedProof){
+      try{
+        const saved=sessionStorage.getItem("unhPassVerified:"+code)||(p.ref?sessionStorage.getItem("unhPassVerified:"+p.ref):"");
+        if(saved && await verifyPassInput(p,saved)) verifiedProof=saved;
+      }catch(e){}
+    }
+    let verifyErr="";
+    if(!verifiedProof){
+      let candidate="";
+      try{
+        candidate=sessionStorage.getItem("unhPassVerifyInput")||"";
+        if(candidate) sessionStorage.removeItem("unhPassVerifyInput");
+      }catch(e){}
+      if(candidate){
+        if(await verifyPassInput(p,candidate)){
+          verifiedProof=candidate;
+          try{
+            sessionStorage.setItem("unhPassVerified:"+code,verifiedProof);
+            if(p.ref) sessionStorage.setItem("unhPassVerified:"+p.ref,verifiedProof);
+          }catch(e){}
+        } else {
+          verifyErr=LANG==="fr"
+            ?"Cette adresse e-mail ne correspond pas à celle enregistrée pour ce laissez-passer."
+            :"That email address does not match the one registered for this pass.";
+        }
+      }
+    }
+    if(!verifiedProof){
+      if(clockT){ clearInterval(clockT); clockT=null; }
+      const fr=LANG==="fr";
+      const refLbl=esc(p.ref||code);
+      const hintTxt=p.emailHint?` (${esc(p.emailHint)})`:"";
+      main.innerHTML=`${langSwitch()}<div class="panel" style="max-width:440px;width:100%;margin:24px auto;padding:0;overflow:hidden;border-radius:16px;border:1px solid #cbd5e1;box-shadow:0 16px 40px -12px rgba(15,23,42,0.16)">
+        <div style="background:linear-gradient(135deg,#092653 0%,#0b3a7a 100%);padding:22px 20px;text-align:center;color:#fff;border-bottom:3px solid #0284c7">
+          <img src="un-emblem.svg" alt="United Nations" style="height:42px;width:auto;margin:0 auto 10px;display:block;filter:brightness(0) invert(1)">
+          <div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7dd3fc">${fr?"Maison des Nations Unies · Abuja":"UN House Abuja · Security"}</div>
+          <h1 style="font-size:18px;font-weight:800;margin:6px 0 0;color:#fff">${fr?"Vérifiez votre e-mail pour afficher le laissez-passer":"Verify Your Email to View Visitor Pass"}</h1>
+        </div>
+        <div style="padding:24px 22px">
+          <p class="sub" style="margin:0 0 16px;font-size:13.5px;line-height:1.55;color:#334155">${fr
+            ?`Pour la confidentialité des visiteurs et la sécurité du complexe, veuillez confirmer l'adresse e-mail enregistrée pour la référence <b>${refLbl}</b>${hintTxt}.`
+            :`For visitor privacy and compound security, please confirm the email address registered for reference <b>${refLbl}</b>${hintTxt}.`}</p>
+          <form id="vp_verify_f" style="display:flex;flex-direction:column;gap:12px">
+            <div class="f" style="margin:0">
+              <label for="vp_verify_email" style="font-size:12.5px;font-weight:700;color:var(--navy)">${fr?"Adresse e-mail enregistrée":"Registered Email Address"}</label>
+              <input id="vp_verify_email" type="email" required autocomplete="email" placeholder="name@organization.org" autofocus style="height:42px;font-size:14px">
+            </div>
+            <div id="vp_verify_err" class="small" style="color:var(--bad);font-weight:600">${esc(verifyErr)}</div>
+            <button class="btn pri" type="submit" style="height:42px;justify-content:center;font-weight:700">🔒 ${fr?"Vérifier l'e-mail et afficher le badge":"Verify Email & View Pass"}</button>
+          </form>
+        </div>
+      </div>`;
+      wireLang(()=>draw(last));
+      $("#vp_verify_f").onsubmit=async e=>{
+        e.preventDefault();
+        const val=$("#vp_verify_email").value.trim().toLowerCase();
+        if(await verifyPassInput(p,val)){
+          verifiedProof=val;
+          try{
+            sessionStorage.setItem("unhPassVerified:"+code,verifiedProof);
+            if(p.ref) sessionStorage.setItem("unhPassVerified:"+p.ref,verifiedProof);
+          }catch(err){}
+          draw(p);
+        } else {
+          $("#vp_verify_err").textContent=LANG==="fr"
+            ?"Cette adresse e-mail ne correspond pas à celle enregistrée pour ce laissez-passer."
+            :"That email address does not match the one registered for this pass.";
+        }
+      };
+      return;
+    }
     const expired=p.validUntil<now(), done=p.status==="out", bad=p.revoked||["rejected","suspended","pending","cancelled"].includes(p.status);
     const ok=!expired&&!done&&!bad;
     const label=done?T.st.out:expired?T.st.expired:p.status==="pending"?T.st.pending:bad?T.st.bad:(T.st[p.status]||T.st.approved);
@@ -4695,7 +4802,10 @@ function showPass(code){
               validUntil: passValidUntil(vData),
               status: vData.status || "pending",
               tag: vData.tag || "",
-              zone: vData.zone || "conf"
+              zone: vData.zone || "conf",
+              visitorEmail: vData.visitorEmail || vData.email || "",
+              hostEmail: vData.hostEmail || "",
+              emailHint: maskEmailHint(vData.visitorEmail || vData.email || "")
             });
           }
         }catch(err){}
@@ -4717,7 +4827,10 @@ function showPass(code){
               validUntil: passValidUntil(matchedG),
               status: matchedG.status || "pending",
               tag: "",
-              zone: matchedG.zone || "conf"
+              zone: matchedG.zone || "conf",
+              visitorEmail: matchedG.visitorEmail || matchedG.email || "",
+              hostEmail: matchedG.hostEmail || "",
+              emailHint: maskEmailHint(matchedG.visitorEmail || matchedG.email || "")
             });
           }
         }catch(err){}
@@ -4940,6 +5053,7 @@ async function showInvite(tok){
         }catch(e){}
         // Generate and ensure live digital pass for the pre-registered guest
         const passCode = "UNHPASS-" + String(Math.floor(100000 + Math.random() * 900000));
+        const newPassAuth = await passAuthMeta(newVis);
         const newPassObj = {
           id: passCode,
           visitorId: newVis.id,
@@ -4956,7 +5070,8 @@ async function showInvite(tok){
           status: "approved",
           tag: "",
           createdAt: now(),
-          revoked: false
+          revoked: false,
+          ...newPassAuth
         };
         passes.unshift(newPassObj);
         visitors.unshift(newVis);

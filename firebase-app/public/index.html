@@ -370,12 +370,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
             <div style="width:32px;height:32px;border-radius:8px;background:#e0f2fe;color:var(--blue);display:grid;place-items:center;font-size:16px">🔍</div>
             <div>
               <h4 style="margin:0;font-size:15px;color:var(--navy)">Check your Pass Status</h4>
-              <p style="margin:2px 0 0;font-size:12px;color:var(--muted)">Have a visitor reference or digital pass code? Verify your clearance.</p>
+              <p style="margin:2px 0 0;font-size:12px;color:var(--muted)">Enter your visitor reference (or pass code) and registered email address to verify your clearance.</p>
             </div>
           </div>
           <form id="passLookupForm" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap" onsubmit="event.preventDefault();lookupPass();">
-            <input id="lookupInput" type="text" placeholder="e.g. UNH-261123-5B48 or pass code" required style="flex:1;min-width:180px;height:40px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;font-size:13px;font-family:inherit;outline:none;transition:border-color .15s">
-            <button class="pill pill-pri pill-sm" type="submit" style="height:40px">Check Pass</button>
+            <input id="lookupInput" type="text" placeholder="Reference (e.g. UNH-261123-5B48) or pass code" required style="flex:1;min-width:180px;height:40px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;font-size:13px;font-family:inherit;outline:none;transition:border-color .15s">
+            <input id="lookupEmail" type="email" placeholder="Your registered email address" required autocomplete="email" style="flex:1;min-width:180px;height:40px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;font-size:13px;font-family:inherit;outline:none;transition:border-color .15s">
+            <button class="pill pill-pri pill-sm" type="submit" style="height:40px">Verify &amp; Check Pass</button>
           </form>
           <div id="lookupMsg" style="font-size:12px;margin-top:8px;display:none"></div>
         </div>
@@ -523,15 +524,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 
   window.lookupPass = function(){
     var val = (document.getElementById('lookupInput').value || '').trim();
+    var em = (document.getElementById('lookupEmail').value || '').trim().toLowerCase();
     var msg = document.getElementById('lookupMsg');
-    if(!val) return;
+    if(!val || !em){
+      msg.style.display = 'block';
+      msg.style.color = '#b91c1c';
+      msg.textContent = 'Please enter both your pass reference/code and registered email address.';
+      return;
+    }
     msg.style.display = 'block';
     msg.style.color = 'var(--blue)';
-    msg.textContent = 'Looking up pass status…';
-    // If entered code or reference, direct user to the official pass reader or demo pass
+    msg.textContent = 'Verifying and looking up pass status…';
+    try { sessionStorage.setItem('unhPassVerifyInput', em); } catch(e) {}
+    // Direct user to the official pass reader with email verification cached for seamless transition
     setTimeout(function(){
       window.location.href = '/app?pass=' + encodeURIComponent(val);
-    }, 400);
+    }, 300);
   };
 })();
 </script>
