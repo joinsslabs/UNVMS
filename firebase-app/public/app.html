@@ -2939,17 +2939,17 @@ function getPassColorMeta(colorKey){
       lanyardText: "VIP PASS",
       badgeCategory: "VIP Protocol Pass",
       scope: "Ambassadors & Heads of Mission. Discreet credentials with protocol escort.",
-      primary: "#7c3aed",
-      headerBg: "linear-gradient(135deg, #a855f7 0%, #6d28d9 100%)",
-      lightBg: "#faf5ff",
-      border: "#e9d5ff",
-      pillBg: "#f3e8ff",
-      pillColor: "#6b21a8",
-      lanyardBg: "#7c3aed",
+      primary: "#4338ca",
+      headerBg: "linear-gradient(135deg, #6366f1 0%, #4338ca 100%)",
+      lightBg: "#eef2ff",
+      border: "#c7d2fe",
+      pillBg: "#e0e7ff",
+      pillColor: "#3730a3",
+      lanyardBg: "#4338ca",
       tagPrefix: "VIP",
-      tagBg: "#f3e8ff",
-      tagColor: "#6b21a8",
-      tagBorder: "#e9d5ff"
+      tagBg: "#e0e7ff",
+      tagColor: "#3730a3",
+      tagBorder: "#c7d2fe"
     }
   };
   return meta[colorKey] || meta.blue;
@@ -3747,19 +3747,19 @@ const VW_reports=()=>{
         <div style="font-size:11px;font-weight:700;color:#831843">Couriers &amp; Delivery</div>
         <div style="font-size:10px;color:#64748b">${arr.length?Math.round((dels.length/arr.length)*100):0}% share · X-Ray scanned</div>
       </div>
-      <div style="background:#f0fdfa;border:1px solid #99f6e4;padding:10px;border-radius:8px;text-align:center">
-        <div style="font-size:18px;font-weight:800;color:#0d9488">${cons.length}</div>
-        <div style="font-size:11px;font-weight:700;color:#115e59">Contractors</div>
+      <div style="background:#fffbeb;border:1px solid #fde68a;padding:10px;border-radius:8px;text-align:center">
+        <div style="font-size:18px;font-weight:800;color:#d97706">${cons.length}</div>
+        <div style="font-size:11px;font-weight:700;color:#92400e">Contractors</div>
         <div style="font-size:10px;color:#64748b">${arr.length?Math.round((cons.length/arr.length)*100):0}% share</div>
       </div>
-      <div style="background:#f5f3ff;border:1px solid #ddd6fe;padding:10px;border-radius:8px;text-align:center">
-        <div style="font-size:18px;font-weight:800;color:#7c3aed">${protos.length}</div>
-        <div style="font-size:11px;font-weight:700;color:#5b21b6">Protocol Visitors</div>
+      <div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:10px;border-radius:8px;text-align:center">
+        <div style="font-size:18px;font-weight:800;color:#16a34a">${protos.length}</div>
+        <div style="font-size:11px;font-weight:700;color:#166534">Protocol Visitors</div>
         <div style="font-size:10px;color:#64748b">${arr.length?Math.round((protos.length/arr.length)*100):0}% share</div>
       </div>
-      <div style="background:#f8fafc;border:1px solid #cbd5e1;padding:10px;border-radius:8px;text-align:center">
-        <div style="font-size:18px;font-weight:800;color:#1e3a8a">${vips.length}</div>
-        <div style="font-size:11px;font-weight:700;color:#1e3a8a">VIP Protocol Passes</div>
+      <div style="background:#eef2ff;border:1px solid #c7d2fe;padding:10px;border-radius:8px;text-align:center">
+        <div style="font-size:18px;font-weight:800;color:#4338ca">${vips.length}</div>
+        <div style="font-size:11px;font-weight:700;color:#3730a3">VIP Protocol Passes</div>
         <div style="font-size:10px;color:#64748b">${arr.length?Math.round((vips.length/arr.length)*100):0}% share</div>
       </div>
       <div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:10px;border-radius:8px;text-align:center">
@@ -4128,13 +4128,13 @@ function buildReportHtml(period="daily"){
         <div style="font-size:14pt;font-weight:800;color:#1e3a8a">${std.length}</div>
         <div style="font-size:7pt;font-weight:700;color:#475569;text-transform:uppercase">Official Guests</div>
       </div>
-      <div style="background:#eff6ff;border:1px solid #bfdbfe;padding:6px 4px;border-radius:6px;text-align:center">
-        <div style="font-size:14pt;font-weight:800;color:#1e40af">${dels.length}</div>
-        <div style="font-size:7pt;font-weight:700;color:#2563eb;text-transform:uppercase">Mail / Courier</div>
+      <div style="background:#fdf2f8;border:1px solid #fbcfe8;padding:6px 4px;border-radius:6px;text-align:center">
+        <div style="font-size:14pt;font-weight:800;color:#9d174d">${dels.length}</div>
+        <div style="font-size:7pt;font-weight:700;color:#831843;text-transform:uppercase">Mail / Courier</div>
       </div>
-      <div style="background:#f0fdfa;border:1px solid #99f6e4;padding:6px 4px;border-radius:6px;text-align:center">
-        <div style="font-size:14pt;font-weight:800;color:#0d9488">${cons.length}</div>
-        <div style="font-size:7pt;font-weight:700;color:#0f766e;text-transform:uppercase">Contractors</div>
+      <div style="background:#fffbeb;border:1px solid #fde68a;padding:6px 4px;border-radius:6px;text-align:center">
+        <div style="font-size:14pt;font-weight:800;color:#d97706">${cons.length}</div>
+        <div style="font-size:7pt;font-weight:700;color:#92400e;text-transform:uppercase">Contractors</div>
       </div>
       <div style="background:#fefce8;border:1px solid #fef08a;padding:6px 4px;border-radius:6px;text-align:center">
         <div style="font-size:14pt;font-weight:800;color:#854d0e">${vips.length + protos.length}</div>
@@ -7052,10 +7052,10 @@ V.gate=()=>{
             <div class="f" style="flex:1;min-width:140px;margin:0">
               <label for="tag_feed_pre" class="small" style="font-size:11px;color:var(--muted)">Category</label>
               <select id="tag_feed_pre" style="height:36px;font-size:12.5px">
-                <option value="V">🟦 Visitor (V-)</option>
-                <option value="D">🟩 Delivery (D-)</option>
-                <option value="C">🩵 Contractor (C-)</option>
-                <option value="P">🟪 Protocol (P-)</option>
+                <option value="V">🟦 Blue · Visitor (V-)</option>
+                <option value="C">🟧 Amber · Contractor (C-)</option>
+                <option value="D">🍷 Burgundy · Delivery (D-)</option>
+                <option value="P">🟩 Green · Protocol (P-)</option>
               </select>
             </div>
             <div class="f" style="width:70px;margin:0">
@@ -7156,11 +7156,11 @@ V.tagging=()=>{
         🏷️ UN House Visual Lanyard Colour-Code System:
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <span class="pill" style="background:#dbeafe;color:#1e40af;font-size:11.5px;font-weight:700;border:1px solid #bfdbfe" title="General Visitor: Access limited strictly to approved floor, wing &amp; conference room.">🟦 Blue: General Visitor [VISITOR]</span>
-        <span class="pill" style="background:#dcfce7;color:#166534;font-size:11.5px;font-weight:700;border:1px solid #bbf7d0" title="Courier &amp; Delivery: Official correspondence &amp; parcels. X-Ray screened at gate intake.">🟩 Green: Courier &amp; Delivery [DELIVERY]</span>
-        <span class="pill" style="background:#ccfbf1;color:#0f766e;font-size:11.5px;font-weight:700;border:1px solid #99f6e4" title="Contractor: Facilities &amp; IT vendors. Work-order restricted with escort bounds.">🩵 Teal: Contractor [CONTRACTOR]</span>
-        <span class="pill" style="background:#f3e8ff;color:#6b21a8;font-size:11.5px;font-weight:700;border:1px solid #e9d5ff" title="Protocol Visitor: Official diplomatic engagements handled via designated protocol escort.">🟪 Purple: Protocol Visitor [PROTOCOL]</span>
-        <span class="pill" style="background:#e0e7ff;color:#1e3a8a;font-size:11.5px;font-weight:800;border:1px solid #c7d2fe" title="VIP Protocol Pass: Ambassadors &amp; Heads of Mission. Discreet credentials with protocol escort.">⭐ VIP: Protocol Pass [VIP PASS]</span>
+        <span class="pill" style="background:#e0f2fe;color:#075985;font-size:11.5px;font-weight:700;border:1px solid #bae6fd" title="General Visitor: Access limited strictly to approved floor, wing &amp; conference room.">🟦 Blue: General Visitor [VISITOR]</span>
+        <span class="pill" style="background:#fef3c7;color:#92400e;font-size:11.5px;font-weight:700;border:1px solid #fde68a" title="Contractor: Facilities &amp; IT vendors. Work-order restricted with escort bounds.">🟧 Amber: Contractor [CONTRACTOR]</span>
+        <span class="pill" style="background:#fce7f3;color:#831843;font-size:11.5px;font-weight:700;border:1px solid #fbcfe8" title="Courier &amp; Delivery: Official correspondence &amp; parcels. Mandatory Smiths Detection X-Ray screened at gate intake.">🍷 Burgundy: Courier &amp; Delivery [DELIVERY]</span>
+        <span class="pill" style="background:#dcfce7;color:#166534;font-size:11.5px;font-weight:700;border:1px solid #bbf7d0" title="Protocol Visitor: Official diplomatic engagements handled via designated protocol escort.">🟩 Green: Protocol Visitor [PROTOCOL]</span>
+        <span class="pill" style="background:#e0e7ff;color:#3730a3;font-size:11.5px;font-weight:800;border:1px solid #c7d2fe" title="VIP Protocol Pass: Ambassadors &amp; Heads of Mission. Discreet credentials with protocol escort.">⭐ VIP: Protocol Pass [VIP PASS]</span>
       </div>
     </div>
   </div>
@@ -7844,11 +7844,11 @@ V.reception=()=>{
       <!-- Lanyard Color Code Legend for Receptionist Floor Verification (5 Tiers) -->
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
         <span class="small" style="font-weight:700;color:var(--muted);margin-right:2px">Lanyards:</span>
-        <span class="pill" style="background:#dbeafe;color:#1e40af;font-size:11px;font-weight:700;border:1px solid #bfdbfe" title="General Visitor: Access limited strictly to approved floor, wing &amp; conference room">🟦 Blue: VISITOR</span>
-        <span class="pill" style="background:#dcfce7;color:#166534;font-size:11px;font-weight:700;border:1px solid #bbf7d0" title="Courier &amp; Delivery: Official correspondence &amp; parcels. X-Ray screened">🟩 Green: DELIVERY</span>
-        <span class="pill" style="background:#ccfbf1;color:#0f766e;font-size:11px;font-weight:700;border:1px solid #99f6e4" title="Contractor: Facilities &amp; IT vendors. Work-order restricted">🩵 Teal: CONTRACTOR</span>
-        <span class="pill" style="background:#f3e8ff;color:#6b21a8;font-size:11px;font-weight:700;border:1px solid #e9d5ff" title="Protocol Visitor: Handled via designated protocol escort">🟪 Purple: PROTOCOL</span>
-        <span class="pill" style="background:#e0e7ff;color:#1e3a8a;font-size:11px;font-weight:800;border:1px solid #c7d2fe" title="VIP Protocol Pass: Ambassadors &amp; Heads of Mission. Discreet credentials">⭐ VIP PASS</span>
+        <span class="pill" style="background:#e0f2fe;color:#075985;font-size:11px;font-weight:700;border:1px solid #bae6fd" title="General Visitor: Access limited strictly to approved floor, wing &amp; conference room">🟦 Blue: VISITOR</span>
+        <span class="pill" style="background:#fef3c7;color:#92400e;font-size:11px;font-weight:700;border:1px solid #fde68a" title="Contractor: Facilities &amp; IT vendors. Work-order restricted">🟧 Amber: CONTRACTOR</span>
+        <span class="pill" style="background:#fce7f3;color:#831843;font-size:11px;font-weight:700;border:1px solid #fbcfe8" title="Courier &amp; Delivery: Official correspondence &amp; parcels. X-Ray screened">🍷 Burgundy: DELIVERY</span>
+        <span class="pill" style="background:#dcfce7;color:#166534;font-size:11px;font-weight:700;border:1px solid #bbf7d0" title="Protocol Visitor: Handled via designated protocol escort">🟩 Green: PROTOCOL</span>
+        <span class="pill" style="background:#e0e7ff;color:#3730a3;font-size:11px;font-weight:800;border:1px solid #c7d2fe" title="VIP Protocol Pass: Ambassadors &amp; Heads of Mission. Discreet credentials">⭐ VIP PASS</span>
       </div>
     </div>
   </div>
@@ -7963,7 +7963,7 @@ function regForm(walkin){
          <option value="visitor">Visitor (Official Meeting / Delegation / Guest)</option>
          <option value="delivery">📦 Courier / Mail &amp; Package Delivery (Unscheduled)</option>
          <option value="vip">⭐ VIP Delegation (Ambassadorial / Ministerial)</option>
-         <option value="contractor">🩵 Contractor &amp; Facilities Maintenance Staff</option>
+         <option value="contractor">🟧 Contractor &amp; Facilities Maintenance Staff</option>
        </select></div>
      </div>
    </div>
