@@ -116,14 +116,16 @@ section{padding:92px 0}
 
 .passes{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .pass-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.pass{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;transition:transform .2s}
-.pass:hover{transform:translateY(-4px) rotate(-.5deg)}
-.pass .top{height:84px;position:relative;display:flex;align-items:flex-end;padding:12px 14px;color:#fff}
+.pass{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.pass:hover{transform:translateY(-4px);box-shadow:0 12px 28px -8px rgba(11,107,203,.15)}
+.pass .top{height:92px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px;color:#fff}
 .pass .top::before{content:"";position:absolute;top:10px;left:50%;width:34px;height:6px;margin-left:-17px;border-radius:4px;background:rgba(255,255,255,.55)}
-.pass .top b{font-size:12px;letter-spacing:.14em}
-.pass .body{padding:14px}
-.pass h3{margin:0 0 6px;font-size:15px}
-.pass p{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.pass .top .tag-series{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-bottom:2px}
+.pass .top b{font-size:13px;letter-spacing:.12em}
+.pass .body{padding:14px;flex:1;display:flex;flex-direction:column}
+.pass h3{margin:0 0 6px;font-size:14.5px;color:var(--navy);font-weight:700}
+.pass p{margin:0;font-size:12px;line-height:1.5;color:var(--muted);flex:1}
+.pass .scope-badge{margin-top:10px;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;display:inline-block}
 
 .visit{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
 .info{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
@@ -278,11 +280,65 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
   <div class="wrap">
     <div class="sec-head reveal"><div class="eyebrow">Know your pass</div><h2>Five colours. Clear boundaries.</h2><p>Every visitor wears a colour-coded tag that shows at a glance where they're allowed to go.</p></div>
     <div class="pass-grid">
-      <div class="pass reveal"><div class="top" style="background:linear-gradient(135deg,#0ea5e9,#0369a1)"><b>VISITOR</b></div><div class="body"><h3>General visitor</h3><p>Approved floor, wing and meeting room only.</p></div></div>
-      <div class="pass reveal"><div class="top" style="background:linear-gradient(135deg,#f59e0b,#b45309)"><b>CONTRACTOR</b></div><div class="body"><h3>Contractor</h3><p>Named workers, dated access, escort when required.</p></div></div>
-      <div class="pass reveal"><div class="top" style="background:linear-gradient(135deg,#64748b,#334155)"><b>DELIVERY</b></div><div class="body"><h3>Courier &amp; delivery</h3><p>Parcels screened at gate intake before handover.</p></div></div>
-      <div class="pass reveal"><div class="top" style="background:linear-gradient(135deg,#22c55e,#15803d)"><b>PROTOCOL</b></div><div class="body"><h3>Protocol visitor</h3><p>Official engagements with a designated escort.</p></div></div>
-      <div class="pass reveal"><div class="top" style="background:linear-gradient(135deg,#a855f7,#6d28d9)"><b>VIP</b></div><div class="body"><h3>VIP protocol</h3><p>Heads of mission and ministers, discreetly escorted.</p></div></div>
+      <div class="pass reveal">
+        <div class="top" style="background:linear-gradient(135deg,#0ea5e9,#0369a1)">
+          <div class="tag-series">V-Series · Blue Lanyard</div>
+          <b>VISITOR</b>
+        </div>
+        <div class="body">
+          <h3>General visitor</h3>
+          <p>Admitted at Station 1 after ID check. Restricted to the host's approved floor, wing, and meeting room.</p>
+          <div><span class="scope-badge" style="background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd">Host Escort</span></div>
+        </div>
+      </div>
+
+      <div class="pass reveal">
+        <div class="top" style="background:linear-gradient(135deg,#f59e0b,#b45309)">
+          <div class="tag-series">C-Series · Amber Lanyard</div>
+          <b>CONTRACTOR</b>
+        </div>
+        <div class="body">
+          <h3>Contractor &amp; vendor</h3>
+          <p>Pre-cleared by Facilities Security (FSM) for specific dates and scopes. Access bounded to work order areas.</p>
+          <div><span class="scope-badge" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a">Work-Order Bounds</span></div>
+        </div>
+      </div>
+
+      <div class="pass reveal">
+        <div class="top" style="background:linear-gradient(135deg,#64748b,#334155)">
+          <div class="tag-series">D-Series · Slate Lanyard</div>
+          <b>DELIVERY</b>
+        </div>
+        <div class="body">
+          <h3>Courier &amp; dispatch</h3>
+          <p>Mandatory Smiths Detection X-Ray screening at Station 1. Restricted to Registry or Mailroom intake.</p>
+          <div><span class="scope-badge" style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1">Intake Gate Only</span></div>
+        </div>
+      </div>
+
+      <div class="pass reveal">
+        <div class="top" style="background:linear-gradient(135deg,#22c55e,#15803d)">
+          <div class="tag-series">P-Series · Green Lanyard</div>
+          <b>PROTOCOL</b>
+        </div>
+        <div class="body">
+          <h3>Protocol visitor</h3>
+          <p>Official government engagements, delegations, and working groups. Accompanied by designated UN protocol focal points.</p>
+          <div><span class="scope-badge" style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0">Designated Escort</span></div>
+        </div>
+      </div>
+
+      <div class="pass reveal">
+        <div class="top" style="background:linear-gradient(135deg,#a855f7,#6d28d9)">
+          <div class="tag-series">VIP Pass · Purple Lanyard</div>
+          <b>VIP PROTOCOL</b>
+        </div>
+        <div class="body">
+          <h3>Diplomatic VIP</h3>
+          <p>Heads of mission, ambassadors, and ministers. Priority canopy access at Station 4 with UN Protocol reception.</p>
+          <div><span class="scope-badge" style="background:#f3e8ff;color:#7e22ce;border:1px solid #d8b4fe">Station 4 Canopy</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
