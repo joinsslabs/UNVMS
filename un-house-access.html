@@ -2876,7 +2876,7 @@ async function openPass(v){
                 `<span class="mono" style="font-weight:800;background:${col.tagBg};color:${col.tagColor};border:1px solid ${col.tagBorder};padding:2px 8px;border-radius:6px;display:inline-block">🏷️ ${esc(v.tag||v.assignedTag)}${isOut?" (Returned)":""}</span> <span style="font-size:11px;font-weight:700;color:${col.primary}">[${col.lanyardText} Lanyard]</span>`}
               </dd>
             </div>
-          ` : `<div style="padding-top:4px;font-size:13px"><dt>Physical Tag</dt><dd class="mono" style="color:var(--muted)">Assigned upon Station 1 Entry (${col.tagPrefix}-Series · ${col.lanyardText})</dd></div>`}
+          ` : `<div style="padding-top:4px;font-size:13px"><dt>Physical Tag</dt><dd style="color:var(--muted);font-weight:600">Issued at Station 1 (${col.tagPrefix}-Series · ${col.lanyardText})</dd></div>`}
           ${isOut&&v.outAt?`<div style="padding-top:4px;font-size:13px"><dt>Departed</dt><dd class="mono">${fmtT(v.outAt)}</dd></div>`:""}
           <div style="padding-top:4px;font-size:13px"><dt>Valid until</dt><dd>${fmtD(p.validUntil)}</dd></div>
           <div style="padding-top:4px;font-size:13px"><dt>Reference</dt><dd class="mono">${esc(v.ref)}</dd></div>
