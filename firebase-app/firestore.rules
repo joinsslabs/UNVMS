@@ -292,5 +292,19 @@ service cloud.firestore {
       allow read: if hasRole(['admin', 'sec_admin', 'sec_deputy', 'approver']);
       allow write: if false;
     }
+
+    // Platform login & session access telemetry for UNDSS FSM forensic audits.
+    match /accessLogs/{id} {
+      allow read: if hasRole(['admin', 'sec_admin', 'sec_deputy']);
+      allow create: if signedIn();
+      allow update: if hasRole(['admin', 'sec_admin', 'sec_deputy']);
+      allow delete: if false;
+    }
+
+    // Active UNDSS blocks (by uid, email, or IP) to suspend platform access.
+    match /accessBlocks/{id} {
+      allow read: if signedIn();
+      allow create, update, delete: if hasRole(['admin', 'sec_admin', 'sec_deputy']);
+    }
   }
 }

@@ -1084,7 +1084,7 @@ let OVERSTAY_H=9;
 let visitors=[], db=null, live=false, view="dashboard", selected=null, sample=null, chat=[];
 try{const s=localStorage.getItem("station"); if(s) $("#station").value=s; const o=localStorage.getItem("op"); if(o) $("#operator").value=o;}catch(e){}
 /* ---------- staff, roles and permissions ---------- */
-let me=null, fb=null, staffList=[], staffFilter="", unsubs=[], serverAudit=[], invites=[], features={}, passes=[], watchlist=[], rollcalls=[], deliveries=[], handovers=[], events=[], assetPasses=[], dobs=[], parkings=[];
+let me=null, fb=null, staffList=[], staffFilter="", unsubs=[], serverAudit=[], invites=[], features={}, passes=[], watchlist=[], rollcalls=[], deliveries=[], handovers=[], events=[], assetPasses=[], dobs=[], parkings=[], accessLogs=[], accessBlocks=[];
 const FN_BASE="https://europe-west1-unhouse-vms-abj26.cloudfunctions.net/";
 async function callFn(name,body){
   const tok=await firebase.auth().currentUser.getIdToken();
@@ -1106,9 +1106,9 @@ const ROLES={
 };
 const ROLE_STATION={gate:"S1",sec_admin:"S1",sec_deputy:"S1",docs:"S2",reception:"S3",vip:"S4",host:"S3"};
 const ROLE_VIEWS={
-  admin:["dashboard","clearance","muster","gate","tagging","reception","vip","contractors","assets","kiosk","register","watch","reports","history","assistant","settings","staff"],
-  sec_admin:["clearance","dashboard","muster","gate","tagging","reception","vip","contractors","assets","kiosk","register","watch","reports","history","assistant","settings","staff"],
-  sec_deputy:["clearance","dashboard","muster","gate","tagging","reception","vip","contractors","assets","kiosk","register","watch","reports","history","assistant","settings","staff"],
+  admin:["dashboard","clearance","muster","gate","tagging","reception","vip","contractors","assets","kiosk","register","watch","reports","history","forensic","assistant","settings","staff"],
+  sec_admin:["clearance","dashboard","muster","gate","tagging","reception","vip","contractors","assets","kiosk","register","watch","reports","history","forensic","assistant","settings","staff"],
+  sec_deputy:["clearance","dashboard","muster","gate","tagging","reception","vip","contractors","assets","kiosk","register","watch","reports","history","forensic","assistant","settings","staff"],
   gate:["gate","contractors","register","watch","history"],
   docs:["tagging","contractors","register","history"],
   reception:["reception","kiosk","register","history"],
@@ -1328,7 +1328,7 @@ function connectFirebase(){
   }
   firebase.auth().onAuthStateChanged(async u=>{
     if(!u&&linkPending){ linkPending=false; return; }
-    unsubs.forEach(f=>f()); unsubs=[]; visitors=[]; staffList=[]; me=null;
+    unsubs.forEach(f=>f()); unsubs=[]; visitors=[]; staffList=[]; accessLogs=[]; accessBlocks=[]; me=null;
     if(!u){ hideAuthOverlay(); $("#who").hidden=true; return showLogin(); }
     setSync(false,"Loading your profile…");
     try{ me=await ensureStaff(u); }catch(e){ hideAuthOverlay(); return showGate("We couldn't load your staff profile.",e.message||e.code); }
@@ -1482,6 +1482,342 @@ function showLinkConfirm(href){
     }
   };
 }
+/* ---------- UNDSS FSM Forensic Platform Access Telemetry & Blocking ---------- */
+function formatForensicTime(t){
+  if(!t) return "—";
+  const d=new Date(t);
+  return d.toLocaleDateString([],{day:"2-digit",month:"short",year:"numeric"})+" · "+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+}
+function detectDeviceInfo(){
+  const ua=navigator.userAgent||"";
+  let br="Browser";
+  if(/Edg\//i.test(ua)) br="Edge";
+  else if(/Chrome\//i.test(ua)) br="Chrome";
+  else if(/Firefox\//i.test(ua)) br="Firefox";
+  else if(/Safari\//i.test(ua)) br="Safari";
+  let os="Desktop";
+  if(/Windows/i.test(ua)) os="Windows";
+  else if(/iPhone|iPad|iOS/i.test(ua)) os="iOS";
+  else if(/Android/i.test(ua)) os="Android";
+  else if(/Mac OS/i.test(ua)) os="macOS";
+  else if(/Linux/i.test(ua)) os="Linux";
+  let tz="Africa/Lagos";
+  try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz; }catch(e){}
+  return {summary:`${br} · ${os}`,tz};
+}
+async function resolveGeoTelemetry(){
+  if(window._unhGeoTelemetry) return window._unhGeoTelemetry;
+  const dev=detectDeviceInfo();
+  const out={ip:"",location:`UN House / ${dev.tz}`,city:"",region:"",country:"",countryCode:"",isp:"",tz:dev.tz};
+  const fetchWithTimeout=(u,ms=4000)=>{
+    const ctrl=typeof AbortController!=="undefined"?new AbortController():null;
+    const timer=ctrl?setTimeout(()=>ctrl.abort(),ms):null;
+    return fetch(u,ctrl?{signal:ctrl.signal}:undefined).finally(()=>{if(timer)clearTimeout(timer)});
+  };
+  try{
+    const r=await fetchWithTimeout("https://ipapi.co/json/",4000);
+    if(r.ok){
+      const d=await r.json();
+      if(d&&d.ip){
+        out.ip=String(d.ip);
+        out.city=d.city||"";
+        out.region=d.region||"";
+        out.country=d.country_name||d.country||"";
+        out.countryCode=String(d.country_code||d.country||"").toUpperCase();
+        out.isp=d.org||"";
+        const place=[out.city,out.region,out.country].filter(Boolean).join(", ");
+        out.location=[place,out.isp].filter(Boolean).join(" · ")||out.location;
+      }
+    }
+  }catch(e){}
+  if(!out.ip){
+    try{
+      const r2=await fetchWithTimeout("https://api.ipify.org?format=json",3500);
+      if(r2.ok){const d2=await r2.json(); if(d2&&d2.ip) out.ip=String(d2.ip);}
+    }catch(e){}
+  }
+  if(!out.ip && DEMO) out.ip="197.210.54.118";
+  if(out.ip) window._unhClientIp=out.ip;
+  window._unhGeoTelemetry=out;
+  return out;
+}
+function evaluateAccessSuspicion(ts, geo){
+  const reasons=[];
+  const hr=new Date(ts||now()).getHours()+(new Date(ts||now()).getMinutes()/60);
+  if(hr<6.5 || hr>=20) reasons.push("Off-hours login ("+new Date(ts||now()).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+")");
+  if(geo.countryCode && geo.countryCode!=="NG") reasons.push("Non-Nigeria geo-IP ("+geo.countryCode+")");
+  return {suspicious:reasons.length>0, reason:reasons.join(" · ")};
+}
+function findMatchingAccessBlock(uid, email, ip){
+  const em=(email||"").trim().toLowerCase();
+  const u=uid||"";
+  const clientIp=(ip||"").trim();
+  return (accessBlocks||[]).find(b=>{
+    if(!b || b.active===false) return false;
+    if(b.blockAccount!==false && ((u && b.uid && b.uid===u) || (em && b.email && b.email.toLowerCase()===em))) return true;
+    if(b.blockIp && clientIp && b.ip && b.ip===clientIp){
+      if(me && b.createdByUid===me.uid && ["admin","sec_admin"].includes(myRole())) return false;
+      return true;
+    }
+    return false;
+  });
+}
+function checkActiveAccessBlock(){
+  if(!me || DEMO) return false;
+  const blk=findMatchingAccessBlock(me.uid, me.email, window._unhClientIp||"");
+  if(!blk) return false;
+  try{
+    unsubs.forEach(f=>f()); unsubs=[];
+    me.active=false;
+    showGate("🚨 UNDSS Security Lockout — Platform Access Blocked",
+      `Your access to the UN House Abuja VMS platform was suspended by ${blk.createdBy||"UNDSS FSM"}. Reason: ${blk.reason||"Suspicious activity flagged for forensic review."} Contact the Facilities Security Manager (UNDSS) for clearance.`);
+  }catch(e){}
+  return true;
+}
+function seedDemoAccessLogs(){
+  const t=now();
+  return [
+    {id:"ACC-DEMO-1",uid:"demo-fsm",who:"Facilities Security Manager",role:"sec_admin",agency:"UNDSS",email:"fsm@un.org",at:t-12*60000,ip:"197.210.54.118",location:"Abuja, FCT, Nigeria · UN House Compound LAN",countryCode:"NG",device:"Chrome · Windows",tz:"Africa/Lagos",authMethod:"Passwordless Magic Link",suspicious:false,suspicionReason:"",flaggedManual:false,blocked:false},
+    {id:"ACC-DEMO-2",uid:"stf-gate1",who:"Sgt. Musa Bello",role:"gate",agency:"UNDSS",email:"m.bello@un.org",at:t-48*60000,ip:"197.210.54.120",location:"Abuja, FCT, Nigeria · Gate 1 Station Terminal",countryCode:"NG",device:"Edge · Windows",tz:"Africa/Lagos",authMethod:"Passwordless Magic Link",suspicious:false,suspicionReason:"",flaggedManual:false,blocked:false},
+    {id:"ACC-DEMO-3",uid:"stf-who1",who:"Dr. K. Ibrahim",role:"host",agency:"WHO",email:"ibrahimk@who.int",at:t-115*60000,ip:"105.112.42.89",location:"Abuja, FCT, Nigeria · UN Agency Wi-Fi",countryCode:"NG",device:"Chrome · macOS",tz:"Africa/Lagos",authMethod:"Passwordless Magic Link",suspicious:false,suspicionReason:"",flaggedManual:false,blocked:false},
+    {id:"ACC-DEMO-4",uid:"stf-ext1",who:"Unverified Probe Session",role:"host",agency:"UNDP",email:"a.okoro-temp@undp.org",at:t-190*60000,ip:"185.220.101.44",location:"Frankfurt, Hesse, Germany · External Proxy ISP",countryCode:"DE",device:"Firefox · Linux",tz:"Europe/Berlin",authMethod:"Magic Link Replay Check",suspicious:true,suspicionReason:"Non-Nigeria geo-IP (DE) · Unrecognized External Proxy",flaggedManual:false,blocked:false}
+  ];
+}
+async function recordPlatformAccess(){
+  if(!me) return;
+  const sessionKey=`${me.uid}:${DEMO?"demo":"live"}`;
+  if(window._unhAccessLoggedKey===sessionKey) return;
+  window._unhAccessLoggedKey=sessionKey;
+  const geo=await resolveGeoTelemetry();
+  if(checkActiveAccessBlock()) return;
+  const dev=detectDeviceInfo();
+  const ts=now();
+  const susp=evaluateAccessSuspicion(ts,geo);
+  const blk=findMatchingAccessBlock(me.uid, me.email, geo.ip);
+  const rec={
+    id:"ACC-"+ts.toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase(),
+    uid:me.uid,
+    who:me.name||me.email||"Staff",
+    role:me.role||"pending",
+    agency:me.agency||getStaffAgency(me.name,me.role,me.email),
+    email:(me.email||"").toLowerCase(),
+    at:ts,
+    ip:geo.ip||"Unavailable",
+    location:geo.location||geo.tz||"Unknown Location",
+    countryCode:geo.countryCode||"",
+    device:dev.summary,
+    tz:dev.tz,
+    authMethod:DEMO?"Demo Session":"Passwordless Magic Link",
+    suspicious:Boolean(susp.suspicious||blk),
+    suspicionReason:blk?`Matched active UNDSS block (${blk.reason||"Blocked"})`:susp.reason,
+    flaggedManual:false,
+    blocked:!!blk,
+    blockedReason:blk?(blk.reason||""):"",
+    blockedBy:blk?(blk.createdBy||""):"",
+    blockedAt:blk?(blk.at||ts):0
+  };
+  accessLogs=[rec,...(accessLogs||[]).filter(x=>x.id!==rec.id)].slice(0,250);
+  if(DEMO){ saveDemo(); if(view==="forensic") render(); return; }
+  if(db&&!db.demo){
+    try{ await db.collection("accessLogs").doc(rec.id).set(rec); }catch(e){ console.warn("Access log write:",e.code||e.message); }
+  }
+  if(view==="forensic") render();
+}
+function isRecordBlocked(r){
+  if(!r) return false;
+  if(r.blocked) return true;
+  return !!findMatchingAccessBlock(r.uid, r.email, r.ip);
+}
+async function applyPlatformBlock({uid="",email="",ip="",who="",reason="",blockAccount=true,blockIp=true,logId=""}){
+  const em=(email||"").trim().toLowerCase();
+  const cleanIp=(ip||"").trim();
+  if(me && ((uid && uid===me.uid) || (em && em===(me.email||"").toLowerCase()))){
+    toast("You cannot block your own currently signed-in account.");
+    return false;
+  }
+  const blkId="BLK-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,5).toUpperCase();
+  const blk={
+    id:blkId,
+    uid:uid||"",
+    email:em,
+    ip:(cleanIp && cleanIp!=="Unavailable")?cleanIp:"",
+    who:who||em||cleanIp,
+    blockAccount:!!blockAccount,
+    blockIp:!!(blockIp && cleanIp && cleanIp!=="Unavailable"),
+    reason:reason||"Suspicious activity flagged by UNDSS FSM",
+    active:true,
+    at:now(),
+    createdBy:op(),
+    createdByUid:myUid()
+  };
+  accessBlocks=[blk,...(accessBlocks||[])];
+  const logPatch={
+    blocked:true,
+    suspicious:true,
+    blockedReason:blk.reason,
+    blockedBy:blk.createdBy,
+    blockedAt:blk.at,
+    blockId:blkId
+  };
+  accessLogs=(accessLogs||[]).map(x=>{
+    const hit=(logId && x.id===logId) || (blk.blockAccount && ((uid && x.uid===uid) || (em && (x.email||"").toLowerCase()===em))) || (blk.blockIp && cleanIp && x.ip===cleanIp);
+    return hit?{...x,...logPatch}:x;
+  });
+  if(DEMO){
+    saveDemo();
+    toast(`🚫 Access blocked by UNDSS (${blk.who}).`);
+    render();
+    return true;
+  }
+  try{
+    await db.collection("accessBlocks").doc(blkId).set(blk);
+    for(const x of accessLogs){
+      const hit=(logId && x.id===logId) || (blk.blockAccount && ((uid && x.uid===uid) || (em && (x.email||"").toLowerCase()===em))) || (blk.blockIp && cleanIp && x.ip===cleanIp);
+      if(hit){ try{ await db.collection("accessLogs").doc(x.id).update(logPatch); }catch(e){} }
+    }
+    if(blk.blockAccount && uid && ["admin","sec_admin"].includes(myRole())){
+      try{ await db.collection("staff").doc(uid).update({active:false}); }catch(e){}
+    }
+    toast(`🚫 UNDSS Block Active: ${blk.who} cannot access the platform.`);
+    render();
+    return true;
+  }catch(e){
+    toast("Could not save block: "+(e.message||e.code));
+    return false;
+  }
+}
+function blockPlatformAccess(logId){
+  const r=(accessLogs||[]).find(x=>x.id===logId);
+  if(!r) return;
+  const hasIp=!!(r.ip && r.ip!=="Unavailable");
+  modal(`<h2>🚫 UNDSS Forensic Block · Suspicious Access</h2>
+    <p class="small">Immediately terminate and block platform access if this login looks suspicious or unauthorized.</p>
+    <div style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:12.5px;display:grid;gap:4px">
+      <div><b>Who:</b> ${esc(r.who)} (${esc(ROLES[r.role]||r.role)} · ${esc(r.agency||"—")})</div>
+      <div><b>Email:</b> <span class="mono">${esc(r.email||"—")}</span></div>
+      <div><b>IP Address:</b> <span class="mono">${esc(r.ip||"—")}</span></div>
+      <div><b>Location:</b> ${esc(r.location||"—")}</div>
+      <div><b>Time:</b> <span class="mono">${esc(formatForensicTime(r.at))}</span></div>
+    </div>
+    <div class="f">
+      <label for="m_blk_scope">Block Scope</label>
+      <select id="m_blk_scope">
+        ${hasIp?`<option value="both">Block Staff Account / Email AND IP (${esc(r.ip)})</option>`:""}
+        <option value="account">Block Staff Account &amp; Email Only (safe for shared office Wi-Fi)</option>
+        ${hasIp?`<option value="ip">Block IP Address Only (${esc(r.ip)})</option>`:""}
+      </select>
+    </div>
+    <div class="f">
+      <label for="m_blk_preset">Suspected Threat / Preset Reason</label>
+      <select id="m_blk_preset">
+        <option value="">Custom reason below…</option>
+        <option value="Suspicious login from unrecognized external IP / location">Suspicious login from unrecognized external IP / location</option>
+        <option value="Abnormal off-hours access attempt requiring FSM verification">Abnormal off-hours access attempt requiring FSM verification</option>
+        <option value="Suspected compromised credentials or unauthorized device">Suspected compromised credentials or unauthorized device</option>
+        <option value="Staff clearance suspended pending UNDSS investigation">Staff clearance suspended pending UNDSS investigation</option>
+      </select>
+    </div>
+    <div class="f">
+      <label for="m_blk_reason">Forensic Reason *</label>
+      <input id="m_blk_reason" placeholder="e.g. Unrecognized foreign IP at 02:14 WAT" value="${esc(r.suspicionReason||"Suspicious activity flagged by UNDSS FSM")}">
+    </div>
+    <div id="m_err" class="small" style="color:var(--bad)"></div>`,
+    async ()=>{
+      const reason=$("#m_blk_reason").value.trim();
+      if(!reason){ $("#m_err").textContent="Enter a forensic reason before blocking."; return false; }
+      const sc=$("#m_blk_scope").value;
+      await applyPlatformBlock({
+        uid:r.uid, email:r.email, ip:r.ip, who:r.who, reason,
+        blockAccount:sc==="both"||sc==="account",
+        blockIp:sc==="both"||sc==="ip",
+        logId:r.id
+      });
+    }
+  );
+  const pr=$("#m_blk_preset");
+  if(pr) pr.onchange=()=>{ if(pr.value) $("#m_blk_reason").value=pr.value; };
+}
+function manualBlockAccessModal(){
+  modal(`<h2>🛡️ UNDSS Proactive Access Block (Email / IP)</h2>
+    <p class="small">Block a suspicious email address or IP address before or after login attempts.</p>
+    <div class="f"><label for="m_mblk_email">Email Address (optional if blocking IP)</label><input id="m_mblk_email" type="email" placeholder="e.g. suspicious.user@undp.org"></div>
+    <div class="f"><label for="m_mblk_ip">IP Address (optional if blocking Email)</label><input id="m_mblk_ip" class="mono" placeholder="e.g. 185.220.101.44"></div>
+    <div class="f"><label for="m_mblk_reason">Security Reason *</label><input id="m_mblk_reason" placeholder="e.g. Flagged by UNDSS cyber alert" value="Flagged suspicious access by UNDSS FSM"></div>
+    <div id="m_err" class="small" style="color:var(--bad)"></div>`,
+    async ()=>{
+      const email=$("#m_mblk_email").value.trim().toLowerCase();
+      const ip=$("#m_mblk_ip").value.trim();
+      const reason=$("#m_mblk_reason").value.trim();
+      if(!email && !ip){ $("#m_err").textContent="Provide an email address or an IP address to block."; return false; }
+      if(!reason){ $("#m_err").textContent="Provide a security reason."; return false; }
+      const st=(staffList||[]).find(s=>s.email && s.email.toLowerCase()===email);
+      await applyPlatformBlock({
+        uid:st?.uid||"", email, ip, who:st?.name||email||ip, reason,
+        blockAccount:!!email, blockIp:!!ip
+      });
+    }
+  );
+}
+async function unblockPlatformAccess(logId){
+  const r=(accessLogs||[]).find(x=>x.id===logId);
+  if(!r) return;
+  if(!confirm(`Restore platform access for ${r.who} (${r.email||r.ip})?\n\nThis lifts the active UNDSS forensic block.`)) return;
+  const em=(r.email||"").toLowerCase();
+  const matchedBlocks=(accessBlocks||[]).filter(b=>b.active!==false && (
+    (r.blockId && b.id===r.blockId) ||
+    (r.uid && b.uid===r.uid) ||
+    (em && b.email && b.email.toLowerCase()===em) ||
+    (r.ip && b.ip && b.ip===r.ip)
+  ));
+  matchedBlocks.forEach(b=>{ b.active=false; b.unblockedAt=now(); b.unblockedBy=op(); });
+  const unPatch={blocked:false,blockedReason:"",unblockedAt:now(),unblockedBy:op()};
+  accessLogs=(accessLogs||[]).map(x=>{
+    const same=(x.id===logId)||(r.uid&&x.uid===r.uid)||(em&&(x.email||"").toLowerCase()===em)||(r.ip&&x.ip===r.ip);
+    return same?{...x,...unPatch}:x;
+  });
+  if(DEMO){ saveDemo(); toast(`✓ UNDSS block lifted for ${r.who}.`); render(); return; }
+  try{
+    for(const b of matchedBlocks){ try{ await db.collection("accessBlocks").doc(b.id).update({active:false,unblockedAt:now(),unblockedBy:op()}); }catch(e){} }
+    for(const x of accessLogs){
+      const same=(x.id===logId)||(r.uid&&x.uid===r.uid)||(em&&(x.email||"").toLowerCase()===em)||(r.ip&&x.ip===r.ip);
+      if(same){ try{ await db.collection("accessLogs").doc(x.id).update(unPatch); }catch(e){} }
+    }
+    if(r.uid && ["admin","sec_admin"].includes(myRole())){
+      try{ await db.collection("staff").doc(r.uid).update({active:true}); }catch(e){}
+    }
+    toast(`✓ Platform access restored for ${r.who}.`);
+    render();
+  }catch(e){ toast("Could not restore access: "+(e.message||e.code)); }
+}
+async function toggleSuspiciousAccess(logId){
+  const r=(accessLogs||[]).find(x=>x.id===logId);
+  if(!r) return;
+  const next=!r.suspicious;
+  const reason=next?(r.suspicionReason||"Manually flagged for forensic review by "+op()):"";
+  r.suspicious=next; r.flaggedManual=next; r.suspicionReason=reason;
+  if(DEMO){ saveDemo(); render(); return; }
+  if(db&&!db.demo){
+    try{ await db.collection("accessLogs").doc(r.id).update({suspicious:next,flaggedManual:next,suspicionReason:reason}); }catch(e){}
+  }
+  render();
+}
+function exportForensicCsv(){
+  const cols=["Timestamp_ISO","Local_Time","Who","Role","Agency","Email","IP_Address","Location","Device","Auth_Method","Suspicious","Suspicion_Reason","Blocked","Blocked_By","Block_Reason"];
+  const escCsv=x=>'"'+String(x??"").replace(/"/g,'""')+'"';
+  const rows=(accessLogs||[]).map(r=>[
+    r.at?new Date(r.at).toISOString():"",
+    formatForensicTime(r.at),
+    r.who, ROLES[r.role]||r.role, r.agency, r.email, r.ip, r.location, r.device, r.authMethod,
+    r.suspicious?"YES":"NO", r.suspicionReason||"", isRecordBlocked(r)?"BLOCKED":"ACTIVE", r.blockedBy||"", r.blockedReason||""
+  ].map(escCsv).join(","));
+  const csv=[cols.join(","),...rows].join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download=`UN_House_Forensic_Access_Audit_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  toast("📥 Downloaded Forensic Access Audit CSV.");
+}
+
 function startData(){
   // Watch my own staff record so role changes apply at once.
   unsubs.push(db.collection("staff").doc(me.uid).onSnapshot(s=>{const d=s.data();if(!d)return;
@@ -1534,10 +1870,19 @@ function startData(){
     const iq=me.role==="host"?db.collection("invites").where("hostUid","==",me.uid):db.collection("invites");
     unsubs.push(iq.onSnapshot(s=>{invites=s.docs.map(d=>({...d.data(),id:d.id}));if(view==="register")render()},()=>{}));
   }
+  unsubs.push(db.collection("accessBlocks").onSnapshot(s=>{
+    accessBlocks=s.docs.map(d=>({...d.data(),id:d.id}));
+    if(checkActiveAccessBlock()) return;
+    if(view==="forensic") render();
+  },()=>{}));
+  if(["admin","sec_admin","sec_deputy"].includes(me.role)) unsubs.push(db.collection("accessLogs").orderBy("at","desc").limit(250).onSnapshot(s=>{
+    accessLogs=s.docs.map(d=>({...d.data(),id:d.id})); if(view==="forensic") render();
+  },()=>{}));
   if(["admin","sec_admin","sec_deputy","approver"].includes(me.role)) unsubs.push(db.collection("audit").orderBy("at","desc").limit(200).onSnapshot(s=>{
     serverAudit=s.docs.map(d=>({...d.data(),id:d.id})); if(view==="history") render();
   },()=>{}));
   if(["admin","sec_admin","sec_deputy"].includes(me.role)) unsubs.push(db.collection("staff").onSnapshot(s=>{staffList=s.docs.map(d=>({...d.data(),uid:d.id}));if(view==="staff")render()},e=>console.warn("Staff sync:",e.code)));
+  recordPlatformAccess();
   renderSitePicker();
   { const h=location.hash.slice(1); view=h&&canView(h)?h:defaultView(); } render();
   if(new URLSearchParams(location.search).has("wall")) enterWall();
@@ -2009,6 +2354,7 @@ const VIEWS=[
   ["watch","UNDSS Watchlist","Safety & Analytics",'<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>'],
   ["reports","Reports","Safety & Analytics",'<path d="M18 20V10M12 20V4M6 20v-6"/>'],
   ["history","History & audit","Safety & Analytics",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
+  ["forensic","Forensic Access Audit","Safety & Analytics",'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="3"/><path d="M12 14v3"/>'],
   ["assistant","Ops assistant","Safety & Analytics",'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'],
   ["staff","Staff & roles","System",'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'],
   ["settings","Settings","System",'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>']
@@ -2027,10 +2373,11 @@ function renderNav(){
   c.staff=(staffList||[]).filter(s=>s&&s.role==="pending").length;
   c.assets=assetPasses.filter(a=>a.status==="pending"||a.status==="approved").length;
   c.muster=visitors.filter(v=>["in","tagged"].includes(v.status)||(v.type==="vip"&&["arrived","in"].includes(v.status))).length;
+  c.forensic=(accessLogs||[]).filter(r=>r&&r.suspicious&&!isRecordBlocked(r)).length;
   let lastSec="";
   $("#nav").innerHTML=VIEWS.filter(([k])=>canView(k)&&(k!=="staff"||fb||DEMO||["admin","sec_admin","sec_deputy"].includes(myRole()))).map(([k,l,sec,ic])=>{
     const hdr=sec!==lastSec?(lastSec=sec,`<div class="nav-sec">${esc(sec)}</div>`):"";
-    const hot=(c[k]&&["staff","clearance"].includes(k))?" hot":"";
+    const hot=(c[k]&&["staff","clearance","forensic"].includes(k))?" hot":"";
     return `${hdr}<button class="${view===k?"on":""}" data-v="${k}"><span class="nl"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${l}</span></span>${c[k]?`<span class="cnt${hot}">${c[k]}</span>`:""}</button>`;
   }).join("");
   $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{goView(b.dataset.v)});
@@ -6272,7 +6619,7 @@ function drawTour(){
 }
 const DEMO_KEY="unhDemoState_v18";
 function saveDemo(){ if(!DEMO) return; clearTimeout(saveDemo.t); saveDemo.t=setTimeout(()=>{
-  try{ sessionStorage.setItem(DEMO_KEY,JSON.stringify({at:now(),visitors:allVisitors||visitors,watchlist,deliveries,handovers,events,assetPasses,dobs,parkings,rollcalls,passes,invites,staff:staffList,features,tourStep,view,role:me&&me.role,tourHidden:!!($("#tour")&&$("#tour").hidden)})); }catch(e){}
+  try{ sessionStorage.setItem(DEMO_KEY,JSON.stringify({at:now(),visitors:allVisitors||visitors,watchlist,deliveries,handovers,events,assetPasses,dobs,parkings,rollcalls,passes,invites,staff:staffList,features,accessLogs,accessBlocks,tourStep,view,role:me&&me.role,tourHidden:!!($("#tour")&&$("#tour").hidden)})); }catch(e){}
 },150); }
 function loadDemo(){ try{ const d=JSON.parse(sessionStorage.getItem(DEMO_KEY)||"null"); if(d&&d.visitors&&now()-d.at<12*3600e3){ if(d.staff) staffList=d.staff; if(d.features) features=d.features; return d; } return null; }catch(e){ return null; } }
 function loadDemoGuests(){
@@ -6438,9 +6785,11 @@ function startDemo(){
   const saved=loadDemo(), d=saved||demoData(); allVisitors=d.visitors; visitors=allVisitors; watchlist=d.watchlist||[]; deliveries=d.deliveries||[]; handovers=d.handovers||[];
   events=d.events||(demoData().events||[]); assetPasses=d.assetPasses||d.assets||(demoData().assets||[]); dobs=d.dobs||(demoData().dobs||[]); parkings=d.parkings||(demoData().parkings||[]);
   staffList=d.staff||(demoData().staff||[]);
+  accessLogs=d.accessLogs||seedDemoAccessLogs(); accessBlocks=d.accessBlocks||[];
   if(d.features) features=d.features;
   const demoRoles=["sec_admin","gate","docs","reception","vip"];
   if(saved){ rollcalls=saved.rollcalls||[]; passes=saved.passes||[]; invites=saved.invites||[]; tourStep=Math.min(saved.tourStep||0,TOUR.length-1); if(saved.role&&demoRoles.includes(saved.role)){me.role=saved.role;me.name=ROLES[saved.role].replace(/ \(.+\)/,"")+" (demo)";me.agency=getStaffAgency(me.name, me.role, me.email);} }
+  recordPlatformAccess();
   loadDemoGuests();
   loadDemoInvites();
   $("#demoSel").style.display="none";
@@ -6789,6 +7138,9 @@ V.clearance=()=>{
 
   const gov = getUndssGov();
   const viewMode = window._clrViewMode === "cards" ? "cards" : "line";
+  const forensicBtn = ["admin","sec_admin","sec_deputy"].includes(myRole())
+    ? `<button type="button" class="btn" data-go-forensic="1" style="font-size:12px;padding:6px 11px;border-color:#cbd5e1;color:#0f172a;font-weight:700">🔍 Forensic Access Audit${((accessLogs||[]).some(r=>r.suspicious&&!isRecordBlocked(r)))?` <span class="cnt hot" style="margin-left:4px">${(accessLogs||[]).filter(r=>r.suspicious&&!isRecordBlocked(r)).length}</span>`:""}</button>`
+    : "";
 
   return head("UNDSS Security Clearance Desk","Real-time pre-arrival screening and Facilities Security Manager (FSM) access authorization.")+
   
@@ -6802,6 +7154,7 @@ V.clearance=()=>{
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         ${batchBar ? batchBar : ""}
+        ${forensicBtn}
         <div class="clr-vsw" role="group" aria-label="Pending requests layout">
           <button type="button" class="clr-vbtn${viewMode==="line"?" on":""}" data-clr-view="line">☰ Line by Line</button>
           <button type="button" class="clr-vbtn${viewMode==="cards"?" on":""}" data-clr-view="cards">⊞ Cards</button>
@@ -6977,7 +7330,7 @@ V.clearance=()=>{
       return alertBanner + `<div class="clr-grid">${cardHtml}</div>`;
     })()}
 
-  </div>` : `<div class="note" style="margin-bottom:14px;display:flex;align-items:center;gap:8px;background:#f0fdf4;border-color:#bbf7d0;color:#166534"><span>✓ <b>No pending clearance requests.</b> All visitor invitations have been decided and dispatched to Station 1.</span></div>`);
+  </div>` : `<div class="note" style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#f0fdf4;border-color:#bbf7d0;color:#166534"><span>✓ <b>No pending clearance requests.</b> All visitor invitations have been decided and dispatched to Station 1.</span>${forensicBtn}</div>`);
 };
 
 V.gate=()=>{
@@ -8561,11 +8914,111 @@ V.history=()=>{
   const wk=now()-7*864e5, mo=now()-30*864e5;
   const cnt=t=>visitors.filter(v=>(v.arrivedAt||0)>=t).length;
   return head("History & audit","Searchable visitor history and a record of every registration, decision, check-in and check-out.")+
+  (canView("forensic")?`<div class="panel" style="border-left:4px solid #0284c7;background:linear-gradient(90deg,#f0f9ff,#fff);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px"><div><b style="color:#0369a1">🔍 UNDSS Forensic Platform Access Audit</b><div class="small" style="margin-top:2px">Inspect every staff platform login (who, timestamp, location, email &amp; IP) and block suspicious access immediately.</div></div><button type="button" class="btn pri" data-go-forensic="1">Open Forensic Access Audit</button></div>`:"")+
   `<div class="kpis"><div class="kpi"><div class="n">${cnt(today0())}</div><div class="l">Arrivals today</div></div><div class="kpi"><div class="n">${cnt(wk)}</div><div class="l">Last 7 days</div></div><div class="kpi"><div class="n">${cnt(mo)}</div><div class="l">Last 30 days</div></div><div class="kpi"><div class="n">${visitors.length}</div><div class="l">Total records</div></div></div>
   <div class="panel">${searchBox()}<div style="margin-top:12px">${table(list,v=>B(v.id,"detail","Details"),"No records match.")}</div>
   <div class="acts" style="margin-top:10px"><button class="btn" id="copyCsv">Copy report as CSV</button></div></div>
   ${fb&&["admin","approver"].includes(myRole())?`<div class="panel"><h2>Server audit trail</h2><p class="small">Written by the server for every change. Staff cannot edit or delete these entries.</p>${serverAudit.length?`<div class="tw"><table><thead><tr><th>Time</th><th>Visitor</th><th>Change</th><th>By (verified)</th></tr></thead><tbody>${serverAudit.map(a=>`<tr><td class="mono">${a.at&&a.at.toMillis?fmtD(a.at.toMillis()):"…"}</td><td>${esc(a.visitorName)} <span class="ref">${esc(a.ref)}</span></td><td>${esc(a.action)}${a.statusFrom!==a.statusTo?`: ${esc(STATUS[a.statusFrom]||a.statusFrom||"new")} → ${esc(STATUS[a.statusTo]||a.statusTo||"removed")}`:""}<div class="small">${esc(Object.keys(a.changes||{}).join(", "))}</div>${a.clientNoteMatchesActor===false?'<span class="pill p-rejected">Log entry did not match the signed-in user</span>':""}</td><td>${a.actor?esc(a.actor.name)+'<div class="small">'+esc(ROLES[a.actor.role]||a.actor.role)+" · "+esc(a.actor.email)+"</div>":esc(a.actorType)}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No server entries yet. They appear here once the audit function is switched on.</div>`}</div>`:""}
   <div class="panel"><h2>Activity log</h2><div class="tw"><table><thead><tr><th>Time</th><th>Action</th><th>Visitor</th><th>By</th><th>Station</th></tr></thead><tbody>${ev.map(e=>`<tr><td class="mono">${fmtD(e.t)}</td><td>${esc(e.a)}</td><td>${esc(e.name)} <span class="ref">${esc(e.ref)}</span></td><td>${esc(e.by)}</td><td class="small">${esc(e.st)}</td></tr>`).join("")}</tbody></table></div></div>`;
+};
+
+V.forensic=()=>{
+  const q=(window._forensicQ||"").trim().toLowerCase();
+  const filt=window._forensicFilter||"all";
+  const all=[...(accessLogs||[])].sort((a,b)=>(b.at||0)-(a.at||0));
+  const todaySessions=new Set(all.filter(r=>(r.at||0)>=today0()).map(r=>r.email||r.uid||r.id)).size;
+  const suspCount=all.filter(r=>r.suspicious && !isRecordBlocked(r)).length;
+  const activeBlkList=(accessBlocks||[]).filter(b=>b && b.active!==false);
+  const blockedCount=Math.max(all.filter(r=>isRecordBlocked(r)).length, activeBlkList.length);
+  const filtered=all.filter(r=>{
+    if(filt==="suspicious" && !r.suspicious) return false;
+    if(filt==="blocked" && !isRecordBlocked(r)) return false;
+    if(!q) return true;
+    return [r.who, r.email, r.ip, r.location, r.agency, ROLES[r.role]||r.role, r.device, r.suspicionReason, r.blockedReason]
+      .some(x=>String(x||"").toLowerCase().includes(q));
+  });
+  return head("UNDSS Forensic Platform Access Audit","Tamper-evident record of platform logins (who, timestamp, location, email & IP) with immediate UNDSS access blocking.")+
+  `<div class="kpis">
+    <div class="kpi"><div class="n">${all.length}</div><div class="l">Total Access Events</div></div>
+    <div class="kpi"><div class="n">${todaySessions}</div><div class="l">Active Sessions Today</div></div>
+    <div class="kpi warn"><div class="n" style="color:${suspCount?'#d97706':'inherit'}">${suspCount}</div><div class="l">⚠️ Flagged Suspicious</div></div>
+    <div class="kpi bad"><div class="n" style="color:${blockedCount?'#dc2626':'inherit'}">${blockedCount}</div><div class="l">🚫 Active UNDSS Blocks</div></div>
+  </div>
+  ${activeBlkList.length?`<div class="panel" style="border-left:4px solid #dc2626;background:#fef2f2;padding:12px 16px;margin-bottom:14px">
+    <div style="font-size:13px;font-weight:800;color:#991b1b;margin-bottom:6px">🚫 Active UNDSS Forensic Access Blocks (${activeBlkList.length})</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">${activeBlkList.map(b=>`<span class="pill" style="background:#fff;border:1px solid #fca5a5;color:#7f1d1d;font-size:11.5px;padding:4px 10px;display:inline-flex;align-items:center;gap:8px">
+      <span><b>${esc(b.who||b.email||b.ip)}</b>${b.email?` · <span class="mono">${esc(b.email)}</span>`:""}${b.ip?` · IP <span class="mono">${esc(b.ip)}</span>`:""} (${esc(b.reason||"Blocked")})</span>
+      <button type="button" class="btn" data-forensic-blk-lift="${esc(b.id)}" style="padding:2px 8px;font-size:11px;min-height:auto;height:auto">Restore</button>
+    </span>`).join("")}</div>
+  </div>`:""}
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1;min-width:260px">
+        <div class="search" style="margin:0;flex:1;min-width:220px"><div class="search-in"><input id="forensic_q" value="${esc(window._forensicQ||"")}" placeholder="Search name, email, IP address, location, or agency…"></div></div>
+        <div style="display:inline-flex;background:#f1f5f9;padding:3px;border-radius:8px;gap:2px">
+          <button type="button" class="btn" data-forensic-filter="all" style="padding:5px 10px;font-size:12px;border:0;${filt==="all"?"background:#fff;color:#0369a1;box-shadow:0 1px 2px rgba(0,0,0,.1)":"background:transparent;color:#475569"}">All (${all.length})</button>
+          <button type="button" class="btn" data-forensic-filter="suspicious" style="padding:5px 10px;font-size:12px;border:0;${filt==="suspicious"?"background:#fff;color:#b45309;box-shadow:0 1px 2px rgba(0,0,0,.1)":"background:transparent;color:#475569"}">⚠️ Suspicious (${all.filter(r=>r.suspicious).length})</button>
+          <button type="button" class="btn" data-forensic-filter="blocked" style="padding:5px 10px;font-size:12px;border:0;${filt==="blocked"?"background:#fff;color:#dc2626;box-shadow:0 1px 2px rgba(0,0,0,.1)":"background:transparent;color:#475569"}">🚫 Blocked (${all.filter(r=>isRecordBlocked(r)).length})</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn bad" id="btn_forensic_mblock">🛡️ Block Email / IP Manually</button>
+        <button type="button" class="btn" id="btn_forensic_csv">📥 Export Forensic Audit CSV</button>
+      </div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th>Who (Staff, Role &amp; Agency)</th>
+            <th>Email Address</th>
+            <th>What Time (Date &amp; Time)</th>
+            <th>Location (Geo &amp; Network)</th>
+            <th>IP Address &amp; Device</th>
+            <th style="text-align:right">Security Status &amp; UNDSS Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${filtered.length?filtered.map(r=>{
+            const blk=isRecordBlocked(r);
+            const rowBg=blk?"background:#fef2f2":(r.suspicious?"background:#fffbeb":"");
+            const isSelf=!!(me && ((r.uid&&r.uid===me.uid) || (r.email&&me.email&&r.email.toLowerCase()===me.email.toLowerCase())));
+            return `<tr style="${rowBg}">
+              <td>
+                <div style="font-weight:800;color:#082244">${esc(r.who||"Unknown")}${isSelf?` <span class="pill" style="background:#e0f2fe;color:#0369a1;font-size:10px;padding:1px 6px">Current Session</span>`:""}</div>
+                <div class="small" style="color:#475569">${esc(ROLES[r.role]||r.role||"—")} · <b>${esc(r.agency||"UN")}</b></div>
+              </td>
+              <td class="mono" style="font-size:12px">${esc(r.email||"—")}</td>
+              <td class="mono" style="font-size:12px;white-space:nowrap">${esc(formatForensicTime(r.at))}<div class="small" style="font-family:inherit;color:#64748b">${esc(r.tz||"WAT")}</div></td>
+              <td>
+                <div style="font-weight:600;color:#0f172a">📍 ${esc(r.location||"—")}</div>
+                <div class="small" style="color:#64748b">${esc(r.authMethod||"Magic Link")}</div>
+              </td>
+              <td>
+                <div class="mono" style="font-weight:700;color:#0369a1">${esc(r.ip||"Unavailable")}</div>
+                <div class="small" style="color:#64748b">${esc(r.device||"Browser")}</div>
+              </td>
+              <td style="text-align:right">
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
+                  ${blk
+                    ? `<span class="pill p-rejected" title="${esc(r.blockedReason||"Blocked by UNDSS")}">🚫 BLOCKED · ${esc(r.blockedReason||"Suspended")}</span>`
+                    : (r.suspicious
+                        ? `<span class="pill p-pending" style="background:#fef3c7;color:#92400e;border-color:#fde68a" title="${esc(r.suspicionReason||"Flagged")}">⚠️ Suspicious · ${esc(r.suspicionReason||"Flagged")}</span>`
+                        : `<span class="pill p-in">✓ Verified Session</span>`)}
+                  <div style="display:inline-flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">
+                    ${isSelf?"":(blk
+                      ? `<button type="button" class="btn" data-forensic-unblock="${esc(r.id)}" style="padding:4px 9px;font-size:11.5px">✓ Unblock</button>`
+                      : `<button type="button" class="btn bad" data-forensic-block="${esc(r.id)}" style="padding:4px 9px;font-size:11.5px;font-weight:700">🚫 Block Access</button>`)}
+                    <button type="button" class="btn" data-forensic-flag="${esc(r.id)}" style="padding:4px 8px;font-size:11.5px">${r.suspicious?"Unflag":"⚠️ Flag"}</button>
+                  </div>
+                </div>
+              </td>
+            </tr>`;
+          }).join(""):`<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">No access records match the current filter.</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
 };
 const aiReady=()=>sample||(fb&&features.ai);
 V.assistant=()=>head("Operations assistant","Ask about recent and current visitors in plain English. Every question is recorded in the audit trail.")+
@@ -10342,6 +10795,46 @@ function wire(){
   document.querySelectorAll("[data-clr-view]").forEach(b=>b.onclick=()=>{
     window._clrViewMode=b.dataset.clrView==="cards"?"cards":"line";
     render();
+  });
+  document.querySelectorAll("[data-go-forensic]").forEach(b=>b.onclick=()=>goView("forensic"));
+  const fQ=$("#forensic_q");
+  if(fQ) fQ.oninput=()=>{
+    window._forensicQ=fQ.value;
+    const pos=fQ.selectionStart;
+    render();
+    const nq=$("#forensic_q");
+    if(nq){ nq.focus(); try{ nq.setSelectionRange(pos,pos); }catch(_){} }
+  };
+  document.querySelectorAll("[data-forensic-filter]").forEach(b=>b.onclick=()=>{
+    window._forensicFilter=b.dataset.forensicFilter||"all";
+    render();
+  });
+  const btnMBlk=$("#btn_forensic_mblock"); if(btnMBlk) btnMBlk.onclick=manualBlockAccessModal;
+  const btnFCsv=$("#btn_forensic_csv"); if(btnFCsv) btnFCsv.onclick=exportForensicCsv;
+  document.querySelectorAll("[data-forensic-block]").forEach(b=>b.onclick=()=>blockPlatformAccess(b.dataset.forensicBlock));
+  document.querySelectorAll("[data-forensic-unblock]").forEach(b=>b.onclick=()=>unblockPlatformAccess(b.dataset.forensicUnblock));
+  document.querySelectorAll("[data-forensic-flag]").forEach(b=>b.onclick=()=>toggleSuspiciousAccess(b.dataset.forensicFlag));
+  document.querySelectorAll("[data-forensic-blk-lift]").forEach(b=>b.onclick=async()=>{
+    const blk=(accessBlocks||[]).find(x=>x.id===b.dataset.forensicBlkLift);
+    if(!blk) return;
+    if(!confirm(`Restore platform access for ${blk.who||blk.email||blk.ip}?`)) return;
+    blk.active=false; blk.unblockedAt=now(); blk.unblockedBy=op();
+    const em=(blk.email||"").toLowerCase();
+    accessLogs=(accessLogs||[]).map(x=>{
+      const same=(x.blockId===blk.id)||(blk.uid&&x.uid===blk.uid)||(em&&(x.email||"").toLowerCase()===em)||(blk.ip&&x.ip===blk.ip);
+      return same?{...x,blocked:false,blockedReason:"",unblockedAt:now(),unblockedBy:op()}:x;
+    });
+    if(DEMO){ saveDemo(); toast("✓ UNDSS block lifted."); render(); return; }
+    try{
+      await db.collection("accessBlocks").doc(blk.id).update({active:false,unblockedAt:now(),unblockedBy:op()});
+      for(const x of accessLogs){
+        const same=(x.blockId===blk.id)||(blk.uid&&x.uid===blk.uid)||(em&&(x.email||"").toLowerCase()===em)||(blk.ip&&x.ip===blk.ip);
+        if(same){ try{ await db.collection("accessLogs").doc(x.id).update({blocked:false,blockedReason:"",unblockedAt:now(),unblockedBy:op()}); }catch(e){} }
+      }
+      if(blk.uid && ["admin","sec_admin"].includes(myRole())){ try{ await db.collection("staff").doc(blk.uid).update({active:true}); }catch(e){} }
+      toast(`✓ UNDSS block lifted for ${blk.who||blk.email||blk.ip}.`);
+      render();
+    }catch(e){ toast("Could not restore access: "+(e.message||e.code)); }
   });
   document.querySelectorAll("[data-confirm-host]").forEach(b=>b.onclick=()=>{
     const v=visitors.find(x=>x.id===b.dataset.confirmHost);

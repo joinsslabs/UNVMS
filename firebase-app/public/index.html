@@ -154,11 +154,23 @@ section{padding:92px 0}
 .plc-input-wrap input{width:100%;height:42px;padding:0 12px 0 36px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-size:13px;font-family:inherit;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
 .plc-input-wrap input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(11,107,203,.12)}
 .plc-btn{margin-top:12px;width:100%;height:44px;border-radius:11px;justify-content:center;font-size:13.5px;font-weight:700}
-.mapcard{border-radius:22px;overflow:hidden;position:relative;color:#fff;display:flex;flex-direction:column;background:linear-gradient(165deg,#04132c 0%,#0a3270 100%);border:1px solid var(--line)}
+.mapcard{border-radius:22px;overflow:hidden;position:relative;color:#fff;display:flex;flex-direction:column;background:radial-gradient(85% 90% at 95% 100%,rgba(56,189,248,.22),transparent 65%),linear-gradient(165deg,#04132c 0%,#082552 55%,#0a3270 100%);border:1px solid var(--line);box-shadow:0 16px 36px -20px rgba(4,19,44,.45)}
 .mapcard img{width:100%;height:auto;display:block;object-fit:contain;border-bottom:1px solid rgba(255,255,255,.12)}
-.mapcard .in{position:relative;z-index:1;padding:26px;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.mapcard h3{margin:0 0 6px;font-size:22px}
-.mapcard p{margin:0 0 16px;color:#cbd5e1;font-size:14px}
+.mapcard .in{position:relative;z-index:1;padding:22px 24px 24px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.mc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mc-kicker{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7dd3fc;background:rgba(56,189,248,.12);border:1px solid rgba(125,211,252,.25);padding:4px 10px;border-radius:999px}
+.mc-kicker i{width:7px;height:7px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.22)}
+.mc-coords{font-size:11px;font-weight:700;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.mapcard h3{margin:8px 0 4px;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.mapcard p{margin:0;color:#cbd5e1;font-size:13.5px;line-height:1.5}
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.mc-grid{grid-template-columns:1fr}}
+.mc-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);border-radius:12px;padding:10px 12px}
+.mc-item small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7dd3fc;margin-bottom:3px}
+.mc-item b{display:block;font-size:12.5px;font-weight:700;color:#f8fafc;line-height:1.35}
+.mc-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:4px;border-top:1px solid rgba(255,255,255,.1)}
+.mc-foot .pill-pri{background:linear-gradient(135deg,#0ea5e9,#0b6bcb);box-shadow:0 10px 22px -8px rgba(14,165,233,.55)}
+.mc-note{font-size:12px;color:#94a3b8;display:inline-flex;align-items:center;gap:6px}
 
 .secure{background:linear-gradient(165deg,#04132c,#0a3270);color:#fff;position:relative;overflow:hidden}
 .secure .sec-head p{color:#cbd5e1}
@@ -423,10 +435,37 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       <div class="mapcard reveal">
         <img src="un-house-hero.jpg" alt="UN House Abuja" loading="lazy">
         <div class="in">
-          <h3>UN House, Abuja</h3>
-          <p>Plot 617/618 Diplomatic Drive, Central Business District. Enter through Gate 1.</p>
-          <a class="pill pill-ghost pill-sm" href="https://www.google.com/maps/search/?api=1&query=UN+House+Diplomatic+Drive+Abuja" target="_blank" rel="noopener">Get directions
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <div>
+            <div class="mc-top">
+              <span class="mc-kicker"><i></i> Diplomatic Enclave · Abuja FCT</span>
+              <span class="mc-coords">9.0479° N, 7.4728° E</span>
+            </div>
+            <h3>UN House, Abuja</h3>
+            <p>Plot 617/618 Diplomatic Drive, Central Business District. All visitors enter via Gate 1.</p>
+          </div>
+          <div class="mc-grid">
+            <div class="mc-item">
+              <small>Primary Entry Point</small>
+              <b>Gate 1 · Station 1 Screening</b>
+            </div>
+            <div class="mc-item">
+              <small>Visiting Hours</small>
+              <b>Mon – Fri · 08:00 – 17:00</b>
+            </div>
+            <div class="mc-item">
+              <small>Required at Gate</small>
+              <b>QR Pass &amp; Gov. Photo ID</b>
+            </div>
+            <div class="mc-item">
+              <small>Reception Desk</small>
+              <b>UNDSS / Common Services</b>
+            </div>
+          </div>
+          <div class="mc-foot">
+            <a class="pill pill-pri pill-sm" href="https://www.google.com/maps/search/?api=1&query=UN+House+Diplomatic+Drive+Abuja" target="_blank" rel="noopener">Get directions
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <span class="mc-note">📍 Central Business District, Abuja</span>
+          </div>
         </div>
       </div>
     </div>
@@ -479,39 +518,41 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
     </div>
     <div class="marquee-track">
       <div class="marquee-content">
-        <span class="agency-tag"><i class="agency-dot"></i>UNDP</span>
-        <span class="agency-tag"><i class="agency-dot"></i>UNICEF</span>
-        <span class="agency-tag"><i class="agency-dot"></i>WHO</span>
-        <span class="agency-tag"><i class="agency-dot"></i>UNFPA</span>
-        <span class="agency-tag"><i class="agency-dot"></i>UNHCR</span>
-        <span class="agency-tag"><i class="agency-dot"></i>WFP</span>
-        <span class="agency-tag"><i class="agency-dot"></i>UN Women</span>
-        <span class="agency-tag"><i class="agency-dot"></i>OCHA</span>
-        <span class="agency-tag"><i class="agency-dot"></i>UNDSS</span>
-        <span class="agency-tag"><i class="agency-dot"></i>IOM</span>
-        <span class="agency-tag"><i class="agency-dot"></i>Common Services</span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/undp.svg" alt="UNDP"><span class="agency-name">UNDP</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/unicef.svg" alt="UNICEF"><span class="agency-name">UNICEF</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/who.svg" alt="WHO"><span class="agency-name">WHO</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/unfpa.svg" alt="UNFPA"><span class="agency-name">UNFPA</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/unhcr.svg" alt="UNHCR"><span class="agency-name">UNHCR</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/wfp.svg" alt="WFP"><span class="agency-name">WFP</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/unwomen.svg" alt="UN Women"><span class="agency-name">UN Women</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/ocha.svg" alt="OCHA"><span class="agency-name">OCHA</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/undss.svg" alt="UNDSS"><span class="agency-name">UNDSS</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/iom.svg" alt="IOM"><span class="agency-name">IOM</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/un-cs.svg" alt="Common Services"><span class="agency-name">Common Services</span></span>
       </div>
       <div class="marquee-content" aria-hidden="true">
-        <span class="agency-tag"><i class="agency-dot"></i>UNDP</span>
-        <span class="agency-tag"><i class="agency-dot"></i>UNICEF</span>
-        <span class="agency-tag"><i class="agency-dot"></i>WHO</span>
-        <span class="agency-tag"><i class="agency-dot"></i>UNFPA</span>
-        <span class="agency-tag"><i class="agency-dot"></i>UNHCR</span>
-        <span class="agency-tag"><i class="agency-dot"></i>WFP</span>
-        <span class="agency-tag"><i class="agency-dot"></i>UN Women</span>
-        <span class="agency-tag"><i class="agency-dot"></i>OCHA</span>
-        <span class="agency-tag"><i class="agency-dot"></i>UNDSS</span>
-        <span class="agency-tag"><i class="agency-dot"></i>IOM</span>
-        <span class="agency-tag"><i class="agency-dot"></i>Common Services</span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/undp.svg" alt=""><span class="agency-name">UNDP</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/unicef.svg" alt=""><span class="agency-name">UNICEF</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/who.svg" alt=""><span class="agency-name">WHO</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/unfpa.svg" alt=""><span class="agency-name">UNFPA</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/unhcr.svg" alt=""><span class="agency-name">UNHCR</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/wfp.svg" alt=""><span class="agency-name">WFP</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/unwomen.svg" alt=""><span class="agency-name">UN Women</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/ocha.svg" alt=""><span class="agency-name">OCHA</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/undss.svg" alt=""><span class="agency-name">UNDSS</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/iom.svg" alt=""><span class="agency-name">IOM</span></span>
+        <span class="agency-tag"><img class="agency-logo" src="logos/un-cs.svg" alt=""><span class="agency-name">Common Services</span></span>
       </div>
     </div>
   </div>
   <style>
     .marquee-track{display:flex;width:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent)}
-    .marquee-content{display:flex;align-items:center;gap:32px;padding-right:32px;white-space:nowrap;flex-shrink:0;animation:scrollLeft 24s linear infinite}
+    .marquee-content{display:flex;align-items:center;gap:22px;padding-right:22px;white-space:nowrap;flex-shrink:0;animation:scrollLeft 34s linear infinite}
     .marquee-track:hover .marquee-content{animation-play-state:paused}
-    .agency-tag{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:750;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;padding:6px 14px;border-radius:999px}
-    .agency-dot{width:7px;height:7px;border-radius:50%;background:#0284c7}
+    .agency-tag{display:inline-flex;align-items:center;gap:11px;height:50px;background:#ffffff;border:1px solid #e2e8f0;padding:8px 16px;border-radius:14px;box-shadow:0 4px 12px -4px rgba(15,23,42,.06);transition:border-color .2s,transform .2s}
+    .agency-tag:hover{border-color:#bae6fd;transform:translateY(-1px)}
+    .agency-logo{height:28px;width:auto;max-width:96px;object-fit:contain;display:block;flex-shrink:0}
+    .agency-name{font-size:13px;font-weight:800;color:#1e293b;letter-spacing:.01em;border-left:1px solid #e2e8f0;padding-left:11px;line-height:1.1}
     @keyframes scrollLeft{from{transform:translateX(0)}to{transform:translateX(-100%)}}
   </style>
 </section>
