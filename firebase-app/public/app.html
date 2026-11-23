@@ -7536,7 +7536,7 @@ V.register=()=>{
   const totalPending = pendRequests.length;
   const isFsmApprover = ["sec_admin","sec_deputy","admin"].includes(myRole());
 
-  return head("Register visitors","Host-managed visitor registration. Authorized UN staff register visitors directly; clearance authorization flows to the Facilities Security Manager (FSM) for UNDSS screening.", true)+
+  return head("Register visitors","Host-managed visitor registration. Authorized UN staff register visitors directly.<br>Clearance authorization flows to the Facilities Security Manager (FSM) for UNDSS screening.")+
 
   (totalPending > 0 ? `
   <div class="panel" style="border-top:4px solid #0284c7;background:linear-gradient(180deg,#f0f9ff,#ffffff);border-radius:12px;box-shadow:0 3px 12px rgba(2,132,199,.08);margin-bottom:16px">
