@@ -251,18 +251,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
     </div>
     <div class="shot">
       <div class="photo"><img src="un-house-hero.jpg" alt="United Nations House, Abuja" fetchpriority="high"></div>
-      <div class="chip c1">
-        <div class="ic" style="background:#0284c7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
-        <div><b>UNDSS Watchlist</b><span>Clear · Auto-screened</span></div>
-      </div>
-      <div class="chip c2">
-        <div class="ic" style="background:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></svg></div>
-        <div><b>Digital QR Pass</b><span>Active · Station 1 Verified</span></div>
-      </div>
-      <div class="chip c3">
-        <div class="ic" style="background:#d97706"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <div><b>Live Compound Muster</b><span>1-tap evacuation roll</span></div>
-      </div>
     </div>
   </div>
 </section>
@@ -375,32 +363,31 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
         </ul>
         <p style="margin:22px 0 0"><a class="pill pill-pri pill-sm" href="app.html?rules">Read the visitor rules
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:20px">
+
         <!-- Self-Service Live Pass Lookup -->
-        <div class="info reveal" style="padding:22px 24px;border-top:3.5px solid var(--blue)">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-            <div style="width:34px;height:34px;border-radius:10px;background:#e0f2fe;color:var(--blue);display:grid;place-items:center;font-size:18px">🔍</div>
+        <div style="margin-top:24px;padding-top:20px;border-top:1.5px dashed var(--line)">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+            <div style="width:32px;height:32px;border-radius:8px;background:#e0f2fe;color:var(--blue);display:grid;place-items:center;font-size:16px">🔍</div>
             <div>
-              <h3 style="margin:0;font-size:17px">Check your Pass Status</h3>
-              <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted)">Have a visitor reference or digital pass code? Verify your clearance.</p>
+              <h4 style="margin:0;font-size:15px;color:var(--navy)">Check your Pass Status</h4>
+              <p style="margin:2px 0 0;font-size:12px;color:var(--muted)">Have a visitor reference or digital pass code? Verify your clearance.</p>
             </div>
           </div>
-          <form id="passLookupForm" style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap" onsubmit="event.preventDefault();lookupPass();">
-            <input id="lookupInput" type="text" placeholder="e.g. UNH-261123-5B48 or pass code" required style="flex:1;min-width:200px;height:42px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font-size:13.5px;font-family:inherit;outline:none;transition:border-color .15s">
-            <button class="pill pill-pri pill-sm" type="submit" style="height:42px">Check Pass</button>
+          <form id="passLookupForm" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap" onsubmit="event.preventDefault();lookupPass();">
+            <input id="lookupInput" type="text" placeholder="e.g. UNH-261123-5B48 or pass code" required style="flex:1;min-width:180px;height:40px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;font-size:13px;font-family:inherit;outline:none;transition:border-color .15s">
+            <button class="pill pill-pri pill-sm" type="submit" style="height:40px">Check Pass</button>
           </form>
-          <div id="lookupMsg" style="font-size:12.5px;margin-top:8px;display:none"></div>
+          <div id="lookupMsg" style="font-size:12px;margin-top:8px;display:none"></div>
         </div>
+      </div>
 
-        <div class="mapcard reveal" style="flex:1">
-          <img src="un-house-hero.jpg" alt="UN House Abuja" loading="lazy" style="object-position:30% 60%">
-          <div class="in">
-            <h3>UN House, Abuja</h3>
-            <p>Plot 617/618 Diplomatic Drive, Central Business District. Enter through Gate 1.</p>
-            <a class="pill pill-ghost pill-sm" href="https://www.google.com/maps/search/?api=1&query=UN+House+Diplomatic+Drive+Abuja" target="_blank" rel="noopener">Get directions
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
+      <div class="mapcard reveal">
+        <img src="un-house-hero.jpg" alt="UN House Abuja" loading="lazy" style="object-position:30% 60%">
+        <div class="in">
+          <h3>UN House, Abuja</h3>
+          <p>Plot 617/618 Diplomatic Drive, Central Business District. Enter through Gate 1.</p>
+          <a class="pill pill-ghost pill-sm" href="https://www.google.com/maps/search/?api=1&query=UN+House+Diplomatic+Drive+Abuja" target="_blank" rel="noopener">Get directions
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </div>
@@ -445,11 +432,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
   </div>
 </section>
 
-<!-- Resident UN Agencies Ribbon -->
+<!-- Resident UN Agencies & Entities in Nigeria Ribbon -->
 <section style="padding:48px 0;background:#ffffff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap" style="text-align:center">
-    <div style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:20px">Resident United Nations Agencies &amp; Entities · UN House Abuja</div>
-    <div style="display:flex;justify-content:center;align-items:center;gap:20px 32px;flex-wrap:wrap;color:#334155;font-weight:750;font-size:13.5px">
+    <div style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:20px">United Nations Country Team (UNCT) &amp; Resident Entities in Nigeria</div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:14px 24px;flex-wrap:wrap;color:#334155;font-weight:750;font-size:13px">
       <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#0284c7"></i>UNDP</span>
       <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#0284c7"></i>UNICEF</span>
       <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#0284c7"></i>WHO</span>
@@ -460,6 +447,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#0284c7"></i>OCHA</span>
       <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#0284c7"></i>UNDSS</span>
       <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#0284c7"></i>IOM</span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#0284c7"></i>FAO</span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#0284c7"></i>UNODC</span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#0284c7"></i>UNESCO</span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#0284c7"></i>UNAIDS</span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#0284c7"></i>ILO</span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#0284c7"></i>UNIDO</span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#0284c7"></i>UN-Habitat</span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#0284c7"></i>IFAD</span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#0284c7"></i>OHCHR</span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#0284c7"></i>RCO</span>
       <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#0284c7"></i>Common Services</span>
     </div>
   </div>
