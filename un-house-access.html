@@ -1966,8 +1966,11 @@ function showLogin(_m,msg){
   $("#ml").onsubmit=async e=>{e.preventDefault();const em=$("#ml_email").value.trim(),nm=$("#ml_name")?$("#ml_name").value.trim():"";
     $("#l_err").textContent="";if(!isAllowedEmail(em)){$("#l_err").textContent="Please use your official UN email address (e.g. @un.org, @undp.org).";return;}$("#ml_go").setAttribute("disabled","");
     try{
+      const canonicalOrigin = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+        ? location.origin
+        : "https://unhousengvms.com";
       await firebase.auth().sendSignInLinkToEmail(em,{
-        url: location.origin + "/app?auth_email=" + encodeURIComponent(em),
+        url: canonicalOrigin + "/app?auth_email=" + encodeURIComponent(em),
         handleCodeInApp: true
       });
       lsSet("linkEmail",em);

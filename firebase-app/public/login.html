@@ -368,7 +368,12 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
 
   var linking = document.documentElement.className.indexOf('linking') >= 0;
 
-  function goToPortal(){ location.replace('/app'); }
+  function goToPortal(){ 
+    var target = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      ? '/app'
+      : (location.origin.includes('unhousengvms.com') ? '/app' : 'https://unhousengvms.com/app');
+    location.replace(target); 
+  }
 
   function linkFailed(msg){
     document.documentElement.classList.add('link-interactive');
@@ -519,8 +524,11 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
       return;
     }
 
+    var canonicalOrigin = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      ? location.origin
+      : 'https://unhousengvms.com';
     var actionCodeSettings = {
-      url: location.origin + '/app?auth_email=' + encodeURIComponent(email),
+      url: canonicalOrigin + '/app?auth_email=' + encodeURIComponent(email),
       handleCodeInApp: true
     };
 
