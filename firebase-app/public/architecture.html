@@ -185,7 +185,9 @@ table.rbac-table tbody tr:last-child td{border-bottom:0}
 .path-card.path-b .path-steps li .step-n{background:#7c3aed}
 .path-note{background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:10px 13px;font-size:12px;color:#475569;line-height:1.5}
 .path-note code{font-size:11px;background:#e2e8f0;padding:1px 5px;border-radius:3px}
-.teams-tech-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:4px}
+.teams-tech-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4px}
+@media(max-width:900px){.teams-tech-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.teams-tech-row{grid-template-columns:1fr}}
 .tech-pill{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
 .tech-pill b{font-size:13px;color:var(--navy)}
 .tech-pill p{margin:0;font-size:12px;color:var(--muted);line-height:1.5}
@@ -909,6 +911,14 @@ footer a:hover{text-decoration:underline}
         <p>UNVMS makes a one-way HTTPS POST to Microsoft's <code>prod-*.webhook.office.com</code> domain. No inbound firewall rule changes are needed. No ports are opened on the UN network.</p>
       </div>
       <div class="tech-pill">
+        <b>No Persistent Integration Required</b>
+        <p>No bot registration, no Azure app, no admin consent flow. A standard Teams Incoming Webhook connector is sufficient — available to any Teams channel owner.</p>
+      </div>
+      <div class="tech-pill">
+        <b>Dual-Channel Support</b>
+        <p>Configure separate webhooks for the <em>Reception channel</em> (front desk) and the <em>Security channel</em> (UNDSS gate). Each can point to a different Teams team or channel.</p>
+      </div>
+      <div class="tech-pill">
         <b>Adaptive Cards v1.4</b>
         <p>Notifications render as rich structured cards — visitor name, type, host, check-in time, lanyard colour — natively in Teams without any app install or sideloading.</p>
       </div>
@@ -920,14 +930,6 @@ footer a:hover{text-decoration:underline}
         <b>Host Email Token for Power Automate</b>
         <p>Every card payload includes an <code>unvms.hostEmail</code> field. Use it in a Power Automate flow to route a 1:1 Teams chat directly to the host staff member upon visitor arrival.</p>
         <p style="margin-top:6px"><code>triggerBody()?['unvms']?['hostEmail']</code></p>
-      </div>
-      <div class="tech-pill">
-        <b>Dual-Channel Support</b>
-        <p>Configure separate webhooks for the <em>Reception channel</em> (front desk) and the <em>Security channel</em> (UNDSS gate). Each can point to a different Teams team or channel.</p>
-      </div>
-      <div class="tech-pill">
-        <b>No Persistent Integration Required</b>
-        <p>No bot registration, no Azure app, no admin consent flow. A standard Teams Incoming Webhook connector is sufficient — available to any Teams channel owner.</p>
       </div>
     </div>
   </div>
