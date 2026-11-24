@@ -443,19 +443,19 @@ footer a:hover{text-decoration:underline}
           <span class="audit-verdict">✓ Verified Supported · Native M365, Entra ID &amp; Teams</span>
         </div>
         <div class="audit-card-body">
-          <p class="audit-lead">Authentication is strictly gated on both client and database server (<code>firestore.rules</code>) to verified official UN agency domains (<code>@un.org</code>, <code>@undp.org</code>, <code>@who.int</code>, <code>@unicef.org</code>, <code>@wfp.org</code>, <code>@unhcr.org</code>, <code>@unfpa.org</code>, <code>@unwomen.org</code>, <code>@iom.int</code>, etc.).</p>
+          <p class="audit-lead">Authentication is strictly gated on both client and server (<code>firestore.rules</code>) to verified UN agency domains (<code>@un.org</code>, <code>@undp.org</code>, <code>@who.int</code>, <code>@unicef.org</code>, etc.).</p>
           <div class="audit-proofs">
             <div class="proof-box">
               <b>Passwordless &amp; Entra ID SSO</b>
-              <p>Zero local passwords stored. Configured for UN Microsoft Entra ID corporate SSO and secure cryptographic magic links.</p>
+              <p>Zero local passwords; supports UN Microsoft Entra ID SSO and cryptographic magic links.</p>
             </div>
             <div class="proof-box">
               <b>Teams Adaptive Cards v1.4</b>
-              <p>Native Power Automate webhooks post instant Station 3 arrival cards (with <code>unvms.hostEmail</code> for direct 1:1 chat routing) plus UNDSS security alerts.</p>
+              <p>Instant Station 3 arrival cards (with <code>unvms.hostEmail</code> for 1:1 routing) and UNDSS alerts.</p>
             </div>
             <div class="proof-box">
               <b>Exchange Online / Graph API</b>
-              <p>Integrated dispatch hub for visitor confirmation passes, calendar invites (.ics), and 17:00 reception closeout summaries.</p>
+              <p>Dispatches visitor passes, <code>.ics</code> calendar invites, and 17:00 closeout summaries.</p>
             </div>
           </div>
         </div>
@@ -471,19 +471,19 @@ footer a:hover{text-decoration:underline}
           <span class="audit-verdict">✓ Verified Compliant · Zero ID Scans or Biometrics Uploaded</span>
         </div>
         <div class="audit-card-body">
-          <p class="audit-lead">UNVMS enforces strict data minimization by design. Physical government photo IDs are inspected in person and kept in secure physical custody at Station 2 in exchange for a numbered colour-coded compound lanyard.</p>
+          <p class="audit-lead">Physical government photo IDs are inspected in person and held in custody at Station 2 in exchange for a numbered lanyard.</p>
           <div class="audit-proofs">
             <div class="proof-box">
               <b>Zero Document Image Storage</b>
-              <p>No passport scans, NIN numbers, facial photos, or biometric templates are ever captured, transferred, or persisted in cloud storage.</p>
+              <p>No passport scans, NIN numbers, facial photos, or biometrics are ever captured or stored.</p>
             </div>
             <div class="proof-box">
               <b>Legal &amp; Institutional Alignment</b>
-              <p>Fully compliant with the 1946 Convention on UN Privileges &amp; Immunities, UN HLCM Personal Data Protection Principles, and Nigeria NDPA 2023 (§§ 24, 25, 39, 41–43).</p>
+              <p>Aligned with the 1946 UN Convention, UN HLCM Principles, and Nigeria NDPA 2023 (§§ 24–43).</p>
             </div>
             <div class="proof-box">
               <b>SHA-256 Pass Privacy</b>
-              <p>Visitor emails on public passes are protected with one-way SHA-256 hashes (<code>emailHash</code>), preventing pass enumeration by unauthorized parties.</p>
+              <p>Public pass emails use one-way SHA-256 hashes (<code>emailHash</code>) to prevent enumeration.</p>
             </div>
           </div>
         </div>
@@ -499,19 +499,19 @@ footer a:hover{text-decoration:underline}
           <span class="audit-verdict">✓ Server-Side Firestore Rules + Forensic Access Blocking</span>
         </div>
         <div class="audit-card-body">
-          <p class="audit-lead">Security is never left to browser UI hiding. Every database write operation is validated server-side against the authenticated staff profile in <code>firestore.rules</code>.</p>
+          <p class="audit-lead">Every database write is validated server-side against the authenticated staff profile in <code>firestore.rules</code>.</p>
           <div class="audit-proofs">
             <div class="proof-box">
               <b>Separation of Duties</b>
-              <p>Hosts cannot self-approve visits; Gate 1 officers cannot override a Watchlist match without explicit UNDSS FSM clearance.</p>
+              <p>Hosts cannot self-approve; Gate 1 cannot override a Watchlist match without UNDSS FSM clearance.</p>
             </div>
             <div class="proof-box">
               <b>Immutable Append-Only Logs</b>
-              <p>Visit logs cannot be edited or deleted; every entry requires matching <code>byUid</code>, real role, and server-bounded timestamp.</p>
+              <p>Visit logs cannot be edited or deleted; each requires matching <code>byUid</code>, role, and server timestamp.</p>
             </div>
             <div class="proof-box">
               <b>UNDSS Forensic Access Audit</b>
-              <p>Logs Who, Email, Time, Location, and IP Address to <code>/accessLogs</code>, auto-flags foreign or off-hours logins, and enables instant account/IP lockout via <code>/accessBlocks</code>.</p>
+              <p>Logs Who, Email, Time, Location, and IP to <code>/accessLogs</code>; instant lockout via <code>/accessBlocks</code>.</p>
             </div>
           </div>
         </div>
@@ -527,19 +527,19 @@ footer a:hover{text-decoration:underline}
           <span class="audit-verdict">✓ Built-In UN BOS 2.0 Inter-Agency Cost Apportionment</span>
         </div>
         <div class="audit-card-body">
-          <p class="audit-lead">Every UN Common Premises compound faces the annual challenge of splitting security and reception operating costs fairly across resident agencies. UNVMS automates this entirely.</p>
+          <p class="audit-lead">Automates annual security and reception cost-sharing across all resident UN agencies at UN House Abuja.</p>
           <div class="audit-proofs">
             <div class="proof-box">
               <b>Automated BOS 2.0 Footfall Split</b>
-              <p>Aggregates verified cleared visitor traffic per resident UN agency (UNDP, UNICEF, WHO, WFP, UNHCR, UNFPA, OCHA, IOM, etc.).</p>
+              <p>Aggregates verified cleared visitor traffic per resident agency (UNDP, UNICEF, WHO, WFP, etc.).</p>
             </div>
             <div class="proof-box">
               <b>One-Click OMT Exports</b>
-              <p>Exports certified UN BOS 2.0 Inter-Agency Apportionment CSVs, traffic trends, and executive A4 PDF summaries ready for OMT approval.</p>
+              <p>Exports certified UN BOS 2.0 apportionment CSVs, traffic trends, and A4 PDF summaries.</p>
             </div>
             <div class="proof-box">
               <b>1-Tap Evacuation Muster Roll</b>
-              <p>Real-time live headcount of every non-staff person currently inside the compound for UNDSS emergency drills and compound evacuations.</p>
+              <p>Live headcount of every non-staff person currently on site for UNDSS emergency drills.</p>
             </div>
           </div>
         </div>
@@ -555,19 +555,19 @@ footer a:hover{text-decoration:underline}
           <span class="audit-verdict">✓ Near-Zero Serverless Footprint · Tenant-Portable</span>
         </div>
         <div class="audit-card-body">
-          <p class="audit-lead">Engineered with zero heavyweight virtual machines or recurring per-seat vendor licensing. Runs on secure serverless cloud infrastructure in the European Union.</p>
+          <p class="audit-lead">Zero heavyweight VMs or per-seat vendor licensing; runs on EU serverless cloud infrastructure.</p>
           <div class="audit-proofs">
             <div class="proof-box">
               <b>EU Sovereign Cloud Residency</b>
-              <p>Hosted in <code>europe-west1</code> (Belgium, EU) with TLS 1.3 in transit and AES-256 encryption at rest.</p>
+              <p>Hosted in <code>europe-west1</code> (Belgium, EU) with TLS 1.3 in transit and AES-256 at rest.</p>
             </div>
             <div class="proof-box">
               <b>Near-Zero Operating Cost</b>
-              <p>A typical UN House compound (500–2,500 visitors/month) operates at <b>$0–$15/month</b> on serverless capacity with zero VM patching.</p>
+              <p>500–2,500 visitors/month runs at <b>$0–$15/month</b> on serverless capacity with zero VM patching.</p>
             </div>
             <div class="proof-box">
               <b>Full Institutional Portability</b>
-              <p>Pure standards-based HTML5/JS + JSON document structure designed to transfer directly into any UN corporate Azure or GCP tenant.</p>
+              <p>Standards-based HTML5/JS + JSON structure ready to move to any UN Azure or GCP tenant.</p>
             </div>
           </div>
         </div>
