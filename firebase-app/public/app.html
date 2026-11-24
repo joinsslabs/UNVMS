@@ -5931,11 +5931,15 @@ const TeamsWebhook = {
   getConfig() {
     let localCfg = null;
     try { localCfg = JSON.parse(localStorage.getItem("unhTeamsWebhook") || "null"); } catch (e) {}
-    const base = (SETTINGS && SETTINGS.teams) || localCfg || {};
+    const globalDefault = (typeof window !== "undefined" && (window.TEAMS_CONFIG || (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.teams))) || {};
+    const base = (SETTINGS && SETTINGS.teams) || localCfg || globalDefault || {};
+    const recUrl = String(base.receptionWebhookUrl || globalDefault.receptionWebhookUrl || "").trim();
+    const secUrl = String(base.securityWebhookUrl || globalDefault.securityWebhookUrl || "").trim();
+    const isEn = base.enabled !== undefined ? Boolean(base.enabled) : Boolean(recUrl || secUrl);
     return {
-      enabled: Boolean(base.enabled),
-      receptionWebhookUrl: String(base.receptionWebhookUrl || "").trim(),
-      securityWebhookUrl: String(base.securityWebhookUrl || "").trim(),
+      enabled: isEn,
+      receptionWebhookUrl: recUrl,
+      securityWebhookUrl: secUrl,
       notifyArrival: base.notifyArrival !== false,
       notifyWatchlist: base.notifyWatchlist !== false,
       notifyOverstay: base.notifyOverstay !== false,
