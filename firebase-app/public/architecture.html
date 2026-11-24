@@ -170,6 +170,28 @@ table.rbac-table tbody tr:last-child td{border-bottom:0}
 /* Print-Only Elements (Hidden on Screen) */
 .print-only{display:none}
 
+/* Teams Integration Section */
+.teams-paths{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:4px}
+@media(max-width:760px){.teams-paths{grid-template-columns:1fr}}
+.path-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 10px -2px rgba(4,30,66,.07)}
+.path-card.path-a{border-top:4px solid #009edb}
+.path-card.path-b{border-top:4px solid #7c3aed}
+.path-label{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:4px 10px;border-radius:20px}
+.path-label.a{background:#e0f2fe;color:#0369a1}
+.path-label.b{background:#ede9fe;color:#6d28d9}
+.path-card h4{margin:0;font-size:15px;color:var(--navy);font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.04em}
+.path-card .path-desc{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
+.path-steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+.path-steps li{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#334155;line-height:1.5}
+.path-steps li .step-n{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#009edb;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.path-card.path-b .path-steps li .step-n{background:#7c3aed}
+.path-note{background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:10px 13px;font-size:12px;color:#475569;line-height:1.5}
+.path-note code{font-size:11px;background:#e2e8f0;padding:1px 5px;border-radius:3px}
+.teams-tech-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:4px}
+.tech-pill{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.tech-pill b{font-size:13px;color:var(--navy)}
+.tech-pill p{margin:0;font-size:12px;color:var(--muted);line-height:1.5}
+
 /* Footer */
 footer{background:#04132c;color:#94a3b8;padding:38px 0;font-size:13px;border-top:3px solid #009edb}
 .foot-in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -196,7 +218,7 @@ footer a:hover{text-decoration:underline}
    ========================================================================== */
 @media print{
   @page{size:A4 portrait;margin:8mm 10mm}
-  header,.hero-acts,.dd-tabs,footer{display:none!important}
+  header,.hero-acts,.dd-tabs,footer,#teams{display:none!important}
   .print-only{display:block!important}
   body{background:#fff!important;color:#0f172a!important;font-size:9pt!important;line-height:1.32!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   .wrap{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}
@@ -327,6 +349,7 @@ footer a:hover{text-decoration:underline}
       <a href="#topology">02 · Topology</a>
       <a href="#rbac">03 · RBAC Matrix</a>
       <a href="#safeguards">04 · Safeguards</a>
+      <a href="#teams">05 · Teams Setup</a>
     </nav>
     <div class="nav-acts">
       <a class="pill pill-ghost" href="/">← Visitor Portal</a>
@@ -857,6 +880,81 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
+<section id="teams">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" id="teams-eyebrow">Section 05 · Microsoft Teams Integration</div>
+      <h2 id="teams-h2">Two paths to live Teams notifications. Zero new software.</h2>
+      <p id="teams-lead">UNVMS delivers real-time Adaptive Card alerts to Microsoft Teams the moment a visitor checks in or out. Your compound's ICT lead chooses how the webhook is configured — in 30 seconds via the in-app Settings panel, or via a one-line email to SKILL.SCH for builder pre-deployment.</p>
+    </div>
+
+    <div class="teams-paths">
+
+      <!-- PATH A -->
+      <div class="path-card path-a">
+        <span class="path-label a">★ Recommended · Self-Service</span>
+        <h4 id="path-a-title">Path A — ICT configures it themselves</h4>
+        <p class="path-desc" id="path-a-desc">The compound's ICT lead creates the webhook directly inside Microsoft Teams and pastes the URL into UNVMS Settings. Takes under 30 seconds. No email to an external party required. The URL syncs to Firestore and propagates to every compound tablet instantly.</p>
+        <ol class="path-steps">
+          <li><span class="step-n">1</span>Open Microsoft Teams → <strong>Apps</strong> → search <em>Incoming Webhook</em> → Add to desired channel</li>
+          <li><span class="step-n">2</span>Name it <em>UNVMS Arrivals</em> (or Security Desk), optionally upload the UN emblem logo, then click <strong>Create</strong></li>
+          <li><span class="step-n">3</span>Copy the generated webhook URL (starts with <code>https://prod-…</code>)</li>
+          <li><span class="step-n">4</span>In UNVMS: open <strong>Settings → Microsoft Teams</strong>, paste the URL into the <em>Reception Webhook</em> or <em>Security Webhook</em> field, and click Save</li>
+          <li><span class="step-n">5</span>Hit <strong>Send Test Card</strong> — an Adaptive Card appears in the Teams channel within seconds</li>
+        </ol>
+        <div class="path-note">🔒 The webhook URL never leaves the UN network boundary. It is stored in Firestore under your compound's document and syncs across all authorised tablets automatically.</div>
+      </div>
+
+      <!-- PATH B -->
+      <div class="path-card path-b">
+        <span class="path-label b">Builder Pre-Deployment</span>
+        <h4 id="path-b-title">Path B — SKILL.SCH pre-configures it</h4>
+        <p class="path-desc" id="path-b-desc">If your ICT team prefers that webhook URLs are injected at the builder level before deployment — for example, as part of an OMT-approved onboarding package — email the URL to SKILL.SCH and it will be embedded into <code>firebase-config.js</code> and deployed compound-wide. No officer needs to touch any Settings panel.</p>
+        <ol class="path-steps">
+          <li><span class="step-n">1</span>ICT generates the webhook URL in Microsoft Teams (same steps 1–3 as Path A)</li>
+          <li><span class="step-n">2</span>Email the URL securely to <a href="mailto:hello@skill-sch.com" style="color:#7c3aed;font-weight:600">hello@skill-sch.com</a> with subject line <em>UNVMS Teams Webhook — [Your Compound]</em></li>
+          <li><span class="step-n">3</span>SKILL.SCH injects the URL into <code>window.TEAMS_CONFIG</code> in <code>firebase-config.js</code> and re-deploys the compound build</li>
+          <li><span class="step-n">4</span>All compound tablets receive the pre-baked config with no officer interaction required</li>
+        </ol>
+        <div class="path-note">ℹ️ The <code>window.TEAMS_CONFIG</code> value is a deployment-time default only. Any URL later saved through the Settings panel (Path A) takes precedence over the pre-baked value.</div>
+      </div>
+    </div>
+
+    <!-- Technical Facts Row -->
+    <div class="sec-head" style="margin-top:36px">
+      <div class="eyebrow" id="teams-tech-eyebrow">Technical Details for IT Leads</div>
+      <h2 id="teams-tech-h2" style="font-size:clamp(18px,2vw,24px)">What your firewall team and security officer need to know.</h2>
+    </div>
+    <div class="teams-tech-row">
+      <div class="tech-pill">
+        <b>Outbound-only HTTPS POST</b>
+        <p>UNVMS makes a one-way HTTPS POST to Microsoft's <code>prod-*.webhook.office.com</code> domain. No inbound firewall rule changes are needed. No ports are opened on the UN network.</p>
+      </div>
+      <div class="tech-pill">
+        <b>Adaptive Cards v1.4</b>
+        <p>Notifications render as rich structured cards — visitor name, type, host, check-in time, lanyard colour — natively in Teams without any app install or sideloading.</p>
+      </div>
+      <div class="tech-pill">
+        <b>4 Supported Event Types</b>
+        <p>Cards fire on: <strong>Check-In</strong>, <strong>Check-Out</strong>, <strong>Overstay Alert</strong>, and <strong>VIP / Protocol Arrival</strong>. Each card type carries a distinct colour accent for instant triage.</p>
+      </div>
+      <div class="tech-pill">
+        <b>Host Email Token for Power Automate</b>
+        <p>Every card payload includes an <code>unvms.hostEmail</code> field. Use it in a Power Automate flow to route a 1:1 Teams chat directly to the host staff member upon visitor arrival.</p>
+        <p style="margin-top:6px"><code>triggerBody()?['unvms']?['hostEmail']</code></p>
+      </div>
+      <div class="tech-pill">
+        <b>Dual-Channel Support</b>
+        <p>Configure separate webhooks for the <em>Reception channel</em> (front desk) and the <em>Security channel</em> (UNDSS gate). Each can point to a different Teams team or channel.</p>
+      </div>
+      <div class="tech-pill">
+        <b>No Persistent Integration Required</b>
+        <p>No bot registration, no Azure app, no admin consent flow. A standard Teams Incoming Webhook connector is sufficient — available to any Teams channel owner.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap foot-in">
     <span>© 2026 United Nations Common Services · UN House Abuja · Built by <a href="https://skill-sch.com" target="_blank" rel="noopener">SKILL.SCH</a></span>
@@ -899,7 +997,7 @@ footer a:hover{text-decoration:underline}
     swap('.un-motto', 'Paix, dignité et égalité sur une planète saine');
     swap('.brand b', 'Maison des NU Abuja');
     swap('.brand small', 'Dossier d’architecture TIC & Sécurité');
-    swap('.links a', ['01 · Audit TIC', '02 · Topologie', '03 · Matrice RBAC', '04 · Garanties']);
+    swap('.links a', ['01 · Audit TIC', '02 · Topologie', '03 · Matrice RBAC', '04 · Garanties', '05 · Équipes']);
     swap('.nav-acts a', ['← Portail visiteurs', 'Connexion personnel']);
     swap('.doc-meta', 'UNVMS-SEC-2026-v2.4 · Dossier technique de référence · Services Communs NU');
     swap('.hero .eyebrow', 'Dossier technique TIC, Sécurité UNDSS & OMT · Services Communs NU');
@@ -913,6 +1011,15 @@ footer a:hover{text-decoration:underline}
     swap('#rbac .sec-head h2', 'Matrice RBAC appliquée côté serveur.');
     swap('#safeguards .sec-head .eyebrow', 'Section 04 · Garanties de conformité');
     swap('#safeguards .sec-head h2', 'Contrôles de sécurité intégrés.');
+    swap('#teams-eyebrow', 'Section 05 · Intégration Microsoft Teams');
+    swap('#teams-h2', 'Deux chemins vers les notifications Teams. Aucun nouveau logiciel.');
+    swap('#teams-lead', 'UNVMS envoie des alertes Adaptive Card en temps réel sur Microsoft Teams dès qu\'un visiteur entre ou sort. Le responsable TIC du complexe choisit comment configurer le webhook — en 30 secondes via le panneau Paramètres, ou par e-mail à SKILL.SCH pour un déploiement préconfigué.');
+    swap('#path-a-title', 'Chemin A — La TIC le configure elle-même');
+    swap('#path-a-desc', 'Le responsable TIC du complexe crée le webhook directement dans Microsoft Teams et colle l\'URL dans les Paramètres UNVMS. Moins de 30 secondes. Aucun e-mail à une partie externe requis. L\'URL se synchronise avec Firestore et se propage instantanément à toutes les tablettes du complexe.');
+    swap('#path-b-title', 'Chemin B — SKILL.SCH préconfigure');
+    swap('#path-b-desc', 'Si votre équipe TIC préfère que les URL de webhook soient injectées au niveau du constructeur avant le déploiement, envoyez l\'URL par e-mail à SKILL.SCH. Elle sera intégrée dans firebase-config.js et déployée sur l\'ensemble du complexe.');
+    swap('#teams-tech-eyebrow', 'Détails techniques pour les responsables TIC');
+    swap('#teams-tech-h2', 'Ce que votre équipe pare-feu et votre officier de sécurité doivent savoir.');
   };
 
   document.querySelectorAll('[data-set-lang]').forEach(function(b){
