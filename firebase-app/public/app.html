@@ -1025,7 +1025,13 @@ main{gap:20px}
   </header>
 <div class="wrap">
   <nav id="nav"></nav>
-  <main id="main"></main>
+  <main id="main"><div class="boot" id="boot" role="status" aria-live="polite">
+    <style>.boot{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;animation:bootIn .3s ease both}.boot img{height:56px;opacity:.9}.boot-spin{width:34px;height:34px;border-radius:50%;border:3px solid #e0f2fe;border-top-color:#0b6bcb;animation:bootSpin .8s linear infinite}.boot b{font-size:15px;color:var(--navy,#0f172a)}.boot span{font-size:12.5px;color:var(--muted,#64748b)}@keyframes bootSpin{to{transform:rotate(360deg)}}@keyframes bootIn{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.boot,.boot-spin{animation:none}}</style>
+    <img src="un-emblem.svg" alt="United Nations">
+    <div class="boot-spin"></div>
+    <b id="bootTxt">Opening the VMS portal…</b>
+    <span>UN House Abuja · Visitor Management System</span>
+  </div></main>
 </div>
 <footer class="appfoot">
   <div class="appfoot-left">
@@ -1301,7 +1307,7 @@ function connectFirebase(){
     if(!u&&linkPending){ linkPending=false; return; }
     unsubs.forEach(f=>f()); unsubs=[]; visitors=[]; staffList=[]; me=null;
     if(!u){ $("#who").hidden=true; return showLogin(); }
-    setSync(false,"Loading your profile…");
+    setSync(false,"Loading your profile…"); bootMsg("Loading your profile…");
     try{ me=await ensureStaff(u); }catch(e){ return showGate("We couldn't load your staff profile.",e.message||e.code); }
     $("#who").hidden=false;
     $("#who").innerHTML=`<span>${esc(me.name)} · ${esc(ROLES[me.role]||me.role)}</span><button class="btn" id="signOut" style="background:#ffffff1a;color:#fff;border-color:#ffffff40">Sign out</button>`;
@@ -1374,7 +1380,16 @@ function showLinkConfirm(){
   <div id="l_err" class="small" style="color:var(--bad)"></div><div class="acts"><button class="btn pri" type="submit">Sign in</button></div></form></div>`;
   $("#lc").onsubmit=async e=>{e.preventDefault();try{await firebase.auth().signInWithEmailLink($("#lc_email").value.trim(),location.href);history.replaceState(null,"",location.pathname)}catch(x){$("#l_err").textContent=x.code==="auth/invalid-action-code"?"That link has expired or was already used. Go back and send a new one.":authMsg(x)}};
 }
+// Hold the first draw until visitor records arrive, so the dashboard never flashes empty numbers.
+let awaitingFirstData=false;
+function firstDataIn(snap){
+  if(!awaitingFirstData) return;
+  if(snap && snap.metadata && snap.metadata.fromCache && snap.empty) return; // empty local cache: keep waiting for the server
+  awaitingFirstData=false;
+}
 function startData(){
+  awaitingFirstData=true; bootMsg("Loading today's visitors…");
+  setTimeout(()=>{ if(awaitingFirstData){ awaitingFirstData=false; render(); } },6000);
   // Watch my own staff record so role changes apply at once.
   unsubs.push(db.collection("staff").doc(me.uid).onSnapshot(s=>{const d=s.data();if(!d)return;
     if(d.role!==me.role||d.active!==me.active){ me={...d,uid:me.uid}; firebase.auth().currentUser&&location.reload(); }}));
@@ -1382,6 +1397,7 @@ function startData(){
   if(me.role==="host"){
     let byUid=[], byEmail=[];
     const mergeHost=snap=>{
+      firstDataIn(snap);
       const map=new Map(); [...byUid,...byEmail].forEach(v=>map.set(v.id,v));
       allVisitors=[...map.values()]; siteFilter();
       if(!snap.metadata.fromCache){clearTimeout(timer);setSync(true,"Live · all stations synced")}
@@ -1393,6 +1409,7 @@ function startData(){
   } else {
     let autoSeeded=false;
     unsubs.push(db.collection("visitors").onSnapshot(snap=>{
+      firstDataIn(snap);
       allVisitors=snap.docs.map(d=>({...d.data(),id:d.id})); siteFilter();
       if(!snap.metadata.fromCache){
         clearTimeout(timer);setSync(true,"Live · all stations synced");
@@ -1750,6 +1767,8 @@ async function deleteStaff(uid){
   }
 }
 function setSync(on,txt){$("#dot").className="dot"+(on?" on":"");$("#syncTxt").textContent=txt;live=on}
+// Loading screen shown from page load until the portal has real data.
+function bootMsg(t){const b=$("#bootTxt"); if(b) b.textContent=t;}
 
 function sampleData(){
   const d=demoData();
@@ -9239,6 +9258,7 @@ window.addEventListener("popstate",e=>{
 function render(){
   if(DEMO) saveDemo();
   if(fb&&(!me||me.role==="pending"||me.active===false)) return;
+  if(fb&&!fb.demo&&awaitingFirstData) return;
   V.staff=staffView; Object.assign(V,{watch:VW_watch,kiosk:VW_kiosk,myguests:VW_myguests,reports:VW_reports,wall:VW_wall,settings:VW_settings});
   if(!V[view]) view=defaultView();
   if(!canView(view)) view=defaultView();
