@@ -244,7 +244,7 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
   <!-- HERO -->
   <section class="hero">
     <div>
-      <div class="live"><i></i> <span id="clock">Abuja · Under development</span></div>
+      <div class="live"><i></i> <span id="clock">Abuja · Access closed</span></div>
       <h1 id="heroTitle">Every visitor.<br>Every station.<br><em>One secure system.</em></h1>
       <p class="lead" id="heroLead">Hosts invite. Security clears. The gate verifies. Pre-registration, UNDSS clearance, gate verification and live host alerts for UN House Abuja, in one place.</p>
       <div class="flow" aria-label="How a visit flows">
@@ -270,7 +270,7 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
         <div class="status-emblem" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
         </div>
-        <div class="kicker" id="cardKicker"><i></i> <span>Under development</span></div>
+        <div class="kicker" id="cardKicker"><i></i> <span>Access closed</span></div>
       </div>
 
       <!-- Shown instead of the form when the page is opened from a sign-in email -->
@@ -288,19 +288,19 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
         <a class="again" id="link_again" href="/login" style="display:none">Back to portal status</a>
       </div>
 
-      <h2 id="login_title">Portal Under Development</h2>
-      <p class="subtitle" id="login_sub">Staff sign-in and interactive demo access are currently unavailable while UN House Abuja VMS completes commissioning.</p>
+      <h2 id="login_title">Portal Access Currently Closed</h2>
+      <p class="subtitle" id="login_sub">This page is currently closed for access. Official updates and access details will be communicated in due course. Thank you for your patience and understanding.</p>
 
       <div class="dev-panel" role="status" id="devNotice">
-        <p class="dev-panel-desc" id="devNoticeBody">Authentication is temporarily locked for all users. Public visitor information remains available on the main portal.</p>
+        <p class="dev-panel-desc" id="devNoticeBody">Staff sign-in and interactive demo access are temporarily closed. General visitor guidelines remain available on the main portal.</p>
         <div class="dev-rows">
           <div class="dev-row">
             <span class="dev-row-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span id="devRowLoginLbl">Staff authentication</span></span>
-            <span class="dev-pill lock" id="devRowLoginVal">Disabled</span>
+            <span class="dev-pill lock" id="devRowLoginVal">Closed</span>
           </div>
           <div class="dev-row">
             <span class="dev-row-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span id="devRowDemoLbl">Interactive demo</span></span>
-            <span class="dev-pill lock" id="devRowDemoVal">Restricted</span>
+            <span class="dev-pill lock" id="devRowDemoVal">Closed</span>
           </div>
           <div class="dev-row">
             <span class="dev-row-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span id="devRowPublicLbl">Visitor portal &amp; guidelines</span></span>
@@ -343,7 +343,7 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
 
       <div class="card-foot">
         <a href="/" id="footBackLink">← Public portal</a>
-        <span id="footAuthNote">UN House Abuja · Commissioning</span>
+        <span id="footAuthNote">UN House Abuja · Access closed</span>
       </div>
     </div>
   </section>
@@ -357,7 +357,7 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
     var el = document.getElementById('clock');
     function tick(){
       if (!el) return;
-      var statusLbl = currentLang === 'fr' ? 'En cours de développement' : 'Under development';
+      var statusLbl = currentLang === 'fr' ? 'Accès fermé' : 'Access closed';
       try { el.textContent = 'Abuja · ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' }) + ' · ' + statusLbl; }
       catch (e) { el.textContent = statusLbl; }
     }
@@ -396,14 +396,14 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
       swap('#heroLead', 'L’hôte invite. La sécurité valide. Le portail vérifie. Préenregistrement, autorisation UNDSS, contrôle d’identité et alertes en direct pour la Maison des NU Abuja.');
       swap('.step b', ['L’hôte invite', 'La sécurité valide', 'Le portail vérifie']);
       swap('.step span', ['Préenregistrement visiteur', 'Approbation UNDSS', 'ID & badge au Portail 1']);
-      swap('#cardKicker span', 'En développement');
-      swap('#login_title', 'Portail en cours de développement');
-      swap('#login_sub', 'La connexion du personnel et la démo interactive sont actuellement indisponibles pendant la mise en service du VMS de la Maison des NU Abuja.');
-      swap('#devNoticeBody', 'L’authentification est temporairement verrouillée pour tous les utilisateurs. Les informations publiques pour les visiteurs restent disponibles sur le portail principal.');
+      swap('#cardKicker span', 'Accès fermé');
+      swap('#login_title', 'Accès au portail actuellement fermé');
+      swap('#login_sub', 'Cette page est actuellement fermée à l’accès. Les mises à jour officielles et les modalités d’accès seront communiquées en temps utile. Merci de votre patience et de votre compréhension.');
+      swap('#devNoticeBody', 'La connexion du personnel et la démo interactive sont temporairement fermées. Les consignes générales pour les visiteurs restent disponibles sur le portail principal.');
       swap('#devRowLoginLbl', 'Authentification personnel');
-      swap('#devRowLoginVal', 'Désactivée');
+      swap('#devRowLoginVal', 'Fermée');
       swap('#devRowDemoLbl', 'Démo interactive');
-      swap('#devRowDemoVal', 'Restreinte');
+      swap('#devRowDemoVal', 'Fermée');
       swap('#devRowPublicLbl', 'Portail visiteurs & consignes');
       swap('#devRowPublicVal', 'Disponible');
       swap('#devReturnTxt', 'Retour au portail visiteurs');
@@ -412,7 +412,7 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
       swap('#ml_hint', 'Les liens de vérification sont délivrés exclusivement au compte d’aperçu autorisé.');
       swap('#ml_submit_txt', 'Envoyer le lien d’aperçu');
       swap('#footBackLink', '← Portail public');
-      swap('#footAuthNote', 'Maison des NU Abuja · Mise en service');
+      swap('#footAuthNote', 'Maison des NU Abuja · Accès fermé');
     };
 
     document.querySelectorAll('[data-set-lang]').forEach(function(b){
@@ -449,8 +449,8 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
   function underDevError(){
     var fr = document.documentElement.lang === 'fr';
     return fr
-      ? 'Ce portail est actuellement en cours de développement. La connexion est désactivée pour le moment.'
-      : 'This website is currently under development. Sign-in and demo access are disabled.';
+      ? 'Cette page est actuellement fermée à l’accès. Les mises à jour officielles seront communiquées en temps utile. Merci.'
+      : 'This page is currently closed for access. Official updates will be communicated in due course. Thank you.';
   }
 
   // Toggle discreet authorized preview form
