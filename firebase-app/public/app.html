@@ -1324,7 +1324,7 @@ function connectFirebase(){
         try{ location.replace((isDemoMode||isDemoPass||isDemoInvite)?"login.html?next=demo":"login.html"); return; }catch(_){}
       }
       hideAuthOverlay();
-      return showLogin("in", "This platform is currently unavailable for public access. Further updates will be communicated through official channels.");
+      return showLogin("in", "This platform is currently unavailable for public access. Further updates will be communicated.");
     }
     if(isDemoPass){
       try{
@@ -1384,7 +1384,7 @@ async function ensureStaff(u){
   const isUnEmail = isAuthorizedUser(u);
   if(!isUnEmail){
     await firebase.auth().signOut();
-    throw new Error("This platform is currently unavailable for public access. Further updates will be communicated through official channels.");
+    throw new Error("This platform is currently unavailable for public access. Further updates will be communicated.");
   }
   if(!s.exists){
     const name=(u.displayName||sessionStorageGet("pendingName")||u.email.split("@")[0]).trim();
@@ -1426,11 +1426,11 @@ async function finishEmailLink(href){
   const done=()=>{ lsDel("linkEmail"); lsDel("emailForSignIn"); try{ sessionStorage.removeItem("emailForSignIn"); }catch(e){} };
   // Already signed in as this person (e.g. link clicked twice): nothing to do.
   if(a.currentUser && email && (a.currentUser.email||"").toLowerCase()===email.toLowerCase()){
-    if(!isAllowedEmail(email)){ try{await a.signOut();}catch(_){} done(); hideAuthOverlay(); showLogin("in", "This platform is currently unavailable for public access. Further updates will be communicated through official channels."); return true; }
+    if(!isAllowedEmail(email)){ try{await a.signOut();}catch(_){} done(); hideAuthOverlay(); showLogin("in", "This platform is currently unavailable for public access. Further updates will be communicated."); return true; }
     done(); return true;
   }
   if(!email){ hideAuthOverlay(); showLinkConfirm(href); return true; }
-  if(!isAllowedEmail(email)){ done(); hideAuthOverlay(); showLogin("in", "This platform is currently unavailable for public access. Further updates will be communicated through official channels."); return true; }
+  if(!isAllowedEmail(email)){ done(); hideAuthOverlay(); showLogin("in", "This platform is currently unavailable for public access. Further updates will be communicated."); return true; }
   try{
     await a.signInWithEmailLink(email, href);
     done();
@@ -1503,7 +1503,7 @@ function showLinkConfirm(href){
     e.preventDefault();
     const em = $("#lc_email").value.trim();
     if(!isAllowedEmail(em)){
-      $("#l_err").textContent="This platform is currently unavailable for public access. Further updates will be communicated through official channels.";
+      $("#l_err").textContent="This platform is currently unavailable for public access. Further updates will be communicated.";
       return;
     }
     showAuthOverlay("","",{silent:true,timeout:20000});
@@ -1946,7 +1946,7 @@ function showLogin(_m,msg){
       </div>
       <h1 style="font-size:24px;font-weight:700;color:#092653;margin:0 0 12px;letter-spacing:.01em">Access Temporarily Suspended</h1>
       <div style="width:44px;height:3px;background:#009edb;margin:0 auto 14px;border-radius:2px"></div>
-      <p class="sub" style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#475569">This platform is currently unavailable for public access. Further updates will be communicated through official channels.</p>
+      <p class="sub" style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#475569">This platform is currently unavailable for public access. Further updates will be communicated.</p>
 
       <details style="margin-top:16px;padding-top:14px;border-top:1px solid #e2e8f0;text-align:left">
         <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:#64748b;list-style:none">Authorized preview access ▾</summary>
@@ -1965,7 +1965,7 @@ function showLogin(_m,msg){
   </div>`;
 
   $("#ml").onsubmit=async e=>{e.preventDefault();const em=$("#ml_email").value.trim();
-    $("#l_err").textContent="";if(!isAllowedEmail(em)){$("#l_err").textContent="This platform is currently unavailable for public access. Further updates will be communicated through official channels.";return;}$("#ml_go").setAttribute("disabled","");
+    $("#l_err").textContent="";if(!isAllowedEmail(em)){$("#l_err").textContent="This platform is currently unavailable for public access. Further updates will be communicated.";return;}$("#ml_go").setAttribute("disabled","");
     try{
       const canonicalOrigin = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
         ? location.origin

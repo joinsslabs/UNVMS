@@ -193,7 +193,7 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
     </div>
 
     <h2 id="login_title">Access Temporarily Suspended</h2>
-    <p class="subtitle" id="login_sub">This platform is currently unavailable for public access. Further updates will be communicated through official channels.</p>
+    <p class="subtitle" id="login_sub">This platform is currently unavailable for public access. Further updates will be communicated.</p>
 
     <div class="demo-gate" id="demoGate">
       <button type="button" class="demo-gate-toggle" id="demoGateToggle" aria-expanded="false" aria-controls="demoGateBody">
@@ -250,7 +250,7 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
     });
     swap('#statusBadge span', 'Accès suspendu');
     swap('#login_title', 'Accès temporairement suspendu');
-    swap('#login_sub', 'Cette plateforme est actuellement indisponible au public. De nouvelles informations seront communiquées par les canaux officiels.');
+    swap('#login_sub', 'Cette plateforme est actuellement indisponible au public. De nouvelles informations seront communiquées.');
     swap('#demoGateLabel', 'Accès aperçu autorisé');
     swap('#ml_email_lbl', 'E-mail autorisé');
     swap('#ml_hint', 'Les liens de vérification sont délivrés exclusivement au compte d’aperçu autorisé.');
@@ -289,8 +289,8 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
   function suspendedError(){
     var fr = document.documentElement.lang === 'fr';
     return fr
-      ? 'Cette plateforme est actuellement indisponible au public. De nouvelles informations seront communiquées par les canaux officiels.'
-      : 'This platform is currently unavailable for public access. Further updates will be communicated through official channels.';
+      ? 'Cette plateforme est actuellement indisponible au public. De nouvelles informations seront communiquées.'
+      : 'This platform is currently unavailable for public access. Further updates will be communicated.';
   }
 
   var gateToggle = document.getElementById('demoGateToggle');
