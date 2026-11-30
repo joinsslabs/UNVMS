@@ -3,7 +3,14 @@ rules_version = '2';
 // Roles: admin, approver, gate, docs, reception, vip, host, pending (new account awaiting a role).
 service cloud.firestore {
   match /databases/{db}/documents {
-    function signedIn() { return request.auth != null; }
+    // Under Development Lockdown: restrict all authenticated staff/admin database access
+    // exclusively to verified skillschule@gmail.com.
+    function isAuthorizedDev() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['skillschule@gmail.com'];
+    }
+    function signedIn() { return isAuthorizedDev(); }
     function staffPath(uid) { return /databases/$(db)/documents/staff/$(uid); }
     function setupPath() { return /databases/$(db)/documents/config/setup; }
     function me() { return get(staffPath(request.auth.uid)).data; }
@@ -13,13 +20,10 @@ service cloud.firestore {
     }
     function hasRole(roles) { return isStaff() && me().role in roles; }
     function isAdmin() { return hasRole(['admin', 'sec_admin']); }
-    // A UN-agency address the person has proved they own (email-link sign-in sets email_verified).
-    // Must match UN_EMAIL_RE in the app.
+    // Original UN agency email check preserved for re-enabling at launch:
+    // request.auth.token.email.lower().matches('^[^@ ]+@([a-z0-9-]+[.])*(undp[.]org|un[.]org|who[.]int|unicef[.]org|wfp[.]org|unhcr[.]org|unfpa[.]org|unaids[.]org|unodc[.]org|unesco[.]org|ilo[.]org|fao[.]org|unwomen[.]org|iom[.]int)$')
     function unEmail() {
-      return request.auth.token.email_verified == true
-        && request.auth.token.email.lower().matches('^[^@ ]+@([a-z0-9-]+[.])*(undp[.]org|un[.]org|who[.]int|unicef[.]org|wfp[.]org|unhcr[.]org|unfpa[.]org|unaids[.]org|unodc[.]org|unesco[.]org|ilo[.]org|fao[.]org|unwomen[.]org|iom[.]int)$')
-        || request.auth.token.email_verified == true
-        && request.auth.token.email.lower() in ['skillschule@gmail.com'];
+      return isAuthorizedDev();
     }
 
     // Records who the first administrator is. Written once, never changed.

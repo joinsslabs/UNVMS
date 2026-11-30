@@ -81,9 +81,9 @@ header{position:relative;z-index:20;border-bottom:3px solid #009edb;background:r
 
 /* ---------- hero ---------- */
 .hero{color:#fff;padding:48px clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:34px}
-.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#bae6fd;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px);width:fit-content}
-.live i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#fde68a;background:rgba(245,158,11,.14);border:1px solid rgba(251,191,36,.35);padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px);width:fit-content}
+.live i{width:8px;height:8px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 0 rgba(245,158,11,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(245,158,11,0)}100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}}
 .hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.04;letter-spacing:-.025em;margin:18px 0 16px;font-weight:800}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,#7dd3fc,#38bdf8 40%,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{font-size:16px;line-height:1.6;color:#cbd5e1;max-width:520px;margin:0}
@@ -102,50 +102,74 @@ header{position:relative;z-index:20;border-bottom:3px solid #009edb;background:r
 
 /* ---------- card ---------- */
 .side{display:grid;place-items:center;padding:32px clamp(16px,4vw,56px)}
-.card{width:100%;max-width:440px;background:#ffffff;border-radius:12px;padding:30px 30px 24px;border:1px solid #d9e2ec;border-top:3px solid #009edb;
-  box-shadow:0 24px 60px -24px rgba(4,30,66,.55);position:relative;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.card{width:100%;max-width:456px;background:rgba(255,255,255,.98);border-radius:20px;padding:32px 32px 24px;border:1px solid rgba(226,232,240,.9);
+  box-shadow:0 32px 72px -24px rgba(4,19,44,.65),0 0 0 1px rgba(255,255,255,.65) inset;position:relative;overflow:hidden;animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#092653 0%,#0284c7 55%,#38bdf8 100%)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.kicker{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-cond);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#009edb}
-.kicker svg{width:13px;height:13px}
-.card h2{font-size:27px;font-weight:700;letter-spacing:-.015em;margin:8px 0 0;color:#041e42}
-.card h2::after{content:"";display:block;width:44px;height:3px;background:#009edb;margin:10px 0 12px}
-.card .subtitle{margin:0 0 22px;font-size:14px;line-height:1.55;color:var(--muted)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.status-emblem{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#f0f9ff,#e0f2fe);border:1px solid #bae6fd;color:#0284c7;box-shadow:0 8px 20px -10px rgba(2,132,199,.45);flex-shrink:0}
+.status-emblem svg{width:22px;height:22px}
+.kicker{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-cond);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#92400e;background:#fffbeb;border:1px solid #fde68a;padding:5px 11px;border-radius:999px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 0 rgba(245,158,11,.55);animation:pulse 2s infinite}
+.card h2{font-size:26px;font-weight:800;letter-spacing:-.025em;margin:0 0 10px;color:#041e42;line-height:1.15}
+.card .subtitle{margin:0 0 22px;font-size:14.5px;line-height:1.6;color:#475569}
 
 .field{position:relative;margin-bottom:12px}
 .field label{display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:7px}
 .field .wrap{position:relative}
-.field svg.lead{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#94a3b8;opacity:.75;transition:color .15s,opacity .15s;pointer-events:none}
-.field input{width:100%;height:46px;border:1px solid #e2e8f0;border-radius:8px;padding:0 14px 0 40px;font:400 14px var(--font-sans);color:var(--ink);background:#fbfcfe;transition:border-color .15s,box-shadow .15s,background .15s;outline:none}
-.field input::placeholder{color:#a0aec0;font-weight:300;opacity:1}
-.field input:focus{border-color:#7dd3fc;background:#fff;box-shadow:0 0 0 3px rgba(0,158,219,.12)}
-.field .wrap:focus-within svg.lead{color:#009edb;opacity:1}
-.hint{font-size:12px;color:#64748b;margin:0 0 16px}
+.field svg.lead{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#94a3b8;opacity:.8;transition:color .15s,opacity .15s;pointer-events:none}
+.field input{width:100%;height:46px;border:1.5px solid #e2e8f0;border-radius:10px;padding:0 14px 0 40px;font:400 14px var(--font-sans);color:var(--ink);background:#f8fafc;transition:border-color .15s,box-shadow .15s,background .15s;outline:none}
+.field input::placeholder{color:#94a3b8;font-weight:400;opacity:1}
+.field input:focus{border-color:#0284c7;background:#fff;box-shadow:0 0 0 3.5px rgba(2,132,199,.14)}
+.field .wrap:focus-within svg.lead{color:#0284c7;opacity:1}
+.hint{font-size:12px;color:#64748b;margin:0 0 14px;line-height:1.45}
 .hint b{color:#334155;font-weight:600}
 
-.submit-btn{width:100%;height:46px;border:0;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
-  font:700 14.5px var(--font-sans);color:#fff;background:#009edb;
-  box-shadow:0 8px 20px -8px rgba(0,158,219,.65);transition:transform .15s,box-shadow .2s,background .2s}
-.submit-btn:hover{transform:translateY(-1px);background:#0077b8;box-shadow:0 12px 24px -8px rgba(0,119,184,.72)}
+.submit-btn{width:100%;height:46px;border:0;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
+  font:700 14px var(--font-sans);color:#fff;background:linear-gradient(135deg,#0284c7 0%,#0369a1 100%);
+  box-shadow:0 10px 22px -8px rgba(2,132,199,.6);transition:transform .15s,box-shadow .2s,filter .2s}
+.submit-btn:hover{transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 14px 26px -8px rgba(2,132,199,.7)}
 .submit-btn:active{transform:translateY(0)}
 .submit-btn:disabled{opacity:.7;cursor:progress}
-.submit-btn svg{width:18px;height:18px;transition:transform .2s}
+.submit-btn svg{width:17px;height:17px;transition:transform .2s}
 .submit-btn:hover svg{transform:translateX(3px)}
 
-.form-message{display:none;font-size:13px;line-height:1.5;border-radius:12px;padding:11px 13px;margin:0 0 14px}
+.form-message{display:none;font-size:13px;line-height:1.5;border-radius:10px;padding:11px 13px;margin:0 0 14px}
 .form-message.err,.form-message.error{display:block;background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
-.form-message.ok{display:block;background:linear-gradient(135deg,#f0fdf4,#ecfeff);border:1px solid #a7f3d0;color:#065f46;padding:18px 16px;font-size:13.5px}
-.form-message.ok strong{display:block;font-size:17px;margin-bottom:6px;color:#064e3b}
+.form-message.ok{display:block;background:linear-gradient(135deg,#f0fdf4,#ecfeff);border:1px solid #a7f3d0;color:#065f46;padding:16px;font-size:13.5px}
+.form-message.ok strong{display:block;font-size:16px;margin-bottom:6px;color:#064e3b}
 .form-message.ok small{color:#047857!important}
 #form_ml a{color:#0077b8!important}
 
-.trust{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:20px 0 4px;font-size:11.5px;color:#64748b}
-.trust span{display:inline-flex;align-items:center;gap:5px}
-.trust svg{width:13px;height:13px;color:#009edb}
-.trust b{font-weight:500}
-.card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px}
-.card-foot a{color:#0077b8;font-weight:700;text-decoration:none}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid #edf2f7;font-size:12.5px}
+.card-foot a{color:#0284c7;font-weight:700;text-decoration:none}
 .card-foot a:hover{text-decoration:underline}
-.card-foot span{color:#94a3b8}
+.card-foot span{color:#94a3b8;font-weight:500}
+
+/* under development panel & gated demo access */
+.dev-panel{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;margin:0 0 20px}
+.dev-panel-desc{margin:0 0 14px;font-size:13px;line-height:1.58;color:#475569}
+.dev-rows{display:grid;gap:9px}
+.dev-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px;padding-top:9px;border-top:1px solid #e2e8f0}
+.dev-row-lbl{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#1e293b}
+.dev-row-lbl svg{width:15px;height:15px;color:#0284c7;flex-shrink:0}
+.dev-pill{font-size:11px;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.dev-pill.lock{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+.dev-pill.open{background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd}
+.dev-return{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:46px;border-radius:10px;background:linear-gradient(135deg,#041e42 0%,#092653 100%);color:#fff;font:700 14px var(--font-sans);text-decoration:none;box-shadow:0 12px 24px -12px rgba(4,30,66,.75);transition:transform .15s,box-shadow .2s,filter .2s}
+.dev-return:hover{transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 16px 28px -12px rgba(4,30,66,.85)}
+.dev-return svg{width:16px;height:16px;transition:transform .2s}
+.dev-return:hover svg{transform:translateX(-3px)}
+.demo-gate{margin-top:18px;padding-top:14px;border-top:1px dashed #e2e8f0}
+.demo-gate-toggle{width:100%;border:0;background:none;padding:4px 2px;display:flex;align-items:center;justify-content:space-between;font:600 12.5px var(--font-sans);color:#64748b;cursor:pointer;transition:color .15s}
+.demo-gate-toggle:hover{color:#0284c7}
+.demo-gate-toggle .dg-l{display:inline-flex;align-items:center;gap:7px}
+.demo-gate-toggle .dg-l svg{width:14px;height:14px;opacity:.8}
+.demo-gate-toggle .dg-chev{width:15px;height:15px;transition:transform .2s}
+.demo-gate-toggle[aria-expanded="true"] .dg-chev{transform:rotate(180deg)}
+.demo-gate-body{margin-top:14px;padding:16px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0}
+.demo-gate-body[hidden]{display:none}
+html.linking .card-head,html.linking .dev-panel,html.linking .dev-return,html.linking .demo-gate{display:none}
 
 /* sign-in link states (used by the script) */
 .link-status{display:none;text-align:center;padding:6px 0 0}
@@ -220,7 +244,7 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
   <!-- HERO -->
   <section class="hero">
     <div>
-      <div class="live"><i></i> <span id="clock">Abuja · System online</span></div>
+      <div class="live"><i></i> <span id="clock">Abuja · Under development</span></div>
       <h1 id="heroTitle">Every visitor.<br>Every station.<br><em>One secure system.</em></h1>
       <p class="lead" id="heroLead">Hosts invite. Security clears. The gate verifies. Pre-registration, UNDSS clearance, gate verification and live host alerts for UN House Abuja, in one place.</p>
       <div class="flow" aria-label="How a visit flows">
@@ -242,7 +266,12 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
   <!-- SIGN-IN CARD -->
   <section class="side">
     <div class="card">
-      <div class="kicker" id="cardKicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Staff sign-in</span></div>
+      <div class="card-head">
+        <div class="status-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+        </div>
+        <div class="kicker" id="cardKicker"><i></i> <span>Under development</span></div>
+      </div>
 
       <!-- Shown instead of the form when the page is opened from a sign-in email -->
       <div class="link-status" id="link_status">
@@ -250,43 +279,71 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
         <h2 id="link_title">Signing you in…</h2>
         <p id="link_sub">Verifying your secure link. You will be taken to the VMS portal in a moment.</p>
         <form id="link_confirm" style="display:none">
-          <div class="field"><label for="link_email">Confirm your work email</label>
+          <div class="field"><label for="link_email">Confirm your authorized email</label>
             <div class="wrap"><svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg>
-            <input type="email" id="link_email" placeholder="name@un.org" autocomplete="email" required></div></div>
-          <button class="submit-btn" type="submit">Continue to the portal</button>
+            <input type="email" id="link_email" placeholder="authorized@example.com" autocomplete="email" required></div></div>
+          <button class="submit-btn" type="submit">Continue to preview</button>
         </form>
         <div class="form-message" id="link_err" style="display:none"></div>
-        <a class="again" id="link_again" href="/login" style="display:none">Request a new sign-in link</a>
+        <a class="again" id="link_again" href="/login" style="display:none">Back to portal status</a>
       </div>
 
-      <h2 id="login_title">Welcome back</h2>
-      <p class="subtitle" id="login_sub">Enter your UN work email and we'll send you a secure one-time sign-in link. No password needed.</p>
+      <h2 id="login_title">Portal Under Development</h2>
+      <p class="subtitle" id="login_sub">Staff sign-in and interactive demo access are currently unavailable while UN House Abuja VMS completes commissioning.</p>
 
-      <form id="form_ml" novalidate>
-        <div class="field">
-          <label for="ml_email" id="ml_email_lbl">Work email</label>
-          <div class="wrap">
-            <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg>
-            <input type="email" id="ml_email" placeholder="name@un.org" autocomplete="email" inputmode="email" autofocus required>
+      <div class="dev-panel" role="status" id="devNotice">
+        <p class="dev-panel-desc" id="devNoticeBody">Authentication is temporarily locked for all users. Public visitor information remains available on the main portal.</p>
+        <div class="dev-rows">
+          <div class="dev-row">
+            <span class="dev-row-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span id="devRowLoginLbl">Staff authentication</span></span>
+            <span class="dev-pill lock" id="devRowLoginVal">Disabled</span>
+          </div>
+          <div class="dev-row">
+            <span class="dev-row-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span id="devRowDemoLbl">Interactive demo</span></span>
+            <span class="dev-pill lock" id="devRowDemoVal">Restricted</span>
+          </div>
+          <div class="dev-row">
+            <span class="dev-row-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span id="devRowPublicLbl">Visitor portal &amp; guidelines</span></span>
+            <span class="dev-pill open" id="devRowPublicVal">Available</span>
           </div>
         </div>
-        <p class="hint" id="ml_hint">Use your <b>@un.org</b>, <b>@undp.org</b> or other UN agency address.</p>
-        <div class="form-message" id="ml_err"></div>
-        <button class="submit-btn" type="submit" id="ml_submit">
-          <span id="ml_submit_txt">Send my sign-in link</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </form>
+      </div>
 
-      <div class="trust">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><b>Passwordless</b></span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><b>UN staff only</b></span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>One-time link</b></span>
+      <a class="dev-return" href="/" id="devReturnBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        <span id="devReturnTxt">Return to Visitor Portal</span>
+      </a>
+
+      <div class="demo-gate" id="demoGate">
+        <button type="button" class="demo-gate-toggle" id="demoGateToggle" aria-expanded="false" aria-controls="demoGateBody">
+          <span class="dg-l">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            <span id="demoGateLabel">Authorized preview access</span>
+          </span>
+          <svg class="dg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="demo-gate-body" id="demoGateBody" hidden>
+          <form id="form_ml" novalidate>
+            <div class="field">
+              <label for="ml_email" id="ml_email_lbl">Authorized email</label>
+              <div class="wrap">
+                <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg>
+                <input type="email" id="ml_email" placeholder="Enter authorized preview email" autocomplete="email" inputmode="email" required>
+              </div>
+            </div>
+            <p class="hint" id="ml_hint">Verification links are issued exclusively to the authorized preview account.</p>
+            <div class="form-message" id="ml_err"></div>
+            <button class="submit-btn" type="submit" id="ml_submit">
+              <span id="ml_submit_txt">Send preview link</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+        </div>
       </div>
 
       <div class="card-foot">
         <a href="/" id="footBackLink">← Public portal</a>
-        <span id="footAuthNote">Authorized personnel only</span>
+        <span id="footAuthNote">UN House Abuja · Commissioning</span>
       </div>
     </div>
   </section>
@@ -300,9 +357,9 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
     var el = document.getElementById('clock');
     function tick(){
       if (!el) return;
-      var onlineLbl = currentLang === 'fr' ? 'Système en ligne' : 'System online';
-      try { el.textContent = 'Abuja · ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' }) + ' · ' + onlineLbl; }
-      catch (e) { el.textContent = onlineLbl; }
+      var statusLbl = currentLang === 'fr' ? 'En cours de développement' : 'Under development';
+      try { el.textContent = 'Abuja · ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' }) + ' · ' + statusLbl; }
+      catch (e) { el.textContent = statusLbl; }
     }
     tick(); setInterval(tick, 15000);
 
@@ -339,15 +396,23 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
       swap('#heroLead', 'L’hôte invite. La sécurité valide. Le portail vérifie. Préenregistrement, autorisation UNDSS, contrôle d’identité et alertes en direct pour la Maison des NU Abuja.');
       swap('.step b', ['L’hôte invite', 'La sécurité valide', 'Le portail vérifie']);
       swap('.step span', ['Préenregistrement visiteur', 'Approbation UNDSS', 'ID & badge au Portail 1']);
-      swap('#cardKicker span', 'Connexion personnel');
-      swap('#login_title', 'Bon retour');
-      swap('#login_sub', 'Saisissez votre e-mail professionnel des Nations Unies pour recevoir un lien de connexion unique sécurisé. Aucun mot de passe requis.');
-      swap('#ml_email_lbl', 'E-mail professionnel');
-      swap('#ml_hint', 'Utilisez votre adresse <b>@un.org</b>, <b>@undp.org</b> ou d’une autre agence NU.', true);
-      swap('#ml_submit_txt', 'Envoyer mon lien de connexion');
-      swap('.trust b', ['Sans mot de passe', 'Personnel NU uniquement', 'Lien à usage unique']);
+      swap('#cardKicker span', 'En développement');
+      swap('#login_title', 'Portail en cours de développement');
+      swap('#login_sub', 'La connexion du personnel et la démo interactive sont actuellement indisponibles pendant la mise en service du VMS de la Maison des NU Abuja.');
+      swap('#devNoticeBody', 'L’authentification est temporairement verrouillée pour tous les utilisateurs. Les informations publiques pour les visiteurs restent disponibles sur le portail principal.');
+      swap('#devRowLoginLbl', 'Authentification personnel');
+      swap('#devRowLoginVal', 'Désactivée');
+      swap('#devRowDemoLbl', 'Démo interactive');
+      swap('#devRowDemoVal', 'Restreinte');
+      swap('#devRowPublicLbl', 'Portail visiteurs & consignes');
+      swap('#devRowPublicVal', 'Disponible');
+      swap('#devReturnTxt', 'Retour au portail visiteurs');
+      swap('#demoGateLabel', 'Accès aperçu autorisé');
+      swap('#ml_email_lbl', 'E-mail autorisé');
+      swap('#ml_hint', 'Les liens de vérification sont délivrés exclusivement au compte d’aperçu autorisé.');
+      swap('#ml_submit_txt', 'Envoyer le lien d’aperçu');
       swap('#footBackLink', '← Portail public');
-      swap('#footAuthNote', 'Personnel autorisé uniquement');
+      swap('#footAuthNote', 'Maison des NU Abuja · Mise en service');
     };
 
     document.querySelectorAll('[data-set-lang]').forEach(function(b){
@@ -367,19 +432,55 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
   const auth = typeof firebase !== 'undefined' ? firebase.auth() : null;
 
   var linking = document.documentElement.className.indexOf('linking') >= 0;
+  var pageParams = new URLSearchParams(location.search);
+  var nextTarget = pageParams.get('next');
+  var wantsApp = nextTarget === 'app';
 
-  function goToPortal(){ 
+  // Under Development Lockdown: ONLY skillschule@gmail.com may authenticate or access the demo.
+  // Must match ALLOWED_EMAILS in un-house-access.html and isAuthorizedDev() in firestore.rules.
+  var ALLOWED_EMAILS = ['skillschule@gmail.com'];
+  function isAllowedEmail(em){
+    em = (em || '').trim().toLowerCase();
+    return !!em && ALLOWED_EMAILS.indexOf(em) >= 0;
+  }
+  function isAuthorizedUser(u){
+    return !!(u && u.email && u.emailVerified && isAllowedEmail(u.email));
+  }
+  function underDevError(){
+    var fr = document.documentElement.lang === 'fr';
+    return fr
+      ? 'Ce portail est actuellement en cours de développement. La connexion est désactivée pour le moment.'
+      : 'This website is currently under development. Sign-in and demo access are disabled.';
+  }
+
+  // Toggle discreet authorized preview form
+  var gateToggle = document.getElementById('demoGateToggle');
+  var gateBody = document.getElementById('demoGateBody');
+  if (gateToggle && gateBody) {
+    gateToggle.addEventListener('click', function(){
+      var open = gateBody.hidden;
+      gateBody.hidden = !open;
+      gateToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        var inp = document.getElementById('ml_email');
+        if (inp) inp.focus();
+      }
+    });
+  }
+
+  function goToPortal(){
+    var path = wantsApp ? '/app' : '/app?demo';
     var target = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-      ? '/app'
-      : (location.origin.includes('unhousengvms.com') ? '/app' : 'https://unhousengvms.com/app');
-    location.replace(target); 
+      ? path
+      : (location.origin.includes('unhousengvms.com') ? path : 'https://unhousengvms.com' + path);
+    location.replace(target);
   }
 
   function linkFailed(msg){
     document.documentElement.classList.add('link-interactive');
     document.getElementById('link_spinner').style.display = 'none';
     document.getElementById('link_confirm').style.display = 'none';
-    document.getElementById('link_title').textContent = 'This sign-in link can’t be used';
+    document.getElementById('link_title').textContent = 'Access unavailable';
     document.getElementById('link_sub').textContent = '';
     var e = document.getElementById('link_err');
     e.className = 'form-message err'; e.style.display = 'block'; e.textContent = msg;
@@ -394,18 +495,26 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
       return 'That email address does not match the one this link was sent to.';
     if (c === 'auth/network-request-failed')
       return 'No internet connection. Please check your connection and try again.';
-    return 'We could not sign you in with this link. Please request a new one.';
+    return 'We could not sign you in with this link. Please try again.';
   }
 
   function completeLink(email){
+    if (!isAllowedEmail(email)) {
+      linkFailed(underDevError());
+      return;
+    }
     var linkHref = window.__UNH_MAGIC_LINK_HREF__ || location.href;
     document.documentElement.classList.remove('link-interactive');
     document.getElementById('link_confirm').style.display = 'none';
     document.getElementById('link_spinner').style.display = 'block';
     document.getElementById('link_title').textContent = 'Signing you in…';
-    document.getElementById('link_sub').textContent = 'Verifying your secure credentials. Opening the VMS portal…';
+    document.getElementById('link_sub').textContent = 'Verifying your secure credentials. Opening the demo…';
     auth.signInWithEmailLink(email, linkHref)
-      .then(function(){
+      .then(function(res){
+        var u = (res && res.user) || auth.currentUser;
+        if (!isAuthorizedUser(u)) {
+          return auth.signOut().then(function(){ linkFailed(underDevError()); });
+        }
         delete window.__UNH_MAGIC_LINK_HREF__;
         try {
           window.localStorage.removeItem('emailForSignIn');
@@ -413,22 +522,27 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
           window.sessionStorage.removeItem('linkEmail');
         } catch (e) {}
         document.getElementById('link_title').textContent = 'Authenticated';
-        document.getElementById('link_sub').textContent = 'Welcome back. Loading operations dashboard…';
+        document.getElementById('link_sub').textContent = 'Authorized preview verified. Loading…';
         goToPortal();
       })
       .catch(function(err){ linkFailed(linkErrorText(err)); });
   }
 
   if (auth && linking) {
-    // Opened from a sign-in email. If this browser is already signed in, the link isn't needed: go straight in.
     var firstCheck = auth.onAuthStateChanged(function(u){
       firstCheck();
-      if (u) { goToPortal(); return; }
+      if (u) {
+        if (isAuthorizedUser(u)) { goToPortal(); return; }
+        auth.signOut().catch(function(){});
+      }
       handleLink();
     });
   } else if (auth) {
-    // Already signed in: skip the form.
-    auth.onAuthStateChanged(function(u){ if (u) goToPortal(); });
+    auth.onAuthStateChanged(function(u){
+      if (!u) return;
+      if (isAuthorizedUser(u)) { goToPortal(); return; }
+      auth.signOut().catch(function(){});
+    });
   }
 
   function handleLink() {
@@ -449,11 +563,10 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
       if (savedEmail) {
         completeLink(savedEmail);
       } else {
-        // Link opened on another device or browser: ask for the address on the page, not in a popup.
         document.documentElement.classList.add('link-interactive');
         document.getElementById('link_spinner').style.display = 'none';
         document.getElementById('link_title').textContent = 'Confirm your email';
-        document.getElementById('link_sub').textContent = 'For your security, please enter the email address this sign-in link was sent to.';
+        document.getElementById('link_sub').textContent = 'Please enter the authorized email address this link was sent to.';
         document.getElementById('link_confirm').style.display = 'block';
         document.getElementById('link_email').focus();
         document.getElementById('link_confirm').addEventListener('submit', function(e){
@@ -465,42 +578,23 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
     }
   }
 
-  // Microsoft 365 Entra ID SSO
+  // Microsoft 365 Entra ID SSO disabled during development
   var msBtn = document.getElementById('ms_go');
-  if (msBtn && auth) {
-    msBtn.addEventListener('click', async function() {
-      var p = new firebase.auth.OAuthProvider('microsoft.com');
-      p.setCustomParameters({
-        tenant: (window.MS_SIGNIN && window.MS_SIGNIN.tenant) || 'organizations',
-        prompt: 'select_account'
-      });
-      try {
-        await auth.signInWithPopup(p);
-      } catch (x) {
-        if (x.code === 'auth/popup-blocked' || x.code === 'auth/operation-not-supported-in-this-environment') {
-          auth.signInWithRedirect(p);
-        } else {
-          var errDiv = document.getElementById('ml_err');
-          if (errDiv) {
-            errDiv.className = 'form-message error';
-            errDiv.style.display = 'block';
-            errDiv.textContent = x.code === 'auth/operation-not-allowed'
-              ? "Microsoft sign-in is pending administrator activation in Firebase Auth."
-              : (x.message || 'Authentication error.');
-          }
-        }
+  if (msBtn) {
+    msBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      var errDiv = document.getElementById('ml_err');
+      if (errDiv) {
+        errDiv.className = 'form-message error';
+        errDiv.style.display = 'block';
+        errDiv.textContent = underDevError();
       }
     });
   }
 
   var formMl = document.getElementById('form_ml');
 
-  // Only UN agency addresses (plus the test account) may sign in. Must match unEmail() in firestore.rules.
-  var UN_EMAIL_RE = /^[^@\s]+@([a-z0-9-]+\.)*(undp\.org|un\.org|who\.int|unicef\.org|wfp\.org|unhcr\.org|unfpa\.org|unaids\.org|unodc\.org|unesco\.org|ilo\.org|fao\.org|unwomen\.org|iom\.int)$/i;
-  var TEST_EMAILS = ['skillschule@gmail.com'];
-  function isAllowedEmail(em){ em = (em || '').trim(); return UN_EMAIL_RE.test(em) || TEST_EMAILS.indexOf(em.toLowerCase()) >= 0; }
-
-  // Magic Link Submit
+  // Magic Link Submit (strictly limited to skillschule@gmail.com)
   formMl.addEventListener('submit', function(e){
     e.preventDefault();
     var email = document.getElementById('ml_email').value.trim();
@@ -512,7 +606,7 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
     errEl.textContent = '';
     if (!isAllowedEmail(email)) {
       errEl.className = 'form-message err';
-      errEl.textContent = 'Please use your official UN email address (e.g. @un.org, @undp.org).';
+      errEl.textContent = underDevError();
       return;
     }
     btn.disabled = true;
@@ -527,8 +621,9 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
     var canonicalOrigin = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
       ? location.origin
       : 'https://unhousengvms.com';
+    var destQuery = wantsApp ? '/app?auth_email=' : '/app?demo&auth_email=';
     var actionCodeSettings = {
-      url: canonicalOrigin + '/app?auth_email=' + encodeURIComponent(email),
+      url: canonicalOrigin + destQuery + encodeURIComponent(email),
       handleCodeInApp: true
     };
 
@@ -547,14 +642,10 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
         }
         formMl.innerHTML = '<div class="form-message ok" style="text-align:left;line-height:1.5">' +
           '<div style="font-size:15px;font-weight:700;margin-bottom:4px">✉️ Check your inbox!</div>' +
-          'A secure one-time authentication link has been dispatched to <b>' + email + '</b>.<br>' +
-          '<div style="background:rgba(2,132,199,0.08);border:1px solid rgba(2,132,199,0.25);border-radius:8px;padding:8px 10px;margin-top:10px;font-size:11.5px;color:#0369a1;line-height:1.4">' +
-          '<b>ℹ️ Enterprise Email Delivery Advisory:</b><br>' +
-          'Enterprise security filters (Microsoft 365 Defender / Proofpoint) scan external authentication links and may delay delivery by 1–3 minutes. If not visible immediately, please check your Outlook Junk / Quarantine folder.' +
-          '</div>' +
+          'A secure one-time preview link has been sent to <b>' + email.replace(/[<>&"']/g, '') + '</b>.<br>' +
           '<small style="color:#15803d;display:block;margin-top:8px">Valid for 15 minutes.</small>' +
           '</div>' +
-          '<div style="text-align:center;margin-top:14px"><a href="login.html" style="font-size:12.5px;color:#0284c7;font-weight:700;text-decoration:none">← Send another link</a></div>';
+          '<div style="text-align:center;margin-top:14px"><a href="/login" style="font-size:12.5px;color:#0284c7;font-weight:700;text-decoration:none">← Back</a></div>';
       })
       .catch(function(err){
         btn.disabled = false;

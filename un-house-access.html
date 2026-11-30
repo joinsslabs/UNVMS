@@ -8,8 +8,11 @@
 <script>
 if(/[?&]mode=signIn\b/.test(location.search)&&/[?&]oobCode=/.test(location.search)){
   window.__UNH_MAGIC_LINK_HREF__=location.href;
+  window.__UNH_MAGIC_LINK_DEMO__=/[?&]demo\b/.test(location.search);
   document.documentElement.classList.add("magic-auth");
-  try{history.replaceState(null,"",location.pathname+(location.hash||""))}catch(e){}
+  try{history.replaceState(null,"",location.pathname+(window.__UNH_MAGIC_LINK_DEMO__?"?demo":"")+(location.hash||""))}catch(e){}
+} else if(/[?&](demo|pass=demo|invite=demo)\b/i.test(location.search)){
+  document.documentElement.classList.add("magic-auth");
 }
 </script>
 </head><body>
@@ -1269,58 +1272,27 @@ function act(v,action,extra={}){
 }
 async function connect(){
   const QS=new URLSearchParams(location.search);
-  if(QS.has("demo")&&!QS.get("pass")&&!QS.has("rules")){ startDemo(); if(QS.has("wall")) enterWall(); return; }
   if(window.FIREBASE_CONFIG&&window.firebase&&!/PASTE/.test(window.FIREBASE_CONFIG.apiKey||"")) return connectFirebase();
-  const passCode=QS.get("pass");
-  if(passCode){
-    if(passCode==="demo"){ try{const p=JSON.parse(decodeURIComponent(escape(atob(QS.get("d")||""))));db={collection:()=>({doc:()=>({onSnapshot:f=>{f({exists:true,id:"demo",data:()=>p});return()=>{}}})})}}catch(e){} }
-    document.body.classList.add("guest-mode","pass-mode"); $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML=""; $("#nav").style.display="none"; setSync(true,"Visitor pass"); return showPass(passCode);
-  }
-  if(QS.has("rules")){ document.body.classList.add("guest-mode"); $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML=""; setSync(true,"Visitor rules"); return showRules(); }
-  if(!db){ visitors=sampleData(); staffList=(demoData().staff||[]); setSync(false,"Demo mode · changes stay on this device"); render(); return; }
-  setSync(false,"Loading shared records…");
-  const timer=setTimeout(()=>setSync(false,"Shared records not reachable yet"),10000);
-  db.collection("visitors").onSnapshot(snap=>{
-    visitors=snap.docs.map(d=>({...d.data(),id:d.id}));
-    if(!snap.metadata.fromCache){clearTimeout(timer);setSync(true,"Live · all stations synced")}
-    render();
-  },e=>{clearTimeout(timer);setSync(false,"Sync stopped ("+e.code+")")});
+  if(QS.has("rules")){ document.body.classList.add("guest-mode"); $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML=""; setSync(true,"Visitor rules"); hideAuthOverlay(); return showRules(); }
+  // Under development lockdown: never fall back to unauthenticated demo mode.
+  hideAuthOverlay();
+  return showLogin();
 }
 /* ---------- Firebase: sign-in, staff profile, role-scoped data ---------- */
 function connectFirebase(){
-  firebase.initializeApp(window.FIREBASE_CONFIG);
+  if(!firebase.apps.length) firebase.initializeApp(window.FIREBASE_CONFIG);
   fb=firebase; db=firebase.firestore();
   db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
   const QS=new URLSearchParams(location.search);
   db.collection("config").doc("settings").onSnapshot(s=>{applySettings(s.data());if(me&&me.role!=="pending")render();if(QS.has("rules"))showRules()},()=>{});
-  if(QS.has("rules")){ document.body.classList.add("guest-mode"); $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML=""; setSync(true,"Visitor rules"); return showRules(); }
+  if(QS.has("rules")){ document.body.classList.add("guest-mode"); $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML=""; setSync(true,"Visitor rules"); hideAuthOverlay(); return showRules(); }
   const passCode=QS.get("pass");
-  if(passCode==="demo"){
-    try{
-      const p=JSON.parse(decodeURIComponent(escape(atob(QS.get("d")||""))));
-      db={collection:()=>({doc:()=>({onSnapshot:f=>{f({exists:true,id:"demo",data:()=>p});return()=>{}}})})};
-    }catch(e){}
-    document.body.classList.add("guest-mode","pass-mode");
-    $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML=""; $("#nav").style.display="none";
-    setSync(true,"Visitor pass (demo preview)");
-    return showPass(passCode);
-  }
-  if(QS.get("invite")==="demo"){
-    try{
-      const inv=unb64(QS.get("d")||"");
-      db={collection:()=>({doc:()=>({get:async()=>({exists:true,id:inv.id,data:()=>inv}),
-        update:async p=>{ try{localStorage.setItem("unhDemoInvite:"+inv.id,JSON.stringify({...p,at:now()}))}catch(e){} }})})};
-    }catch(e){}
-    document.body.classList.add("guest-mode"); $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML="";
-    setSync(false,"Visitor pre-registration"); return showInvite("demo");
-  }
-  if(passCode){ document.body.classList.add("guest-mode","pass-mode"); $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML=""; $("#nav").style.display="none"; setSync(true,"Visitor pass"); return showPass(passCode); }
-  const inviteTok=new URLSearchParams(location.search).get("invite");
-  if(inviteTok==="demo"){ try{ const inv=unb64(QS.get("d")||"");
-      db={collection:()=>({doc:()=>({get:async()=>({exists:true,id:inv.id,data:()=>inv}),
-        update:async p=>{ try{localStorage.setItem("unhDemoInvite:"+inv.id,JSON.stringify({...p,at:now()}))}catch(e){} }})})};
-    }catch(e){} }
-  if(inviteTok){ document.body.classList.add("guest-mode"); $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML=""; setSync(false,"Visitor pre-registration"); return showInvite(inviteTok); }
+  const inviteTok=QS.get("invite");
+  const isDemoPass=!!(passCode&&passCode.toLowerCase()==="demo");
+  const isDemoInvite=!!(inviteTok&&inviteTok.toLowerCase()==="demo");
+  const isDemoMode=(QS.has("demo")||!!window.__UNH_MAGIC_LINK_DEMO__)&&!passCode&&!inviteTok&&!QS.has("rules");
+  if(passCode&&!isDemoPass){ document.body.classList.add("guest-mode","pass-mode"); $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML=""; $("#nav").style.display="none"; setSync(true,"Visitor pass"); hideAuthOverlay(); return showPass(passCode); }
+  if(inviteTok&&!isDemoInvite){ document.body.classList.add("guest-mode"); $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML=""; setSync(false,"Visitor pre-registration"); hideAuthOverlay(); return showInvite(inviteTok); }
   $("#demoSel").hidden=true; $("#demoSel").style.display="none";
   setSync(false,"Not signed in");
   // Magic link: use captured URL from <head>, complete sign-in silently in the background, and scrub URL.
@@ -1330,17 +1302,63 @@ function connectFirebase(){
   if(linkPending){
     document.documentElement.classList.add("magic-auth");
     showAuthOverlay("","",{silent:true,timeout:20000});
-    try{ history.replaceState(null,"",location.pathname+(location.hash||"")); }catch(e){}
+    try{ history.replaceState(null,"",location.pathname+(isDemoMode?"?demo":"")+(location.hash||"")); }catch(e){}
     finishEmailLink(linkHref);
   }
   firebase.auth().onAuthStateChanged(async u=>{
     if(!u&&linkPending){ linkPending=false; return; }
     unsubs.forEach(f=>f()); unsubs=[]; visitors=[]; staffList=[]; accessLogs=[]; accessBlocks=[]; me=null;
-    if(!u){ hideAuthOverlay(); $("#who").hidden=true; return showLogin(); }
+    if(!u){
+      $("#who").hidden=true;
+      if((isDemoMode||isDemoPass||isDemoInvite)&&!location.search.includes("inline_login")){
+        try{ location.replace("login.html?next=demo"); return; }catch(_){}
+      }
+      hideAuthOverlay();
+      return showLogin();
+    }
+    // Under Development Lockdown: strictly allow only verified skillschule@gmail.com
+    if(!isAuthorizedUser(u)){
+      try{ await firebase.auth().signOut(); }catch(_){}
+      $("#who").hidden=true;
+      if(!location.search.includes("inline_login")){
+        try{ location.replace((isDemoMode||isDemoPass||isDemoInvite)?"login.html?next=demo":"login.html"); return; }catch(_){}
+      }
+      hideAuthOverlay();
+      return showLogin("in", "This website is currently under development. Sign-in and demo access are restricted.");
+    }
+    if(isDemoPass){
+      try{
+        const p=JSON.parse(decodeURIComponent(escape(atob(QS.get("d")||""))));
+        db={collection:()=>({doc:()=>({onSnapshot:f=>{f({exists:true,id:"demo",data:()=>p});return()=>{}}})})};
+      }catch(e){}
+      document.body.classList.add("guest-mode","pass-mode");
+      $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML=""; $("#nav").style.display="none";
+      setSync(true,"Visitor pass (demo preview)");
+      hideAuthOverlay();
+      return showPass(passCode);
+    }
+    if(isDemoInvite){
+      try{
+        const inv=unb64(QS.get("d")||"");
+        db={collection:()=>({doc:()=>({get:async()=>({exists:true,id:inv.id,data:()=>inv}),
+          update:async p=>{ try{localStorage.setItem("unhDemoInvite:"+inv.id,JSON.stringify({...p,at:now()}))}catch(e){} }})})};
+      }catch(e){}
+      document.body.classList.add("guest-mode"); $("#demoSel").style.display="none"; $("#who").hidden=true; $("#nav").innerHTML="";
+      setSync(false,"Visitor pre-registration");
+      hideAuthOverlay();
+      return showInvite("demo");
+    }
+    if(isDemoMode){
+      delete window.__UNH_MAGIC_LINK_DEMO__;
+      startDemo();
+      if(QS.has("wall")) enterWall();
+      hideAuthOverlay();
+      return;
+    }
     setSync(false,"Loading your profile…");
     try{ me=await ensureStaff(u); }catch(e){ hideAuthOverlay(); return showGate("We couldn't load your staff profile.",e.message||e.code); }
     $("#who").hidden=false;
-    $("#who").innerHTML=`<span>${esc(me.name)} · ${esc(ROLES[me.role]||me.role)}</span><button class="btn" id="signOut" style="background:#ffffff1a;color:#fff;border-color:#ffffff40">Sign out</button>`;
+    $("#who").innerHTML=`<span>${esc(me.name)} · ${esc(ROLES[me.role]||me.role)}</span><a class="btn" href="?demo" style="background:#ffffff1a;color:#fff;border-color:#ffffff40;text-decoration:none">Demo</a><button class="btn" id="signOut" style="background:#ffffff1a;color:#fff;border-color:#ffffff40">Sign out</button>`;
     $("#signOut").onclick=()=>firebase.auth().signOut();
     if(me.active===false){ hideAuthOverlay(); return showGate("Your account has been deactivated.","Ask an Administrator if you need access again."); }
     if(me.role==="pending"){ hideAuthOverlay(); return showGate("Your account is waiting for a role.","An Administrator will assign your station or role. This page updates as soon as they do.",true); }
@@ -1348,11 +1366,12 @@ function connectFirebase(){
     hideAuthOverlay();
   });
 }
-// Must match unEmail() in firestore.rules.
-const UN_EMAIL_RE=/^[^@\s]+@([a-z0-9-]+\.)*(undp\.org|un\.org|who\.int|unicef\.org|wfp\.org|unhcr\.org|unfpa\.org|unaids\.org|unodc\.org|unesco\.org|ilo\.org|fao\.org|unwomen\.org|iom\.int)$/i;
-// Non-UN addresses allowed in for testing. Must match unEmail() in firestore.rules.
+// Under Development Lockdown: restrict all sign-in & demo access exclusively to skillschule@gmail.com.
+// Original UN agency regex preserved for re-enabling at launch:
+// const UN_EMAIL_RE=/^[^@\s]+@([a-z0-9-]+\.)*(undp\.org|un\.org|who\.int|unicef\.org|wfp\.org|unhcr\.org|unfpa\.org|unaids\.org|unodc\.org|unesco\.org|ilo\.org|fao\.org|unwomen\.org|iom\.int)$/i;
 const TEST_EMAILS=["skillschule@gmail.com"];
-const isAllowedEmail=em=>!!em&&(UN_EMAIL_RE.test(em.trim())||TEST_EMAILS.includes(em.trim().toLowerCase()));
+const isAllowedEmail=em=>!!em&&TEST_EMAILS.includes(em.trim().toLowerCase());
+const isAuthorizedUser=u=>!!(u&&u.email&&u.emailVerified&&isAllowedEmail(u.email));
 // Invite lock: an invite can be tied to the visitor's email or phone. Only a SHA-256 hash is stored.
 // Emails: trimmed, lower case. Phones: digits only, last 10 (so +234 803…, 0803… and 803… all match).
 const lockNorm=v=>{v=String(v||"").trim().toLowerCase(); if(!v) return ""; if(v.includes("@")) return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?v:""; const d=v.replace(/\D/g,""); return d.length>=7?d.slice(-10):"";};
@@ -1362,10 +1381,10 @@ async function ensureStaff(u){
   let s=await ref.get();
   // Only an email address the person has proved they own (email-link sign-in) can become a host automatically.
   // Password accounts are not verified, so anyone could type a UN address; those wait for an admin.
-  const isUnEmail = !!(u.email && u.emailVerified && isAllowedEmail(u.email));
-  if(!s.exists && !isUnEmail){
+  const isUnEmail = isAuthorizedUser(u);
+  if(!isUnEmail){
     await firebase.auth().signOut();
-    throw new Error("Access is limited to official UN email addresses.");
+    throw new Error("This website is currently under development. Sign-in is disabled.");
   }
   if(!s.exists){
     const name=(u.displayName||sessionStorageGet("pendingName")||u.email.split("@")[0]).trim();
@@ -1406,17 +1425,21 @@ async function finishEmailLink(href){
   const email=linkEmailFrom(href);
   const done=()=>{ lsDel("linkEmail"); lsDel("emailForSignIn"); try{ sessionStorage.removeItem("emailForSignIn"); }catch(e){} };
   // Already signed in as this person (e.g. link clicked twice): nothing to do.
-  if(a.currentUser && email && (a.currentUser.email||"").toLowerCase()===email.toLowerCase()){ done(); return true; }
+  if(a.currentUser && email && (a.currentUser.email||"").toLowerCase()===email.toLowerCase()){
+    if(!isAllowedEmail(email)){ try{await a.signOut();}catch(_){} done(); hideAuthOverlay(); showLogin("in", "This website is currently under development. Sign-in is disabled."); return true; }
+    done(); return true;
+  }
   if(!email){ hideAuthOverlay(); showLinkConfirm(href); return true; }
+  if(!isAllowedEmail(email)){ done(); hideAuthOverlay(); showLogin("in", "This website is currently under development. Sign-in is disabled."); return true; }
   try{
     await a.signInWithEmailLink(email, href);
     done();
     // onAuthStateChanged loads the profile and dashboard, then removes the splash.
   } catch(e){
-    if(a.currentUser){ done(); return true; }
+    if(a.currentUser && isAuthorizedUser(a.currentUser)){ done(); return true; }
     hideAuthOverlay();
     if(e.code === "auth/invalid-action-code" || e.code === "auth/expired-action-code"){
-      showLogin("in", "That sign-in link has expired or was already used. Please request a fresh link below.");
+      showLogin("in", "That sign-in link has expired or was already used. Please request a fresh link.");
     } else if(e.code === "auth/invalid-email"){
       showLinkConfirm(href);
     } else {
@@ -1479,10 +1502,14 @@ function showLinkConfirm(href){
   $("#lc").onsubmit=async e=>{
     e.preventDefault();
     const em = $("#lc_email").value.trim();
+    if(!isAllowedEmail(em)){
+      $("#l_err").textContent="This website is currently under development. Sign-in is disabled.";
+      return;
+    }
     showAuthOverlay("","",{silent:true,timeout:20000});
     try{
       await firebase.auth().signInWithEmailLink(em, href);
-      history.replaceState(null,"",location.pathname);
+      history.replaceState(null,"",location.pathname+(window.__UNH_MAGIC_LINK_DEMO__?"?demo":""));
     }catch(x){
       hideAuthOverlay();
       $("#l_err").textContent=x.code==="auth/invalid-action-code"?"That link has expired or was already used. Go back and send a new one.":authMsg(x);
@@ -1903,74 +1930,60 @@ function showGate(title,msg,waiting){
   if(waiting) unsubs.push(db.collection("staff").doc(me.uid).onSnapshot(s=>{const d=s.data(); if(d&&d.role!=="pending") location.reload()}));
 }
 function showLogin(_m,msg){
-  if(!location.search.includes("demo") && !location.pathname.endsWith("login.html") && !location.search.includes("inline_login")){
-    try{ location.replace("login.html" + location.search); return; }catch(_){}
+  if(!location.pathname.endsWith("login.html") && !location.search.includes("inline_login")){
+    const wantsDemo = /[?&](demo|pass=demo|invite=demo)\b/i.test(location.search);
+    try{ location.replace("login.html" + (wantsDemo ? "?next=demo" : "")); return; }catch(_){}
   }
   $("#nav").innerHTML="";
-  $("#main").innerHTML=`<div style="max-width:460px;width:100%;margin:30px auto;border-radius:16px;box-shadow:0 16px 40px -10px rgba(15,23,42,0.16);overflow:hidden;border:1px solid #cbd5e1;background:var(--surface)">
-    
-    <!-- Diplomatic UN Masthead Banner -->
-    <div style="background:linear-gradient(135deg,#0f1a30 0%,#172542 100%);padding:24px 20px 20px;text-align:center;border-bottom:3px solid #0284c7;color:#fff">
-      <img src="un-emblem.svg" alt="United Nations" style="height:50px;width:auto;margin:0 auto 10px;display:block">
-      <div style="font-size:15px;font-weight:800;letter-spacing:.04em;color:#ffffff">UNITED NATIONS HOUSE ABUJA</div>
-      <div style="font-size:12px;font-weight:600;color:#94a3b8;margin-top:2px">Common Services · Operations Console Access</div>
-      <div style="margin-top:10px">
-        <span class="pill" style="font-size:10.5px;font-weight:700;background:rgba(255,255,255,0.12);color:#38bdf8;border:1px solid rgba(56,189,248,0.3)">
-          🛡️ UNDSS Security Level 2 · Authorized Staff Only
+  $("#main").innerHTML=`<div style="max-width:460px;width:100%;margin:32px auto;border-radius:20px;box-shadow:0 24px 60px -20px rgba(4,19,44,0.28);overflow:hidden;border:1px solid #e2e8f0;background:var(--surface)">
+    <div style="background:linear-gradient(145deg,#041e42 0%,#092653 60%,#0a3270 100%);padding:26px 22px 22px;text-align:center;border-bottom:4px solid #0284c7;color:#fff">
+      <img src="un-emblem.svg" alt="United Nations" style="height:48px;width:auto;margin:0 auto 10px;display:block;filter:brightness(0) invert(1)">
+      <div style="font-size:15px;font-weight:800;letter-spacing:.05em;color:#ffffff">UNITED NATIONS HOUSE ABUJA</div>
+      <div style="font-size:12px;font-weight:600;color:#bae6fd;margin-top:3px">Visitor Management System</div>
+      <div style="margin-top:12px">
+        <span class="pill" style="font-size:11px;font-weight:700;background:rgba(245,158,11,0.18);color:#fde68a;border:1px solid rgba(251,191,36,0.4);padding:4px 12px">
+          ● UNDER DEVELOPMENT
         </span>
       </div>
     </div>
 
-    <div style="padding:22px 24px">
-      <h1 style="font-size:18px;color:var(--navy);margin:0 0 4px">Passwordless Sign-In</h1>
-      <p class="sub" style="margin:0 0 16px;font-size:13px;color:#475569">Enter your official UN email address to receive an instant authentication link.</p>
+    <div style="padding:26px 26px 22px">
+      <h1 style="font-size:21px;font-weight:800;color:var(--navy);margin:0 0 8px;letter-spacing:-.02em">Portal Under Development</h1>
+      <p class="sub" style="margin:0 0 18px;font-size:13.5px;line-height:1.58;color:#475569">Staff sign-in and interactive demo access are currently disabled while UN House Abuja VMS completes commissioning.</p>
 
-      <form id="ml" style="display:flex;flex-direction:column;gap:14px">
-        <div class="f">
-          <label for="ml_email" style="font-size:12px;font-weight:700;color:var(--navy)">Work Email Address *</label>
-          <input id="ml_email" type="email" placeholder="name@un.org / name@undp.org" required autocomplete="username" value="${esc(sessionStorageGet("linkEmail")||"")}" style="height:40px;font-size:13.5px;border:1.5px solid #cbd5e1;border-radius:8px" autofocus>
-        </div>
-        <div id="l_err" class="small" style="color:var(--bad);font-weight:600">${esc(msg||"")}</div>
-        <button class="btn pri" type="submit" id="ml_go" style="height:42px;font-size:13.5px;font-weight:700;background:linear-gradient(135deg,#0284c7 0%,#0369a1 100%);border-radius:8px;box-shadow:0 4px 14px rgba(2,132,199,0.35);margin-top:4px">
-          ✉️ Send Secure Sign-In Link
-        </button>
-      </form>
-
-      <!-- Microsoft 365 Single Sign-On (Deferred for now - re-enable once UN ICT grants Entra ID tenant consent)
-      <div style="display:flex;align-items:center;gap:10px;margin:18px 0 12px" class="small">
-        <span style="flex:1;height:1px;background:var(--line)"></span>
-        <span style="color:var(--muted);font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.05em">Or Sign In With</span>
-        <span style="flex:1;height:1px;background:var(--line)"></span>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:12.5px;color:#334155;display:grid;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><b>Staff authentication</b><span style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700">Disabled</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #e2e8f0"><b>Interactive demo</b><span style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700">Restricted</span></div>
       </div>
-      <button class="btn" id="ms_go" style="width:100%;height:42px;justify-content:center;border:1.5px solid #cbd5e1;border-radius:8px;font-weight:700;font-size:13px;background:#ffffff;color:#1e293b;box-shadow:0 1px 3px rgba(0,0,0,0.06);display:flex;align-items:center;gap:10px;cursor:pointer">
-        <svg width="18" height="18" viewBox="0 0 21 21"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
-        <span>Sign in with Microsoft 365 (UN Work Account)</span>
-      </button>
-      <p style="text-align:center;font-size:11.5px;color:#0369a1;margin:6px 0 0;line-height:1.4">
-        🔐 Use your existing official UN email (<code>@undp.org</code>, <code>@who.int</code>, <code>@unicef.org</code>, <code>@un.org</code>). No separate email or password required.
-      </p>
-      -->
 
-      <div style="margin-top:20px;padding-top:14px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px" class="small">
-        <a href="index.html" style="color:#0284c7;font-weight:600;text-decoration:none">← Return to UN House Portal</a>
-        <span style="color:var(--muted);font-size:11.5px">Built with Security and Data Protection Principles in Mind</span>
-      </div>
+      <a href="index.html" class="btn pri" style="width:100%;height:44px;justify-content:center;font-size:13.5px;font-weight:700;background:linear-gradient(135deg,#041e42 0%,#092653 100%);border-radius:10px;text-decoration:none">
+        ← Return to Visitor Portal
+      </a>
+
+      <details style="margin-top:18px;padding-top:14px;border-top:1px dashed #e2e8f0">
+        <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:#64748b;list-style:none">Authorized preview access ▾</summary>
+        <form id="ml" style="display:flex;flex-direction:column;gap:12px;margin-top:12px;padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px">
+          <div class="f">
+            <label for="ml_email" style="font-size:12px;font-weight:700;color:var(--navy)">Authorized Email *</label>
+            <input id="ml_email" type="email" placeholder="Enter authorized preview email" required autocomplete="username" value="" style="height:40px;font-size:13.5px;border:1.5px solid #cbd5e1;border-radius:8px">
+          </div>
+          <div id="l_err" class="small" style="color:var(--bad);font-weight:600">${esc(msg||"")}</div>
+          <button class="btn pri" type="submit" id="ml_go" style="height:42px;font-size:13.5px;font-weight:700;background:linear-gradient(135deg,#0284c7 0%,#0369a1 100%);border-radius:8px">
+            Send Preview Link →
+          </button>
+        </form>
+      </details>
     </div>
   </div>`;
 
-
-  const ms=$("#ms_go"); if(ms) ms.onclick=async()=>{const p=new firebase.auth.OAuthProvider("microsoft.com");
-    if(window.MS_SIGNIN.tenant) p.setCustomParameters({tenant:window.MS_SIGNIN.tenant,prompt:"select_account"});
-    try{await firebase.auth().signInWithPopup(p)}catch(x){if(x.code==="auth/popup-blocked"||x.code==="auth/operation-not-supported-in-this-environment")firebase.auth().signInWithRedirect(p);else $("#l_err").textContent=x.code==="auth/operation-not-allowed"?"Microsoft sign-in isn't set up in Firebase yet.":authMsg(x)}};
-
-  $("#ml").onsubmit=async e=>{e.preventDefault();const em=$("#ml_email").value.trim(),nm=$("#ml_name")?$("#ml_name").value.trim():"";
-    $("#l_err").textContent="";if(!isAllowedEmail(em)){$("#l_err").textContent="Please use your official UN email address (e.g. @un.org, @undp.org).";return;}$("#ml_go").setAttribute("disabled","");
+  $("#ml").onsubmit=async e=>{e.preventDefault();const em=$("#ml_email").value.trim();
+    $("#l_err").textContent="";if(!isAllowedEmail(em)){$("#l_err").textContent="This website is currently under development. Sign-in and demo access are disabled.";return;}$("#ml_go").setAttribute("disabled","");
     try{
       const canonicalOrigin = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
         ? location.origin
         : "https://unhousengvms.com";
       await firebase.auth().sendSignInLinkToEmail(em,{
-        url: canonicalOrigin + "/app?auth_email=" + encodeURIComponent(em),
+        url: canonicalOrigin + "/app?demo&auth_email=" + encodeURIComponent(em),
         handleCodeInApp: true
       });
       lsSet("linkEmail",em);
@@ -1978,30 +1991,18 @@ function showLogin(_m,msg){
         localStorage.setItem("emailForSignIn",em);
         sessionStorage.setItem("emailForSignIn",em);
       }catch(e){}
-      if(nm) {
-        lsSet("pendingName",nm);
-        try{
-          localStorage.setItem("pendingName",nm);
-          sessionStorage.setItem("pendingName",nm);
-        }catch(e){}
-      }
-      $("#main").innerHTML=`<div style="max-width:460px;width:100%;margin:30px auto;border-radius:16px;box-shadow:0 16px 40px -10px rgba(15,23,42,0.16);overflow:hidden;border:1px solid #cbd5e1;background:var(--surface)">
-        <div style="background:linear-gradient(135deg,#0f1a30 0%,#172542 100%);padding:22px 20px;text-align:center;border-bottom:3px solid #0284c7;color:#fff">
-          <img src="un-emblem.svg" alt="United Nations" style="height:46px;width:auto;margin:0 auto 8px;display:block">
+      $("#main").innerHTML=`<div style="max-width:460px;width:100%;margin:30px auto;border-radius:18px;box-shadow:0 16px 40px -10px rgba(15,23,42,0.16);overflow:hidden;border:1px solid #cbd5e1;background:var(--surface)">
+        <div style="background:linear-gradient(135deg,#041e42 0%,#092653 100%);padding:22px 20px;text-align:center;border-bottom:3px solid #0284c7;color:#fff">
+          <img src="un-emblem.svg" alt="United Nations" style="height:46px;width:auto;margin:0 auto 8px;display:block;filter:brightness(0) invert(1)">
           <div style="font-size:15px;font-weight:800;color:#fff">CHECK YOUR INBOX</div>
         </div>
         <div style="padding:24px">
-          <div style="width:48px;height:48px;border-radius:12px;background:#e0f2fe;display:grid;place-items:center;font-size:24px;margin-bottom:14px">📧</div>
-          <h2 style="font-size:18px;color:var(--navy);margin:0 0 6px">Authentication link dispatched</h2>
+          <h2 style="font-size:18px;color:var(--navy);margin:0 0 6px">Preview link dispatched</h2>
           <p class="sub" style="margin:0 0 16px;font-size:13.5px;line-height:1.5;color:#334155">
-            We sent a one-time sign-in link to <b style="color:var(--navy)">${esc(em)}</b>. Open it on this device — you'll be signed in automatically, and this page will continue to your station on its own.
+            We sent a one-time preview link to <b style="color:var(--navy)">${esc(em)}</b>. Open it on this device to access the demo.
           </p>
-          <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:8px;font-size:12px;color:var(--muted);line-height:1.4;margin-bottom:18px">
-            • Valid for 15 minutes · Single-use token.<br>
-            • Nothing arrived? Check your spam/junk folder.
-          </div>
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <a href="#" id="ml_again" class="btn" style="font-size:12px">← Send another link</a>
+            <a href="#" id="ml_again" class="btn" style="font-size:12px">← Back</a>
             <a href="index.html" class="btn pri" style="font-size:12px">Home Page</a>
           </div>
         </div>
@@ -7368,6 +7369,11 @@ window.addEventListener("storage",e=>{
   }
 });
 function startDemo(){
+  const authUser = (window.firebase && firebase.apps && firebase.apps.length) ? firebase.auth().currentUser : null;
+  if(!isAuthorizedUser(authUser)){
+    try{ location.replace("login.html?next=demo"); }catch(_){}
+    return;
+  }
   DEMO=true; fb={demo:true}; db=demoDb();
   me={uid:"demo-fsm",name:"FSM (demo)",role:"sec_admin",email:"fsm@un.org",agency:"UNDSS",active:true};
   const saved=loadDemo(), d=saved||demoData(); allVisitors=d.visitors; visitors=allVisitors; watchlist=d.watchlist||[]; deliveries=d.deliveries||[]; handovers=d.handovers||[];
@@ -7383,7 +7389,8 @@ function startDemo(){
   $("#demoSel").style.display="none";
   setSync(false,"Demo · sample data · nothing is saved");
   $("#who").hidden=false;
-  $("#who").innerHTML=`<label class="small" for="demoRole" style="opacity:.8">View as</label><select id="demoRole" class="sitepick">${demoRoles.map(r=>`<option value="${r}">${esc(ROLES[r])}</option>`).join("")}</select>`;
+  $("#who").innerHTML=`<label class="small" for="demoRole" style="opacity:.8">View as</label><select id="demoRole" class="sitepick">${demoRoles.map(r=>`<option value="${r}">${esc(ROLES[r])}</option>`).join("")}</select><button class="btn" id="demoSignOut" style="background:#ffffff1a;color:#fff;border-color:#ffffff40">Sign out</button>`;
+  $("#demoSignOut").onclick=()=>firebase.auth().signOut().then(()=>location.replace("login.html"));
   $("#demoRole").onchange=e=>{me.role=e.target.value;me.name=ROLES[me.role].replace(/ \(.+\)/,"")+" (demo)";me.agency=getStaffAgency(me.name, me.role, me.email);goView(defaultView());toast("Now viewing as "+ROLES[me.role]+". The menu shows only what this role can do.")};
   const open=document.createElement("button");open.id="tourOpen";open.className="btn pri";open.textContent="Guided demo";open.hidden=true;document.body.appendChild(open);
   open.onclick=()=>{open.hidden=true;$("#tour").hidden=false};
