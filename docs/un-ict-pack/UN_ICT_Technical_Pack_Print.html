@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UN House Abuja VMS — UN ICT Technical Working Session Pack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #041e42;
+    --navy-mid: #0c3266;
+    --un-blue: #009edb;
+    --un-blue-soft: #eef8fd;
+    --ink: #1e293b;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --line-soft: #e2e8f0;
+    --bg-soft: #f8fafc;
+    --amber-bg: #fffbeb;
+    --amber-border: #f59e0b;
+    --amber-ink: #92400e;
+    --green-bg: #f0fdf4;
+    --green-ink: #166534;
+    --red-bg: #fef2f2;
+    --red-ink: #991b1b;
+    --font-sans: "Roboto", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    --font-cond: "Roboto Condensed", "Roboto", "Segoe UI", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #e2e8f0;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    line-height: 1.52;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* On-screen toolbar (hidden in print) */
+  .screen-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    color: #fff;
+    border-bottom: 3px solid var(--un-blue);
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 18px rgba(4, 30, 66, 0.28);
+  }
+  .tb-left { display: flex; flex-direction: column; gap: 2px; }
+  .tb-title { font-family: var(--font-cond); font-size: 15px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  .tb-hint { font-size: 12px; color: #cbd5e1; }
+  .tb-nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tb-nav a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .tb-nav a:hover { background: rgba(0, 158, 219, 0.35); color: #fff; }
+  .print-btn {
+    background: var(--un-blue);
+    color: #fff;
+    border: 0;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 4px 12px rgba(0, 158, 219, 0.35);
+  }
+  .print-btn:hover { background: #0284c7; }
+
+  /* Sheet container */
+  .pack-wrap {
+    max-width: 920px;
+    margin: 24px auto 48px;
+    background: #fff;
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.14);
+  }
+
+  .doc-section {
+    padding: 42px 52px;
+    border-bottom: 10px solid #e2e8f0;
+  }
+  .doc-section:last-child { border-bottom: 0; }
+
+  /* Cover page */
+  .cover-page {
+    padding: 54px 52px 46px;
+    border-bottom: 10px solid #e2e8f0;
+    position: relative;
+  }
+  .cover-accent {
+    height: 6px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--un-blue) 70%, #38bdf8 100%);
+    margin: -54px -52px 34px;
+  }
+  .cover-kicker {
+    font-family: var(--font-cond);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--un-blue);
+    margin-bottom: 10px;
+  }
+  .cover-title {
+    font-family: var(--font-cond);
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 10px;
+  }
+  .cover-subtitle {
+    font-size: 16px;
+    color: var(--muted);
+    margin: 0 0 26px;
+    font-weight: 400;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 24px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line-soft);
+    border-left: 4px solid var(--un-blue);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-size: 13px;
+  }
+  .meta-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  /* Section Headers */
+  .doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2.5px solid var(--navy);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    gap: 16px;
+  }
+  .doc-ref {
+    font-family: var(--font-cond);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--un-blue);
+    margin-bottom: 4px;
+  }
+  .doc-header h1 {
+    font-family: var(--font-cond);
+    font-size: 24px;
+    line-height: 1.18;
+    color: var(--navy);
+    margin: 0;
+  }
+  .doc-header-meta {
+    text-align: right;
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  h2 {
+    font-family: var(--font-cond);
+    font-size: 16.5px;
+    color: var(--navy);
+    margin: 22px 0 9px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line-soft);
+    letter-spacing: 0.01em;
+  }
+  h3 {
+    font-size: 14px;
+    color: var(--navy-mid);
+    margin: 15px 0 6px;
+  }
+  p { margin: 0 0 10px; }
+  ul, ol { margin: 0 0 12px; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+
+  /* Callouts */
+  .callout {
+    background: var(--un-blue-soft);
+    border: 1px solid #bae6fd;
+    border-left: 4px solid var(--un-blue);
+    padding: 12px 15px;
+    margin: 14px 0 16px;
+    border-radius: 0 4px 4px 0;
+    font-size: 13px;
+  }
+  .callout-warn {
+    background: var(--amber-bg);
+    border: 1px solid #fde68a;
+    border-left: 4px solid var(--amber-border);
+    color: var(--amber-ink);
+    padding: 12px 15px;
+    margin: 14px 0 16px;
+    border-radius: 0 4px 4px 0;
+    font-size: 13px;
+  }
+  .callout strong, .callout-warn strong { color: inherit; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px;
+    font-size: 12.5px;
+  }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  th {
+    background: var(--navy);
+    color: #fff;
+    text-align: left;
+    font-family: var(--font-cond);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    padding: 8px 10px;
+    border: 1px solid var(--navy);
+  }
+  td {
+    padding: 7.5px 10px;
+    border: 1px solid var(--line);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pill-ok { background: var(--green-bg); color: var(--green-ink); border: 1px solid #bbf7d0; }
+  .pill-open { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid #fde68a; }
+  .pill-high { background: var(--red-bg); color: var(--red-ink); border: 1px solid #fecaca; }
+
+  /* Click-to-edit placeholders before printing */
+  .fill-field {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px dashed #d97706;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-weight: 500;
+    cursor: text;
+    display: inline-block;
+    min-width: 120px;
+  }
+  .fill-field.filled {
+    background: transparent;
+    color: var(--ink);
+    border: 0;
+    padding: 0;
+    font-weight: 400;
+  }
+
+  .sig-table td { height: 34px; }
+
+  .doc-footer {
+    margin-top: 24px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Print rules */
+  @page {
+    size: A4 portrait;
+    margin: 14mm 14mm 15mm 14mm;
+  }
+  @media print {
+    html, body { background: #fff; font-size: 11.2px; line-height: 1.44; }
+    .screen-toolbar { display: none !important; }
+    .pack-wrap { max-width: none; margin: 0; box-shadow: none; }
+    .cover-page, .doc-section {
+      padding: 0;
+      border-bottom: 0;
+    }
+    .cover-accent { margin: 0 0 22px; }
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+    h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+    .callout, .callout-warn, .meta-grid { break-inside: avoid; page-break-inside: avoid; }
+    table { font-size: 10.5px; }
+    th, td { padding: 5.5px 7px; }
+    .fill-field {
+      border: 1px solid #d97706;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    th, .cover-accent, .callout, .callout-warn, .pill, tbody tr:nth-child(even) {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="screen-toolbar">
+  <div class="tb-left">
+    <div class="tb-title">UNVMS · UN ICT Technical Working Session Pack (Print / PDF Edition)</div>
+    <div class="tb-hint">Tip: Click any highlighted yellow placeholder to edit it directly on this page, then click <b>Print / Save as PDF</b> (Paper: A4 · Enable "Background graphics").</div>
+  </div>
+  <div class="tb-nav">
+    <a href="#cover">Cover</a>
+    <a href="#doc1">01 Vendor</a>
+    <a href="#doc2">02 Data</a>
+    <a href="#doc3">03 DPIA/DPA</a>
+    <a href="#doc4">04 Hosting</a>
+    <a href="#doc5">05 Allow-List CR</a>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+</div>
+
+<main class="pack-wrap">
+
+  <!-- ==================== COVER PAGE ==================== -->
+  <section class="cover-page" id="cover">
+    <div class="cover-accent"></div>
+    <div class="cover-kicker">Technical Working Session Pack · Document Suite UNVMS-ICT-01 to 05</div>
+    <h1 class="cover-title">United Nations House Abuja<br>Visitor Management System (UNVMS)</h1>
+    <p class="cover-subtitle">Vendor Verification, Data Protection Governance, DPIA/DPA Outline, Identity Federation &amp; Hosting Options</p>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <strong>Prepared For</strong>
+        United Nations House Abuja — ICT Management, UNDSS &amp; Common Services
+      </div>
+      <div class="meta-item">
+        <strong>Prepared By</strong>
+        Skill Schule Limited (SSLabs Engineering Division)
+      </div>
+      <div class="meta-item">
+        <strong>Application Reference</strong>
+        UN House Abuja VMS (<code>https://unhousengvms.com</code>)
+      </div>
+      <div class="meta-item">
+        <strong>Date &amp; Status</strong>
+        December 2026 · Draft for Technical Review &amp; Alignment
+      </div>
+    </div>
+
+    <h2>Purpose &amp; Engagement Position</h2>
+    <p>This technical pack responds to UN ICT Management's request for structured written documentation covering vendor verification, data protection governance, identity architecture, and hosting options prior to any operational deployment at UN House Abuja.</p>
+    <ol>
+      <li><strong>UN ICT sets the architecture and compliance requirements.</strong> We are requesting a joint technical working session so UN ICT can review every component, flag gaps, and specify its required identity and hosting model.</li>
+      <li><strong>Production staff sign-in remains closed pending UN ICT review.</strong> Database access is currently restricted exclusively to a single developer staging account until UN ICT approves the target architecture.</li>
+      <li><strong>Full flexibility on identity and hosting.</strong> Whether UN ICT prefers (A) the current cloud setup transferred to UN ownership with Microsoft Entra ID SSO, (B) deployment inside a UNICC-managed cloud tenant, or (C) self-hosting on UN infrastructure, Skill Schule Limited will implement and hand over the approved model.</li>
+    </ol>
+
+    <h2>Documents Included in This Pack</h2>
+    <table>
+      <thead>
+        <tr><th style="width:7%">Ref</th><th style="width:34%">Document</th><th>Scope &amp; Questions Addressed</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>01</strong></td><td><strong>Vendor Capability &amp; Senior Delivery Team</strong></td><td>Corporate identity, governance policies, named senior SSLabs engineers (zero student/intern access), and institutional reference systems.</td></tr>
+        <tr><td><strong>02</strong></td><td><strong>Data Inventory, Roles &amp; UN Privileges</strong></td><td>Field-by-field database inventory, explicit non-collection guarantees, Controller/Processor roles, sub-processors, and 1946 UN Privileges &amp; Immunities.</td></tr>
+        <tr><td><strong>03</strong></td><td><strong>Draft DPIA &amp; Draft DPA Term Sheet</strong></td><td>Alignment with UN HLCM Privacy Principles &amp; NDPA 2023, honest risk matrix (active controls vs. open items), and a draft DPA outline for UN Legal.</td></tr>
+        <tr><td><strong>04</strong></td><td><strong>Identity Federation &amp; Hosting Options</strong></td><td>Retiring the email-link stopgap via Microsoft Entra ID (OIDC/SAML) plus a 1-page comparison of Cloud, UNICC, and UN Self-Hosted options.</td></tr>
+        <tr><td><strong>05</strong></td><td><strong>Network &amp; Email Allow-Listing CR</strong></td><td>Corrected firewall/DNS/mail allow-listing template <em>(hold submission until after the working session)</em>.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Proposed 45-Minute Technical Working Session Agenda</h2>
+    <table>
+      <thead>
+        <tr><th style="width:14%">Time</th><th style="width:34%">Topic</th><th>Target Alignment</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>00–05 min</td><td>Governance &amp; Process</td><td>Confirm UN ICT technical focal point, Common Services sponsor, and sign-off gates.</td></tr>
+        <tr><td>05–15 min</td><td>Identity &amp; Access Management</td><td>Confirm Microsoft Entra ID (OIDC/SAML) registration vs. UN ICT identity standards.</td></tr>
+        <tr><td>15–25 min</td><td>Hosting &amp; Data Residency</td><td>Select Option A (Cloud + ownership transfer), Option B (UNICC), or Option C (UN self-hosted).</td></tr>
+        <tr><td>25–35 min</td><td>Data Protection, DPIA &amp; DPA</td><td>Walk through field inventory, retention window, and hand DPA term sheet to UN Legal.</td></tr>
+        <tr><td>35–45 min</td><td>Controlled Pilot &amp; Next Steps</td><td>Agree written technical requirements and optional synthetic-data sandbox review.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="doc-footer">
+      <span>Skill Schule Limited (SSLabs) · UNVMS Technical Working Session Pack</span>
+      <span>Confidential — For UN ICT, UNDSS &amp; Common Services Review</span>
+    </div>
+  </section>
+
+  <!-- ==================== DOCUMENT 01 ==================== -->
+  <section class="doc-section page-break" id="doc1">
+    <div class="doc-header">
+      <div>
+        <div class="doc-ref">Document 01 · Ref: UNVMS-ICT-01</div>
+        <h1>Vendor Capability &amp; Senior Delivery Team Brief</h1>
+      </div>
+      <div class="doc-header-meta">Skill Schule Limited (SSLabs)<br>December 2026</div>
+    </div>
+
+    <h2>1. Corporate Identity &amp; Legal Registration</h2>
+    <p><strong>Skill Schule Limited</strong> is a Nigerian-incorporated cloud engineering, enterprise software, and technical capacity-building company operating two operationally separate divisions: <strong>SSLabs</strong> (senior software engineering and enterprise/civic product delivery — <em>solely responsible for UNVMS</em>) and <strong>SKILL.SCH</strong> (technical workforce education).</p>
+
+    <table>
+      <tbody>
+        <tr><th style="width:32%">Registered Legal Name</th><td>Skill Schule Limited (Engineering Division: SSLabs · <code>https://joinsslabs.com</code>)</td></tr>
+        <tr><th>Operational History</th><td>Operating since 2018; incorporated as a Limited Liability Company in June 2025 (Federal Republic of Nigeria)</td></tr>
+        <tr><th>CAC Registration Number</th><td><span class="fill-field" contenteditable="true">[Insert CAC RC Number]</span></td></tr>
+        <tr><th>Tax Identification Number (TIN)</th><td><span class="fill-field" contenteditable="true">[Insert FIRS TIN]</span></td></tr>
+        <tr><th>Registered Office Address</th><td><span class="fill-field" contenteditable="true">[Insert Registered Nigerian Office Address]</span></td></tr>
+        <tr><th>UNGM Registration Status</th><td><span class="fill-field" contenteditable="true">[Registered — UNGM ID #______ / In Progress / Available on Request]</span></td></tr>
+        <tr><th>Technical, Privacy &amp; Legal Contacts</th><td><code>security@skill-sch.com</code> · <code>hello@joinsslabs.com</code> · <code>privacy@skill-sch.com</code> · <code>legal@skill-sch.com</code></td></tr>
+        <tr><th>Verifiable Partner Credentials</th><td>OpenEDG Education Partner (<code>Org ID: 2026/2074</code>, 2026–2027); Cloud Credentials: <span class="fill-field" contenteditable="true">[Insert Microsoft Partner ID / Azure MVP URL]</span></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:var(--muted)"><em>Certificate of Incorporation (CAC), Memorandum &amp; Articles of Association, Tax Clearance Certificate, and Board-ratified Governance Policies are available on request for formal UN vendor due diligence.</em></p>
+
+    <h2>2. Senior Delivery Team Assigned to UNVMS</h2>
+    <div class="callout">
+      <strong>Strict Personnel Segregation Guarantee:</strong> UNVMS is architected, coded, and maintained exclusively by senior engineering leadership. <strong>No trainees, bootcamp participants, or student interns have access to UNVMS source code, deployment pipelines, cloud consoles, or data.</strong>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th style="width:24%">Name</th><th style="width:26%">Role on UNVMS</th><th>Core Qualifications &amp; Responsibilities</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Raphael Gab-Momoh</strong></td>
+          <td>Principal Cloud &amp; DevOps Architect <em>(Founder &amp; CEO)</em></td>
+          <td>Senior Cloud &amp; DevOps Engineer, Microsoft Certified Trainer (MCT), Azure Cloud MVP, FinOps Architect. Leads security architecture, Microsoft Entra ID federation, CI/CD, cloud/container deployment, and UN ICT liaison.</td>
+        </tr>
+        <tr>
+          <td><strong>Dumka Esaenwi, PhD</strong></td>
+          <td>Chief Technology Officer (CTO) &amp; Systems Lead</td>
+          <td>PhD-level systems and platform architect. Leads backend reliability, data governance controls, automated security testing, and UNICC / on-premises migration readiness.</td>
+        </tr>
+        <tr>
+          <td><strong>Governance &amp; Legal Desk</strong></td>
+          <td>Compliance &amp; Privacy Coordination</td>
+          <td>Manages DPIA/DPA documentation, NDPA 2023 alignment, responsible vulnerability disclosure (<code>/.well-known/security.txt</code>), and UN procurement documentation via <code>privacy@skill-sch.com</code> and <code>legal@skill-sch.com</code>.</td>
+        </tr>
+        <tr>
+          <td><strong><span class="fill-field" contenteditable="true">[Insert Coordination Lead Name]</span></strong></td>
+          <td>Project Coordination Lead</td>
+          <td>Day-to-day operational coordination with UN House Abuja Common Services and UNDSS focal points.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Corporate Governance &amp; Integrity Register</h2>
+    <p>Skill Schule Limited maintains a Board-ratified institutional compliance register (100% ratified; reviewed May 2026) aligned with UN and international donor vendor integrity standards:</p>
+    <table>
+      <thead>
+        <tr><th style="width:22%">Policy Code</th><th style="width:38%">Policy Area</th><th>Alignment Standard</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>POL-ABAC-02</code></td><td>Anti-Bribery &amp; Anti-Corruption</td><td>Zero-tolerance procurement integrity standard</td></tr>
+        <tr><td><code>POL-AML-03</code></td><td>Anti-Money Laundering &amp; Counter-Terrorist Financing</td><td>Financial Action Task Force (FATF) aligned</td></tr>
+        <tr><td><code>POL-SG-01</code></td><td>Safeguarding &amp; PSEA</td><td>UN PSEA / UNCRC aligned</td></tr>
+        <tr><td><code>POL-COC / COI / WB</code></td><td>Code of Conduct, Conflict of Interest &amp; Whistleblower</td><td>Includes independent Ombudsperson reporting channel</td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Relevant Engineering Experience &amp; References</h2>
+    <table>
+      <thead>
+        <tr><th style="width:22%">System</th><th style="width:16%">Status</th><th>Architecture &amp; Relevance to UNVMS</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Election Watch</strong></td><td><span class="pill pill-ok">Live Production</span></td><td>Independent civic-tech verification platform utilizing SHA-256 cryptographic fingerprinting, immutable audit trails, and role-segregated reporting.</td></tr>
+        <tr><td><strong>CorridorWatch NG</strong></td><td>Pilot-Ready</td><td>Multilingual hazard alert and reporting platform built with tamper-evident SHA-256 ledgering and low-bandwidth mobile delivery.</td></tr>
+        <tr><td><strong>TradeLedger NG</strong></td><td>Pilot-Ready</td><td>Hash-chained transactional record-keeping engine designed for operational auditability and offline resilience.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Verifiable Institutional References</h3>
+    <ol>
+      <li><strong>Reference 1:</strong> <span class="fill-field" contenteditable="true">[Organisation · Contact Name &amp; Title · Email/Phone · Scope Delivered]</span></li>
+      <li><strong>Reference 2:</strong> <span class="fill-field" contenteditable="true">[Organisation · Contact Name &amp; Title · Email/Phone · Scope Delivered]</span></li>
+    </ol>
+
+    <div class="doc-footer">
+      <span>Document 01 · Vendor Capability &amp; Senior Delivery Team</span>
+      <span>Skill Schule Limited (SSLabs)</span>
+    </div>
+  </section>
+
+  <!-- ==================== DOCUMENT 02 ==================== -->
+  <section class="doc-section page-break" id="doc2">
+    <div class="doc-header">
+      <div>
+        <div class="doc-ref">Document 02 · Ref: UNVMS-ICT-02</div>
+        <h1>Data Inventory, Governance &amp; UN Privileges Brief</h1>
+      </div>
+      <div class="doc-header-meta">Code-Verified Schema<br>December 2026</div>
+    </div>
+
+    <h2>1. Controller / Processor Roles &amp; 1946 UN Privileges and Immunities</h2>
+    <table>
+      <thead>
+        <tr><th style="width:26%">Governance Role</th><th style="width:28%">Entity</th><th>Responsibilities &amp; Boundaries</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Data Controller</strong></td><td><strong>United Nations</strong> (UN Common Services / UN House Abuja)</td><td>Retains exclusive legal ownership and control over all visitor, contractor, staff, watchlist, and audit data; determines purpose, retention, access roles, and hosting jurisdiction.</td></tr>
+        <tr><td><strong>Data Processor</strong> <em>(Transitional)</em></td><td>Skill Schule Limited (SSLabs)</td><td>Processes data strictly under written UN instructions during authorized development/commissioning. Prohibited from any secondary use, copying, or disclosure.</td></tr>
+        <tr><td><strong>Target Steady-State</strong></td><td><strong>100% UN-Controlled Environment</strong></td><td>Full cloud project ownership transfer (or UNICC / UN self-hosted deployment) so the vendor holds <strong>zero standing access to production personal data</strong>.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>1946 Convention on the Privileges and Immunities of the United Nations:</strong> Skill Schule Limited expressly recognizes that all UNVMS data constitutes <strong>property and archives of the United Nations</strong> (Article II, Sections 3–4), that nothing in the system or any contract waives UN privileges or immunities, and that any third-party or governmental disclosure request will be referred immediately to the United Nations. <em>Honest sub-processor note:</em> Commercial Firebase/GCP projects rely on Google's Cloud DPA unless operated under an existing UN/UNICC enterprise agreement; selecting Hosting Option B (UNICC) or Option C (UN self-hosted) removes commercial cloud sub-processor exposure entirely.
+    </div>
+
+    <h2>2. Explicit Data Minimization — What UNVMS NEVER Stores</h2>
+    <ul>
+      <li><strong>Zero Photo ID Scans or Biometrics:</strong> Physical government IDs are inspected in person at the gate; only ID type (e.g., Passport, NIN) is recorded. No document upload storage is used.</li>
+      <li><strong>Zero UN Staff Passwords:</strong> Cloud edition never handles or stores UN credentials (target: Microsoft Entra ID federation).</li>
+      <li><strong>Zero Third-Party Analytics or Geo-IP Trackers:</strong> External IP lookup services (<code>ipapi.co</code>, <code>api.ipify.org</code>) have been removed and blocked in Content Security Policy.</li>
+      <li><strong>AI Features Off by Default:</strong> Optional AI/OCR Cloud Functions are locked behind server-side <code>config/features</code> flags (<code>false</code> by default) and can be permanently removed if UN ICT prohibits AI integrations.</li>
+    </ul>
+
+    <h2>3. Field-by-Field Data Inventory (Verified Against <code>firestore.rules</code>)</h2>
+    <table>
+      <thead>
+        <tr><th style="width:16%">Collection</th><th style="width:32%">Exact Fields Stored</th><th style="width:22%">Purpose</th><th style="width:16%">Role Visibility (Server-Enforced)</th><th style="width:14%">Retention</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>visitors/{id}</code></td>
+          <td><code>ref</code>, <code>name</code>, <code>org</code>, <code>phone</code>, <code>visitorEmail</code>, <code>type</code>, <code>host</code>, <code>hostEmail</code>, <code>backupHost</code>, <code>agency</code>, <code>building</code>, <code>room</code>, <code>expected</code>, <code>purpose</code>, <code>vehicle</code>, <code>escort</code>, <code>restricted</code>, <code>idType</code>, <code>tag</code>, <code>tagReturned</code>, <code>status</code>, arrival/in/out timestamps, <code>accessFrom</code>/<code>To</code>, decision metadata, <code>watchFlag</code>/<code>Override</code>, <code>log[]</code> (append-only)</td>
+          <td>Pre-registration, UNDSS clearance, gate check-in, overstay control, evacuation muster roll.</td>
+          <td>Operational roles; <strong>hosts read only their own guests</strong>.</td>
+          <td>Automated daily purge (<code>RETENTION_DAYS</code>, default 365d, configurable to UN policy). No client delete.</td>
+        </tr>
+        <tr>
+          <td><code>passes/{code}</code></td>
+          <td><code>visitorId</code>, <code>ref</code>, <code>name</code>, <code>org</code>, <code>host</code>, <code>agency</code>, <code>type</code>, <code>building</code>, <code>room</code>, <code>vehicle</code>, <code>validUntil</code>, <code>status</code>, <code>tag</code>, <code>revoked</code>, <code>members[]</code>, <code>emailHash</code>, <code>emailHint</code>, <code>phoneHash</code>, <code>hostEmailHash</code></td>
+          <td>Digital QR gate pass (≥32-char random token). Contact details hashed with SHA-256.</td>
+          <td>Bearer of random token (single doc); staff list scoped by role.</td>
+          <td>Expires at <code>validUntil</code>; revocable immediately. <em>(Extend auto-purge before go-live.)</em></td>
+        </tr>
+        <tr>
+          <td><code>invites/{token}</code></td>
+          <td><code>hostUid</code>, <code>status</code>, <code>expires</code>, <code>lockHash</code> (optional SHA-256), <code>guest.{name, org, phone, vehicle, email, expected, purpose, agreedAt, agreement, lang}</code></td>
+          <td>Single-use visitor self-registration link (72h UI default; 14-day hard cap in rules).</td>
+          <td>Bearer of ≥16-char token (single doc); staff list scoped.</td>
+          <td>Single submission; transitions to <code>used</code>/<code>cancelled</code>. <em>(Extend auto-purge before go-live.)</em></td>
+        </tr>
+        <tr>
+          <td><code>staff/{uid}</code></td>
+          <td><code>email</code>, <code>name</code>, <code>role</code> (9 operational roles + <code>pending</code>), <code>agency</code>, <code>active</code></td>
+          <td>RBAC authorization directory mapping UN identities to station roles.</td>
+          <td>Own record or active staff; role edits restricted to admins.</td>
+          <td>Deactivated (<code>active: false</code>) on departure; retained for audit integrity.</td>
+        </tr>
+        <tr>
+          <td><code>watchlist/{id}</code></td>
+          <td><code>name</code>, security reason/notes, active status</td>
+          <td>UNDSS screening; matches set <code>watchFlag: true</code> blocking gate entry without FSM override.</td>
+          <td>Security/gate/reception roles only. <strong>Zero host access.</strong></td>
+          <td>Per UNDSS security directive.</td>
+        </tr>
+        <tr>
+          <td><code>contractors</code> &amp; <code>contractorRequests</code></td>
+          <td>Company <code>name</code>, <code>workers[]</code>, <code>from</code>/<code>to</code> (max 90d), <code>requestedByUid</code>, <code>status</code>, <code>decidedByUid</code>, revocation fields</td>
+          <td>Pre-vetted contractor rosters &amp; clearances with enforced separation of duties.</td>
+          <td>Active staff read; create/decide/revoke limited to security admins.</td>
+          <td>Expires automatically at <code>accessTo</code>.</td>
+        </tr>
+        <tr>
+          <td><code>rollcalls</code>, <code>deliveries</code>, <code>handovers</code>, <code>dob</code>, <code>parking</code>, <code>events</code>, <code>assets</code></td>
+          <td>Evacuation muster counts, courier logs, shift handovers, Daily Occurrence Book, parking slots, meeting/equipment gate passes</td>
+          <td>Routine UNDSS and Common Services physical gate station operations.</td>
+          <td>Operational roles (hosts limited to <code>events</code> &amp; <code>assets</code>).</td>
+          <td>Per UN Common Services / UNDSS logbook policy (default 365d).</td>
+        </tr>
+        <tr>
+          <td><code>audit/{id}</code></td>
+          <td>Server timestamp, <code>visitorId</code>, <code>action</code>, field diffs (<code>changes</code>), <code>actorUid</code>, <code>actor</code>, <code>clientNoteMatchesActor</code></td>
+          <td><strong>Immutable server-side audit log</strong> written exclusively by Cloud Function (<code>allow write: if false</code> for clients).</td>
+          <td><code>admin</code>, <code>sec_admin</code>, <code>sec_deputy</code>, <code>approver</code> only.</td>
+          <td>Append-only; 1–3 years per UN audit policy.</td>
+        </tr>
+        <tr>
+          <td><code>accessLogs</code> &amp; <code>accessBlocks</code></td>
+          <td><code>uid</code>, <code>who</code>, <code>role</code>, <code>agency</code>, <code>email</code>, <code>at</code>, <code>device</code>, <code>tz</code>, <code>authMethod</code>, suspicion/block status &amp; actor</td>
+          <td>UNDSS FSM session telemetry and instant server-side account block (<code>isNotBlocked(uid)</code>).</td>
+          <td><code>admin</code>, <code>sec_admin</code>, <code>sec_deputy</code> (plus user's own block check).</td>
+          <td>No client delete on <code>accessLogs</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Hosting Region, Sub-Processors &amp; Open Verification Items</h2>
+    <table>
+      <thead>
+        <tr><th style="width:24%">Component</th><th style="width:24%">Sub-Processor</th><th style="width:32%">Region / Residency</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Database &amp; Auth</strong> <em>(Option A only)</em></td><td>Google LLC (Firebase / GCP <code>unhouse-vms-abj26</code>)</td><td>Functions: <code>europe-west1</code> (Belgium, EU)<br>Firestore DB Region: <span class="fill-field" contenteditable="true">[Verify in Firebase Console: e.g., eur3]</span></td><td>Eliminated completely under Option C (UN self-hosted).</td></tr>
+        <tr><td><strong>Static Web Hosting</strong></td><td>Google LLC (Firebase Hosting)</td><td>Global TLS CDN (no PII cached; <code>no-store</code> on HTML)</td><td>Static HTML/CSS/JS only.</td></tr>
+        <tr><td><strong>SMTP Email Alerts</strong></td><td>Configurable (<code>SMTP_HOST</code>)</td><td><strong>Recommended:</strong> UN Microsoft 365 SMTP relay</td><td>Requires Cloud Functions deployment (or self-hosted SMTP).</td></tr>
+        <tr><td><strong>Static JS/Font CDNs</strong></td><td>Cloudflare, jsDelivr, Google Fonts</td><td>Static public assets only — <strong>zero UN data transmitted</strong></td><td>Can be self-bundled under <code>'self'</code> in 1 day if required.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Open Technical Items Flagged for Alignment:</strong> (1) Verify exact Firestore DB location in Console; (2) Confirm Cloud Functions deployment status (<code>auditVisitors</code>, <code>retention</code>, <code>watchlistOnCreate</code>) if Option A is selected; (3) Extend scheduled <code>retention</code> purge to include expired <code>passes</code> and <code>invites</code>; (4) Confirm whether UN ICT requires local self-bundling of frontend JS/font assets.</p>
+
+    <div class="doc-footer">
+      <span>Document 02 · Data Inventory, Governance &amp; UN Privileges</span>
+      <span>Skill Schule Limited (SSLabs)</span>
+    </div>
+  </section>
+
+  <!-- ==================== DOCUMENT 03 ==================== -->
+  <section class="doc-section page-break" id="doc3">
+    <div class="doc-header">
+      <div>
+        <div class="doc-ref">Document 03 · Ref: UNVMS-ICT-03</div>
+        <h1>Draft DPIA &amp; Draft DPA Term Sheet</h1>
+      </div>
+      <div class="doc-header-meta">UN HLCM Principles · NDPA 2023<br>December 2026</div>
+    </div>
+
+    <h2>Part A: Draft Data Protection Impact Assessment (DPIA)</h2>
+    <p><strong>Processing Purpose &amp; Basis:</strong> Digitizes paper visitor logbooks and ad-hoc email clearances at UN House Abuja to fulfill the legitimate operational mandate of UN Common Services and UNDSS physical security, visitor accountability, and emergency evacuation muster. Visitors receive clear entry/privacy notice on the public rules page (<code>/app?rules</code>) and pre-registration invite form prior to submitting details.</p>
+
+    <table>
+      <thead>
+        <tr><th style="width:6%">#</th><th style="width:23%">Risk Scenario</th><th style="width:11%">Inherent</th><th style="width:48%">Mitigating Controls (Active vs. Open Items)</th><th style="width:12%">Residual</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>R1</strong></td>
+          <td>Non-federated staff sign-in (email-link stopgap lacks UN MFA &amp; offboarding)</td>
+          <td><span class="pill pill-high">High</span></td>
+          <td><span class="pill pill-open">Open — Fix Ready</span> Production sign-in is locked down. Target design is <strong>Microsoft Entra ID (OIDC/SAML)</strong> registered in the UN tenant so UN MFA, Conditional Access, and automatic offboarding apply.</td>
+          <td><strong>Low</strong> <em>(post-SSO)</em></td>
+        </tr>
+        <tr>
+          <td><strong>R2</strong></td>
+          <td>Unauthorized access to visitor or watchlist records</td>
+          <td><span class="pill pill-high">High</span></td>
+          <td><span class="pill pill-ok">Active in Code</span> Server-enforced 9-role RBAC in <code>firestore.rules</code>. Hosts see only their own visitors; watchlist, roll calls, and audit logs are denied to hosts. Covered by automated rules test suite.</td>
+          <td><strong>Low</strong></td>
+        </tr>
+        <tr>
+          <td><strong>R3</strong></td>
+          <td>Self-approval or audit log tampering</td>
+          <td><span class="pill pill-high">High</span></td>
+          <td><span class="pill pill-ok">Active in Code</span> Separation of duties (<code>requestedByUid != auth.uid</code>), append-only <code>visitors.log</code>, client delete forbidden, server-only <code>audit</code> collection (confirm live Functions deployment for Option A).</td>
+          <td><strong>Low</strong></td>
+        </tr>
+        <tr>
+          <td><strong>R4</strong></td>
+          <td>Departed or compromised staff retaining access</td>
+          <td><span class="pill pill-high">High</span></td>
+          <td><span class="pill pill-ok">Active + Target SSO</span> Server-side <code>isNotBlocked(uid)</code> checked on every Firestore read/write enables instant FSM revocation; automated separation triggers once Entra ID is connected.</td>
+          <td><strong>Low</strong></td>
+        </tr>
+        <tr>
+          <td><strong>R5</strong></td>
+          <td>Exposure of government ID scans</td>
+          <td><span class="pill pill-high">High</span></td>
+          <td><span class="pill pill-ok">Eliminated by Design</span> IDs are verified visually in person at the gate; no ID images or scans are captured, uploaded, or stored.</td>
+          <td><strong>Very Low</strong></td>
+        </tr>
+        <tr>
+          <td><strong>R6</strong></td>
+          <td>Commercial cloud jurisdiction &amp; UN immunities</td>
+          <td><span class="pill pill-high">High</span></td>
+          <td><span class="pill pill-open">UN ICT Decision</span> Option A requires UN approval &amp; Firestore region verification; Option B (UNICC) or Option C (UN self-hosted) eliminates commercial cloud sub-processor exposure.</td>
+          <td><strong>Controlled</strong></td>
+        </tr>
+        <tr>
+          <td><strong>R7</strong></td>
+          <td>Excessive data retention</td>
+          <td>Medium</td>
+          <td><span class="pill pill-open">Active / Extend</span> Daily scheduled <code>retention</code> job deletes old completed/rejected visits (default 365d, configurable). Open task: extend purge to expired <code>passes</code> &amp; <code>invites</code> before go-live.</td>
+          <td><strong>Low</strong></td>
+        </tr>
+        <tr>
+          <td><strong>R8</strong></td>
+          <td>Unintended external data or AI egress</td>
+          <td>Medium</td>
+          <td><span class="pill pill-ok">Active in Code</span> Geo-IP trackers removed; AI functions hard-disabled by default (removable); frontend CDNs can be self-bundled locally on request.</td>
+          <td><strong>Low</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Part B: Draft Data Processing Agreement (DPA) Term Sheet (For UN Legal)</h2>
+    <table>
+      <thead>
+        <tr><th style="width:26%">Clause</th><th>Proposed Term for Integration into UN General Conditions of Contract</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. Parties &amp; Roles</strong></td><td><strong>Data Controller:</strong> United Nations (UN Common Services / UN House Abuja). <strong>Transitional Processor:</strong> Skill Schule Limited (SSLabs), acting solely during authorized commissioning/support.</td></tr>
+        <tr><td><strong>2. Purpose Limitation</strong></td><td>Processing restricted strictly to operating/configuring UNVMS for UN House Abuja physical access control, UNDSS screening, and evacuation accountability on documented UN instructions.</td></tr>
+        <tr><td><strong>3. Privileges &amp; Immunities</strong></td><td>All UNVMS data and logs are inviolable archives of the United Nations under the 1946 Convention. Nothing in the agreement waives UN privileges or immunities.</td></tr>
+        <tr><td><strong>4. Personnel &amp; Confidentiality</strong></td><td>Access restricted strictly to named, vetted senior SSLabs engineers under confidentiality obligations. Zero student, intern, or trainee access.</td></tr>
+        <tr><td><strong>5. Sub-Processors</strong></td><td>No new sub-processors without prior written UN authorization. Zero commercial cloud sub-processors under Hosting Options B or C.</td></tr>
+        <tr><td><strong>6. Security Controls</strong></td><td>TLS 1.2/1.3, encryption at rest, server-enforced RBAC, separation of duties, immutable audit logging, automated SAST (CodeQL/Semgrep), zero ID scan or password storage.</td></tr>
+        <tr><td><strong>7. Incident Notification</strong></td><td>Vendor notifies UN ICT and UNDSS within <strong>24 hours</strong> of any confirmed or reasonably suspected security incident affecting UNVMS code, credentials, or data.</td></tr>
+        <tr><td><strong>8. External / Lawful Requests</strong></td><td>Any third-party or governmental access request received by vendor is referred immediately to the United Nations; zero disclosure without express written UN authorization.</td></tr>
+        <tr><td><strong>9. Audit Rights</strong></td><td>UN (OICT, OIOS, UNDSS, or UNICC) retains unrestricted right to inspect source code, configurations, logs, and hosting environments.</td></tr>
+        <tr><td><strong>10. Exit, Export &amp; Deletion</strong></td><td>Full administrative ownership transfer, complete machine-readable export (JSON/CSV), and certified deletion of any residual vendor copies within <strong>14 days</strong> upon termination or request.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="doc-footer">
+      <span>Document 03 · Draft DPIA &amp; Draft DPA Term Sheet</span>
+      <span>Skill Schule Limited (SSLabs)</span>
+    </div>
+  </section>
+
+  <!-- ==================== DOCUMENT 04 ==================== -->
+  <section class="doc-section page-break" id="doc4">
+    <div class="doc-header">
+      <div>
+        <div class="doc-ref">Document 04 · Ref: UNVMS-ICT-04</div>
+        <h1>Identity Federation &amp; Hosting Options (1-Page Decision Brief)</h1>
+      </div>
+      <div class="doc-header-meta">UN ICT Architectural Decision<br>December 2026</div>
+    </div>
+
+    <h2>1. Staff Identity: Replacing Email-Link Sign-In With Microsoft Entra ID</h2>
+    <p>We agree with UN ICT's technical assessment: <strong>email-link sign-in restricted by domain is a transitional stopgap, not institutional identity federation.</strong> Without federation, an external application lacks an explicit UN trust relationship, Conditional Access, and automated offboarding.</p>
+
+    <table>
+      <thead>
+        <tr><th style="width:28%">Entra ID Federation Benefit</th><th>Implementation Under UN ICT Control</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>UN Tenant Consent</strong></td><td>UN ICT registers UNVMS in Microsoft Entra ID (<code>App registrations</code>) and controls tenant consent and access policies.</td></tr>
+        <tr><td><strong>Native UN Login &amp; MFA</strong></td><td>Staff sign in with their standard UN credentials, MFA, and Conditional Access. UNVMS never touches or stores passwords.</td></tr>
+        <tr><td><strong>Minimal Scopes Only</strong></td><td>Requests only basic OIDC sign-in scopes (<code>openid</code>, <code>profile</code>, <code>email</code>) — <strong>zero</strong> mailbox, calendar, files, or directory access.</td></tr>
+        <tr><td><strong>Automated Offboarding</strong></td><td>Disabling an account in Entra ID revokes re-authentication immediately; UNDSS can also block active database access in real time.</td></tr>
+        <tr><td><strong>Eliminates Mail Allow-Listing</strong></td><td>Removes any need for UN Exchange Online to allow-list external sign-in link emails.</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:var(--muted)"><em>Step-by-step configuration parameters are ready for joint review in <code>docs/UN_ICT_Entra_ID_SSO_Guide.md</code>.</em></p>
+
+    <h2>2. Hosting &amp; Infrastructure Options</h2>
+    <p>Skill Schule Limited does not require UN House Abuja to remain on a vendor-owned cloud project. We will deliver under whichever model UN ICT selects:</p>
+
+    <table>
+      <thead>
+        <tr><th style="width:22%">Option</th><th style="width:22%">Where Data Lives</th><th style="width:22%">Ownership &amp; Governance</th><th style="width:18%">Sovereignty Profile</th><th style="width:16%">Readiness</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Option A: Current Cloud + Ownership Transfer</strong></td>
+          <td>Google Cloud / Firebase (EU region — Firestore location confirmed with UN ICT)</td>
+          <td>Transferred to a <strong>UN-owned GCP/Firebase project</strong>; vendor admin removed post-handover</td>
+          <td>Commercial cloud under UN/GCP terms; requires ICT approval</td>
+          <td><strong>Ready now</strong> <em>(add Entra ID + transfer)</em></td>
+        </tr>
+        <tr>
+          <td><strong>Option B: UNICC-Managed Tenant</strong></td>
+          <td>UNICC-governed Azure, GCP, or AWS tenant</td>
+          <td><strong>UNICC / UN ICT</strong> holds full tenant, network, identity, and billing control</td>
+          <td>Full UNICC governance &amp; UN immunities</td>
+          <td><strong>Short adaptation</strong> to UNICC specs</td>
+        </tr>
+        <tr>
+          <td><strong>Option C: Self-Hosted on UN Infrastructure</strong></td>
+          <td>UN House Abuja server or UN-managed VM / container host</td>
+          <td><strong>UN ICT</strong> owns server, database, backups, TLS, and SMTP relay 100%</td>
+          <td><strong>Zero external cloud sub-processors</strong></td>
+          <td><strong>Build already exists</strong> (zero-cloud edition ready for review)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Controlled Evaluation Commitment</h2>
+    <div class="callout">
+      Production staff sign-in remains closed until UN ICT selects its target identity and hosting model. If useful for evaluation, we can provide a <strong>read-only or sandboxed demonstration using synthetic test data only</strong> under conditions set by UN ICT. Once UN ICT provides written requirements, Skill Schule Limited will implement them and submit the environment for formal verification before any pilot.
+    </div>
+
+    <div class="doc-footer">
+      <span>Document 04 · Identity Federation &amp; Hosting Options</span>
+      <span>Skill Schule Limited (SSLabs)</span>
+    </div>
+  </section>
+
+  <!-- ==================== DOCUMENT 05 ==================== -->
+  <section class="doc-section page-break" id="doc5">
+    <div class="doc-header">
+      <div>
+        <div class="doc-ref">Document 05 · Ref: UNVMS-ICT-05</div>
+        <h1>Change Request: Network &amp; Email Allow-Listing</h1>
+      </div>
+      <div class="doc-header-meta">Corrected Draft Template<br>December 2026</div>
+    </div>
+
+    <div class="callout-warn">
+      <strong>HOLD SUBMISSION UNTIL AFTER THE UN ICT WORKING SESSION:</strong> This Change Request is only needed if UN ICT elects <strong>Hosting Option A (Cloud)</strong>. If UN ICT selects <strong>Microsoft Entra ID SSO</strong>, Section 4B (inbound sign-in email allow-listing) is not required. If UN ICT selects <strong>Option B (UNICC)</strong> or <strong>Option C (UN Self-Hosted)</strong>, external Firebase/GCP firewall rules in Section 4A are not required.
+    </div>
+
+    <h2>1. Request Summary &amp; Metadata</h2>
+    <p>Request to allow outbound HTTPS web access (and, only if email-link sign-in is retained during an approved pilot, inbound authentication email) for UN House Abuja Visitor Management System (<code>https://unhousengvms.com</code>).</p>
+    <table>
+      <tbody>
+        <tr><th style="width:30%">Prepared by (Vendor Lead)</th><td><span class="fill-field" contenteditable="true">[Name, Role, Skill Schule Limited (SSLabs)]</span></td></tr>
+        <tr><th>UN Business Owner / Sponsor</th><td><span class="fill-field" contenteditable="true">[UN Focal Point Name, Agency, Title]</span></td></tr>
+        <tr><th>Contact · Dates</th><td><span class="fill-field" contenteditable="true">[Email / Phone]</span> · Submitted: <span class="fill-field" contenteditable="true">[Post-Session Date]</span> · Target: <span class="fill-field" contenteditable="true">[Date]</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Technical Changes Requested (Verified Against Application CSP)</h2>
+    <h3>A. Outbound Web Access (Firewall / Proxy / DNS Filter — TCP 443 HTTPS Only)</h3>
+    <ul>
+      <li><strong>Core Application &amp; Auth Origins:</strong> <code>unhousengvms.com</code>, <code>www.unhousengvms.com</code>, <code>unhouse-vms-abj26.firebaseapp.com</code>, <code>*.googleapis.com</code> (<code>firestore</code>, <code>identitytoolkit</code>, <code>securetoken</code>, <code>firebaseinstallations</code>), <code>www.gstatic.com</code>.</li>
+      <li><strong>Static Frontend Asset CDNs <em>(Optional — removable if UN ICT requests local self-bundling)</em>:</strong> <code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>, <code>cdnjs.cloudflare.com</code>, <code>cdn.jsdelivr.net</code> (public static libraries only; zero UN data transmitted).</li>
+      <li><strong>Optional Feature Origins <em>(Include ONLY if explicitly enabled by UN ICT)</em>:</strong> <code>europe-west1-unhouse-vms-abj26.cloudfunctions.net</code>; Microsoft Teams webhooks (<code>*.logic.azure.com</code>, <code>*.webhook.office.com</code>, <code>*.powerplatform.com</code>).</li>
+      <li><em>Note:</em> <code>*.firebaseio.com</code> is <strong>not required</strong> (Cloud Firestore uses <code>firestore.googleapis.com</code>).</li>
+    </ul>
+
+    <h3>B. Inbound Email (Microsoft 365 / Exchange Online) — <em>ONLY If Email-Link Sign-In or External SMTP Is Approved</em></h3>
+    <ul>
+      <li><strong>Auth Link Sender:</strong> <span class="fill-field" contenteditable="true">[Confirm: noreply@unhouse-vms-abj26.firebaseapp.com OR configured custom SMTP no-reply@unhousengvms.com]</span></li>
+      <li><strong>Operational Alerts:</strong> Recommended to route via UN Microsoft 365 SMTP relay rather than external SMTP.</li>
+      <li><strong>DNS Authentication:</strong> Attach verified live SPF, DKIM, and DMARC records for the active sending domain prior to submission; release any quarantined pilot messages from that verified sender.</li>
+    </ul>
+
+    <h2>3. Scope, Verification &amp; Rollback</h2>
+    <ul>
+      <li><strong>Zero Inbound Network Exposure:</strong> Outbound TCP 443 only; no software installed on UN workstations; no inbound connections into UN networks.</li>
+      <li><strong>Data &amp; Invite Controls:</strong> Visitor pre-registration links are single-use (72h UI default; 14-day server cap); physical photo IDs are checked in person and never stored; all actions logged.</li>
+      <li><strong>Verification:</strong> One UN ICT officer confirms clean page load (zero blocked Network tab requests), approved authentication flow, and synthetic test record access during a supported test call.</li>
+      <li><strong>Rollback:</strong> Remove the listed allow-list entries. Zero impact on any other UN system.</li>
+    </ul>
+
+    <h2>4. Approvals</h2>
+    <table class="sig-table">
+      <thead>
+        <tr><th style="width:34%">Role</th><th style="width:26%">Name</th><th style="width:24%">Signature</th><th style="width:16%">Date</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>UN Business Owner (Common Services / UNDSS)</strong></td><td></td><td></td><td></td></tr>
+        <tr><td><strong>UN ICT / Network Security</strong></td><td></td><td></td><td></td></tr>
+        <tr><td><strong>UN Messaging / Email Admin</strong> <em>(if Section 2B applies)</em></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <div class="doc-footer">
+      <span>Document 05 · Network &amp; Email Allow-Listing Change Request</span>
+      <span>Skill Schule Limited (SSLabs)</span>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  document.querySelectorAll('.fill-field').forEach(function (el) {
+    el.addEventListener('input', function () {
+      var txt = (el.textContent || '').trim();
+      var stillPlaceholder = txt.indexOf('[') === 0 || txt.length === 0;
+      el.classList.toggle('filled', !stillPlaceholder);
+    });
+  });
+</script>
+</body>
+</html>
