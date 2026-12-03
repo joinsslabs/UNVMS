@@ -163,16 +163,8 @@ code{
 }
 .un-mast-right{
   display:flex;
-  flex-direction:column;
-  align-items:flex-end;
+  align-items:center;
   gap:8px;
-}
-.un-motto{
-  font-family:var(--font-cond);
-  font-size:13px;
-  font-weight:600;
-  letter-spacing:.02em;
-  color:#595959;
 }
 .mast-actions{
   display:flex;
@@ -1072,7 +1064,6 @@ footer{
       </div>
     </a>
     <div class="un-mast-right">
-      <div class="un-motto">Peace, dignity and equality on a healthy planet</div>
       <div class="mast-actions">
         <a class="un-btn un-btn-out" href="/" id="navPortalBtn">← Visitor Portal</a>
         <button type="button" class="un-btn un-btn-pri" onclick="window.print()" id="navPrintBtn">
@@ -1835,7 +1826,6 @@ footer{
     swap('.un-emblem-wordmark', 'Nations<br>Unies', true);
     swap('#siteTitle', 'Maison des NU Abuja');
     swap('#siteSub', 'Système de gestion des visiteurs · Centre de confiance sécurité');
-    swap('.un-motto', 'Paix, dignité et égalité sur une planète saine');
     swap('#navPortalBtn', '← Portail visiteurs');
     swap('#navPrintBtn span', 'Imprimer');
     swap('.un-nav-links a', ['Conformité', 'Contrôles', 'Vie privée & En-têtes', 'Matrice RBAC', 'Sous-traitants', 'Vérification', 'FAQ']);
