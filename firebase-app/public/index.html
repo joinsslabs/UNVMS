@@ -608,7 +608,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
     <div class="visit">
       <div class="info reveal">
         <div class="info-head">
-          <h3>What you'll need</h3>
+          <h3>Arrival guide</h3>
           <a class="pill rules-link pill-sm" href="/app?rules">Read visitor rules
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
@@ -624,23 +624,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
           <div class="vt-card" id="visitBrief" style="--vt-c:#009edb" aria-live="polite">
             <div class="vt-card-head">
               <span class="vt-series" id="vtSeries">V-Series · Blue Lanyard</span>
-              <span class="vt-gate-chip" id="vtGateChip">Gate 1</span>
+              <span class="vt-gate-chip" id="vtGateChip">Gate 1 (Station 1)</span>
             </div>
             <div class="vt-grid">
-              <div class="vt-cell"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span id="vtLblGate">Entry Gate</span></small><b id="vtValGate">Gate 1 (Station 1 Reception)</b></div>
-              <div class="vt-cell"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2"/></svg><span id="vtLblTag">Assigned Tag</span></small><b id="vtValTag">Blue Lanyard · V-Series</b></div>
-              <div class="vt-cell"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span id="vtLblBring">Bring / Clearance</span></small><b id="vtValBring">QR Pass + Gov Photo ID</b></div>
-              <div class="vt-cell"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span id="vtLblEscort">Parking &amp; Escort</span></small><b id="vtValEscort">Drop-off outside Gate 1 · Host escort</b></div>
+              <div class="vt-cell"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span id="vtLblBring">Documents to bring</span></small><b id="vtValBring">Digital QR Pass + valid photo ID (NIN, passport, licence)</b></div>
+              <div class="vt-cell"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2"/></svg><span id="vtLblCheckin">Check-in &amp; ID</span></small><b id="vtValCheckin">ID inspected in person &amp; held at Station 2 for your lanyard</b></div>
+              <div class="vt-cell"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span id="vtLblEscort">Escort &amp; access zone</span></small><b id="vtValEscort">Host meets you at reception · Approved meeting room only</b></div>
+              <div class="vt-cell"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span id="vtLblVehicle">Vehicles &amp; drop-off</span></small><b id="vtValVehicle">Drop-off outside Gate 1 · Pre-approved vehicles only</b></div>
             </div>
           </div>
         </div>
 
+        <!-- Compound-wide essentials (non-redundant) -->
         <ul class="list" style="margin-bottom:14px">
-          <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"/></svg></div><div><b>Your Digital Visitor QR Pass</b><span>Received by email from your UN host prior to arrival. Present on your phone or printed copy at Gate 1.</span></div></li>
-          <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></svg></div><div><b>Valid government photo ID</b><span>NIN, passport, driver's licence, or diplomatic ID. Inspected in person and held securely at Station 2 in exchange for your lanyard.</span></div></li>
-          <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>Visiting hours</b><span>Monday to Friday, 08:00 to 17:00 WAT (excluding official UN holidays).</span></div></li>
+          <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>Visiting hours</b><span>Monday to Friday, 08:00 to 17:00 WAT (closed weekends &amp; official UN holidays).</span></div></li>
           <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><b>Security screening</b><span>All bags, parcels, and vehicles undergo UNDSS screening at the perimeter gate.</span></div></li>
-          <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><b>Visitor lanyard &amp; host escort</b><span>Wear your colour-coded lanyard visibly at all times; your host will receive you at internal reception.</span></div></li>
         </ul>
 
         <!-- 3-Pill Gate Reminders -->
@@ -675,12 +673,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
                 <div><b>Plot 617/618 Diplomatic Drive</b><span>Central Business District, Abuja FCT</span></div>
               </li>
               <li>
-                <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-                <div><b>Arrive at Gate 1 (Station 1)</b><span>Main visitor &amp; pedestrian reception — VIPs use Station 4 Protocol Gate</span></div>
-              </li>
-              <li>
                 <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M9 12h6M12 9v5l3 4M9 18l3-4"/></svg></div>
-                <div><b>Accessibility &amp; assistance (UNDIS)</b><span>Step-free entry and mobility assistance are available at Gate 1; ask your host to note requirements when registering your visit.</span></div>
+                <div><b>Accessibility &amp; assistance (UNDIS)</b><span>Step-free entry and mobility assistance at Gate 1 — ask your host to note needs when registering.</span></div>
               </li>
             </ul>
           </div>
@@ -952,23 +946,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
   var VISIT_TYPES = {
     visitor: {
       color: '#009edb',
-      en: { series: 'V-Series · Blue Lanyard', chip: 'Gate 1', gate: 'Gate 1 (Station 1 Reception)', tag: 'Blue Lanyard · V-Series', bring: 'QR Pass + Gov Photo ID', escort: 'Drop-off outside Gate 1 · Host escort' },
-      fr: { series: 'Série V · Cordon bleu', chip: 'Portail 1', gate: 'Portail 1 (Accueil Poste 1)', tag: 'Cordon bleu · Série V', bring: 'Badge QR + Pièce d’identité', escort: 'Dépose devant Portail 1 · Escorte hôte' }
+      en: { series: 'V-Series · Blue Lanyard', chip: 'Gate 1 (Station 1)', bring: 'Digital QR Pass + valid photo ID (NIN, passport, licence)', checkin: 'ID inspected in person & held at Station 2 for your lanyard', escort: 'Host meets you at reception · Approved meeting room only', vehicle: 'Drop-off outside Gate 1 · Pre-approved vehicles only' },
+      fr: { series: 'Série V · Cordon bleu', chip: 'Portail 1 (Poste 1)', bring: 'Badge QR + pièce d’identité officielle (NIN, passeport, permis)', checkin: 'Pièce vérifiée sur place & conservée au Poste 2 contre le badge', escort: 'Hôte à la réception · Salle de réunion approuvée uniquement', vehicle: 'Dépose devant Portail 1 · Véhicules pré-approuvés uniquement' }
     },
     contractor: {
       color: '#d97706',
-      en: { series: 'C-Series · Amber Lanyard', chip: 'Gate 1 · FSM', gate: 'Gate 1 (Station 1 Clearance)', tag: 'Amber Lanyard · C-Series', bring: 'FSM Dated Clearance + Photo ID', escort: 'Authorized work-order area only' },
-      fr: { series: 'Série C · Cordon ambre', chip: 'Portail 1 · FSM', gate: 'Portail 1 (Contrôle Poste 1)', tag: 'Cordon ambre · Série C', bring: 'Autorisation FSM datée + Pièce d’ID', escort: 'Zone de travaux autorisée uniquement' }
+      en: { series: 'C-Series · Amber Lanyard', chip: 'Gate 1 · FSM Cleared', bring: 'FSM dated site clearance + government photo ID', checkin: 'ID held at Station 2; amber badge valid for cleared dates only', escort: 'Bounded strictly to authorized work-order & maintenance zones', vehicle: 'Tool/service vehicles inspected at Gate 1 by prior clearance' },
+      fr: { series: 'Série C · Cordon ambre', chip: 'Portail 1 · Validé FSM', bring: 'Autorisation FSM datée + pièce d’identité officielle', checkin: 'Pièce conservée au Poste 2 ; badge ambre valable aux dates validées', escort: 'Accès strictement limité aux zones de travaux autorisées', vehicle: 'Véhicules techniques contrôlés au Portail 1 sur pré-accord' }
     },
     vip: {
       color: '#b8860b',
-      en: { series: 'VIP-Series · Gold Lanyard', chip: 'Station 4 VIP', gate: 'Station 4 Diplomatic Gate', tag: 'Gold Lanyard · VIP-Series', bring: 'Diplomatic ID · Protocol Pre-Clearance', escort: 'Dedicated motorcade parking · Protocol escort' },
-      fr: { series: 'Série VIP · Cordon or', chip: 'Poste 4 VIP', gate: 'Portail diplomatique Poste 4', tag: 'Cordon or · Série VIP', bring: 'Carte diplomatique · Pré-accord protocole', escort: 'Parking cortège dédié · Escorte protocole' }
+      en: { series: 'VIP-Series · Gold Lanyard', chip: 'Station 4 Diplomatic', bring: 'Diplomatic ID / protocol pre-clearance on file', checkin: 'Fast-track reception directly at Station 4 Diplomatic Gate', escort: 'Accompanied by designated UN protocol focal point', vehicle: 'Dedicated diplomatic & motorcade parking inside compound' },
+      fr: { series: 'Série VIP · Cordon or', chip: 'Poste 4 Diplomatique', bring: 'Carte diplomatique / pré-accord protocolaire enregistré', checkin: 'Accueil prioritaire direct au Portail diplomatique Poste 4', escort: 'Accompagné par le point focal protocole des Nations Unies', vehicle: 'Stationnement diplomatique et cortège réservé sur site' }
     },
     delivery: {
       color: '#9f1239',
-      en: { series: 'D-Series · Burgundy Lanyard', chip: 'Gate 1 X-Ray', gate: 'Gate 1 X-Ray Screening', tag: 'Burgundy Lanyard · D-Series', bring: 'Waybill / Manifest + Photo ID', escort: 'Intake gate only · Registry or Mailroom' },
-      fr: { series: 'Série D · Cordon bordeaux', chip: 'Portail 1 X-Ray', gate: 'Portail 1 · Contrôle rayons X', tag: 'Cordon bordeaux · Série D', bring: 'Bordereau de livraison + Pièce d’ID', escort: 'Accès limité au courrier ou à la régie' }
+      en: { series: 'D-Series · Burgundy Lanyard', chip: 'Gate 1 X-Ray', bring: 'Delivery waybill / manifest + valid driver photo ID', checkin: 'Mandatory X-ray screening of all parcels at Station 1', escort: 'Restricted strictly to Ground Floor Registry or Mailroom', vehicle: 'Quick intake unloading at Gate 1 bay — no compound parking' },
+      fr: { series: 'Série D · Cordon bordeaux', chip: 'Portail 1 · Rayons X', bring: 'Bordereau de livraison + pièce d’identité du livreur', checkin: 'Contrôle rayons X obligatoire de tous les colis au Poste 1', escort: 'Accès strictement limité à la Régie ou au Bureau du courrier', vehicle: 'Déchargement rapide au Portail 1 — aucun stationnement interne' }
     }
   };
   function renderVisitType(vt){
@@ -978,13 +972,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
     var brief = document.getElementById('visitBrief');
     if (brief) brief.style.setProperty('--vt-c', data.color);
     var sr = document.getElementById('vtSeries'), ch = document.getElementById('vtGateChip');
-    var g = document.getElementById('vtValGate'), tg = document.getElementById('vtValTag'), br = document.getElementById('vtValBring'), es = document.getElementById('vtValEscort');
+    var br = document.getElementById('vtValBring'), ck = document.getElementById('vtValCheckin'), es = document.getElementById('vtValEscort'), vh = document.getElementById('vtValVehicle');
     if (sr) sr.textContent = pack.series;
     if (ch) ch.textContent = pack.chip;
-    if (g) g.textContent = pack.gate;
-    if (tg) tg.textContent = pack.tag;
     if (br) br.textContent = pack.bring;
+    if (ck) ck.textContent = pack.checkin;
     if (es) es.textContent = pack.escort;
+    if (vh) vh.textContent = pack.vehicle;
     document.querySelectorAll('#visitTypeTabs .vt-tab').forEach(function(b){
       var on = b.getAttribute('data-vt') === activeVisitType;
       b.classList.toggle('active', on);
@@ -1112,21 +1106,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
     swapText('#visiting .eyebrow', 'Visiter la Maison des NU');
     swapText('#visiting h2', 'Avant votre arrivée.');
     swapText('#visiting .sec-head p', 'Les visites sont enregistrées à l’avance par un hôte des NU. Vous recevez un laissez-passer numérique officiel par e-mail avant votre arrivée.');
-    swapText('.info h3', 'Pièces et conditions');
-    swapText('.list b', ['Votre laissez-passer QR numérique', 'Pièce d’identité officielle avec photo', 'Heures de visite', 'Contrôle de sécurité', 'Badge visiteur & accueil hôte']);
+    swapText('.info h3', 'Guide d’arrivée');
+    swapText('.list b', ['Heures de visite', 'Contrôle de sécurité']);
     swapText('.list span', [
-      'Reçu par e-mail de votre hôte NU. À présenter sur téléphone ou imprimé.',
-      'Carte d’identité nationale, passeport, permis de conduire ou passeport diplomatique.',
-      'Du lundi au vendredi, de 08h00 à 17h00.',
-      'Les sacs et colis seront contrôlés au portail.',
-      'Portez votre badge couleur de manière visible ; votre hôte vous accueillera à la réception.'
+      'Du lundi au vendredi, de 08h00 à 17h00 WAT (fermé week-ends et jours fériés NU).',
+      'Tous les sacs, colis et véhicules sont contrôlés par l’UNDSS au portail.'
     ]);
     swapKeepSvg('.info .rules-link', 'Règlement visiteurs');
     swapText('#visitTypeTabs .vt-tab span', ['Visiteur', 'Prestataire', 'VIP / Diplomate', 'Livraison']);
-    swapText('#vtLblGate', 'Portail d’entrée');
-    swapText('#vtLblTag', 'Badge attribué');
-    swapText('#vtLblBring', 'À présenter');
-    swapText('#vtLblEscort', 'Parking & escorte');
+    swapText('#vtLblBring', 'Documents à apporter');
+    swapText('#vtLblCheckin', 'Contrôle & identité');
+    swapText('#vtLblEscort', 'Escorte & zone d’accès');
+    swapText('#vtLblVehicle', 'Véhicules & dépose');
     renderVisitType(activeVisitType);
     swapText('#gateReminders .gate-pill > span', ['Pré-accord obligatoire', 'Véhicules pré-approuvés', 'Photos interdites']);
     swapText('#un6Lbl', 'Règlement en 6 langues officielles NU');
@@ -1139,11 +1130,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 
     swapText('.mapcard h3', 'Maison des NU, Abuja');
     swapText('.mapcard .in > div > p', 'Complexe des Services Communs des Nations Unies dans la zone diplomatique.');
-    swapText('.mc-list b', ['Plot 617/618 Diplomatic Drive', 'Entrée par le Portail 1', 'Accessibilité & assistance (UNDIS)']);
+    swapText('.mc-list b', ['Plot 617/618 Diplomatic Drive', 'Accessibilité & assistance (UNDIS)']);
     swapText('.mc-list span', [
       'Central Business District, Abuja FCT',
-      'Accueil principal des visiteurs & piétons — VIP au Portail 4',
-      'Accès de plain-pied et assistance mobilité au Portail 1 ; signalez tout besoin via votre hôte.'
+      'Accès de plain-pied et assistance mobilité au Portail 1 — signalez tout besoin via votre hôte.'
     ]);
     swapKeepSvg('.mapcard .rules-link', 'Itinéraire sur Google Maps');
 
