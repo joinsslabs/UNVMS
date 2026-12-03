@@ -1087,7 +1087,7 @@ footer{
       <a href="#verification">Verification</a>
       <a href="#faq">FAQ</a>
     </div>
-    <span class="un-nav-tag" id="navTag">UNDSS Security Level 2</span>
+    <span class="un-nav-tag" id="navTag">UNDSS Security Procedures</span>
   </div>
 </nav>
 
@@ -1108,7 +1108,7 @@ footer{
           <p class="lead" id="heroLead">Transparent documentation of the technical, cryptographic, and governance controls protecting visitors, UN staff hosts, and compound security operations at United Nations House, Abuja.</p>
           <div class="hero-btns">
             <a class="un-btn un-btn-pri" href="#controls" id="heroExploreBtn">Explore Security Controls</a>
-            <a class="un-btn un-btn-out" href="app.html?rules" id="heroRulesBtn">Read Visitor Rules</a>
+            <a class="un-btn un-btn-out" href="/app?rules" id="heroRulesBtn">Read Visitor Rules</a>
           </div>
         </div>
 
@@ -1143,16 +1143,16 @@ footer{
         <article class="align-card">
           <span class="align-tag" id="al1Tag">Enforced</span>
           <h3 id="al1T">UN HLCM Privacy Principles</h3>
-          <p id="al1P">Purpose limitation, strict data minimization (zero ID scans or biometrics), host tenant isolation, and scheduled 365-day retention purges.</p>
+          <p id="al1P">Purpose limitation, strict data minimization (zero ID scans or biometrics), host tenant isolation, and a configurable retention policy (default 365 days).</p>
         </article>
         <article class="align-card">
           <span class="align-tag" id="al2Tag">Enforced</span>
           <h3 id="al2T">Nigeria Data Protection Act (NDPA 2023)</h3>
-          <p id="al2P">Cryptographic SHA-256 hashing of invite lock proofs and pass contacts, transparent visitor rules consent, and automated historical data deletion.</p>
+          <p id="al2P">Cryptographic SHA-256 hashing of invite lock proofs and pass contacts, transparent visitor rules consent, and configurable historical data retention.</p>
         </article>
         <article class="align-card">
           <span class="align-tag" id="al3Tag">Enforced</span>
-          <h3 id="al3T">UNDSS Security Level 2</h3>
+          <h3 id="al3T">UNDSS Security Procedures</h3>
           <p id="al3P">Four-station verification, separation of duties on approvals, database-enforced watchlist admission blocking, and server-side account lockouts.</p>
         </article>
         <article class="align-card">
@@ -1232,10 +1232,10 @@ footer{
         </article>
 
         <article class="ctrl-card" data-cat="privacy">
-          <div class="ctrl-head"><span class="ctrl-cat">Data Privacy</span><span class="ctrl-state">Active</span></div>
-          <h3>Automated 365-Day Retention Purge</h3>
-          <p>Scheduled Cloud Function runs daily at 02:00 WAT (<code>Africa/Lagos</code>) to purge checked-out and rejected visit records older than the configured retention period, logging each sweep to <code>/audit</code>.</p>
-          <div class="ctrl-proof"><code>functions/index.js · retention</code></div>
+          <div class="ctrl-head"><span class="ctrl-cat">Data Privacy</span><span class="ctrl-state">Configurable</span></div>
+          <h3>Configurable Retention Policy (Default 365 Days)</h3>
+          <p>Server-side retention job is configured for daily execution at 02:00 WAT (<code>Africa/Lagos</code>) to purge checked-out and rejected visit records older than the UN-approved retention window, logging each sweep to <code>/audit</code>.</p>
+          <div class="ctrl-proof"><code>RETENTION_DAYS = 365</code> <code>Server Job</code></div>
         </article>
 
         <article class="ctrl-card" data-cat="threat">
@@ -1333,7 +1333,7 @@ footer{
               <div class="data-row">
                 <div class="data-mark yes">✓</div>
                 <div>
-                  <b>Stored Minimal Visit Record (Auto-Purged After 365 Days)</b>
+                  <b>Stored Minimal Visit Record (Configurable Retention · Default 365 Days)</b>
                   <span>Visitor name, organization, purpose, host name/agency, expected time, vehicle plate (if applicable), assigned tag number, and station timestamps.</span>
                 </div>
               </div>
@@ -1716,15 +1716,15 @@ footer{
 
         <aside class="faq-aside" aria-label="UN ICT Audit Evidence">
           <div class="kicker" id="asideKicker">For UN ICT &amp; UNDSS Reviewers</div>
-          <h3 id="asideTitle">Audit-Ready Verification Package</h3>
-          <p id="asideDesc">Technical evidence artifacts maintained in the repository for formal security review and commissioning sign-off.</p>
+          <h3 id="asideTitle">Technical Review &amp; Commissioning Pack</h3>
+          <p id="asideDesc">Structured governance, privacy, and security documentation prepared for formal UN ICT and UNDSS technical review.</p>
           <ul class="faq-artifacts">
-            <li><span id="art1">Firestore Rules Test Suite</span><code>firestore.rules.test.js</code></li>
-            <li><span id="art2">CodeQL SAST Report</span><code>SARIF (30d)</code></li>
-            <li><span id="art3">Semgrep OWASP Scan</span><code>security-audit.yml</code></li>
-            <li><span id="art4">6-Stage Local Scanner</span><code>run_code_scan.js</code></li>
-            <li><span id="art5">Entra ID SSO Setup Guide</span><code>UN_ICT_Entra_ID_SSO_Guide.md</code></li>
-            <li><span id="art6">RFC 9116 Security Contact</span><a href="/.well-known/security.txt"><code>/.well-known/security.txt</code></a></li>
+            <li><span id="art1">Data Inventory, DPIA &amp; DPA Outline</span><code>On Request</code></li>
+            <li><span id="art2">Microsoft Entra ID SSO Setup Guide</span><code>On Request</code></li>
+            <li><span id="art3">Hosting Options (Cloud · UNICC · Self-Hosted)</span><code>On Request</code></li>
+            <li><span id="art4">Database Security Rules Test Suite</span><code>On Request</code></li>
+            <li><span id="art5">Automated Static Security Scans (SAST)</span><code>On Request</code></li>
+            <li><span id="art6">RFC 9116 Security Disclosure</span><a href="/.well-known/security.txt"><code>/.well-known/security.txt</code></a></li>
           </ul>
           <div class="faq-aside-acts">
             <button type="button" class="un-btn un-btn-pri" onclick="window.print()" id="asidePrintBtn">Print Security Brief</button>
@@ -1750,7 +1750,7 @@ footer{
       <div class="foot-links">
         <a href="/" id="ftPortal">Visitor Portal</a>
         <a href="/trust" id="ftTrust">Security Trust Center</a>
-        <a href="app.html?rules" id="ftRules">Visitor Rules</a>
+        <a href="/app?rules" id="ftRules">Visitor Rules</a>
         <a href="/login" id="ftLogin">Staff Sign-In</a>
       </div>
     </div>
@@ -1844,7 +1844,7 @@ footer{
     swap('#navPortalBtn', '← Portail visiteurs');
     swap('#navPrintBtn span', 'Imprimer');
     swap('.un-nav-links a', ['Conformité', 'Contrôles', 'Vie privée & En-têtes', 'Matrice RBAC', 'Sous-traitants', 'Vérification', 'FAQ']);
-    swap('#navTag', 'Niveau de sécurité UNDSS 2');
+    swap('#navTag', 'Procédures de sécurité UNDSS');
     swap('#bcHome', 'Accueil');
     swap('#bcCurrent', 'Centre de confiance sécurité');
     swap('#heroKicker', 'Sécurité de l’information & protection des données');
@@ -1870,8 +1870,14 @@ footer{
     swap('#faqTitle', 'Questions fréquentes des équipes TIC, UNDSS et visiteurs');
     swap('#faqSub', 'Réponses directes et vérifiées dans le code sur la confidentialité, le contrôle serveur, l’identité et la résilience.');
     swap('#asideKicker', 'Pour les auditeurs TIC & UNDSS');
-    swap('#asideTitle', 'Dossier de vérification d’audit');
-    swap('#asideDesc', 'Preuves techniques maintenues dans le dépôt pour l’examen formel de sécurité et la mise en service.');
+    swap('#asideTitle', 'Dossier de revue technique & mise en service');
+    swap('#asideDesc', 'Documentation structurée de gouvernance, confidentialité et sécurité préparée pour l’examen formel UN ICT et UNDSS.');
+    swap('#art1', 'Inventaire des données, AIPD & projet DPA');
+    swap('#art2', 'Guide de configuration SSO Microsoft Entra ID');
+    swap('#art3', 'Options d’hébergement (Cloud · UNICC · Auto-hébergé)');
+    swap('#art4', 'Suite de tests des règles de sécurité BDD');
+    swap('#art5', 'Analyses de sécurité statiques automatisées (SAST)');
+    swap('#art6', 'Divulgation sécurité RFC 9116');
     swap('#asidePrintBtn', 'Imprimer le dossier sécurité');
     swap('#asidePortalBtn', '← Retour au portail visiteurs');
     swap('.faq-cat', ['Vie privée', 'Contrôle d’accès', 'Liste de vigilance UNDSS', 'Audit & traçabilité', 'Identité & SSO', 'Gouvernance IA', 'Résilience opérationnelle', 'Propriété & transfert', 'Confidentialité client']);
