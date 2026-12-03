@@ -205,7 +205,7 @@ section[id]{scroll-margin-top:78px}
 .gate-pill svg{width:12px;height:12px;color:#d97706;flex-shrink:0}
 @media (max-width:560px){.gate-reminders{grid-template-columns:1fr}}
 
-.un6-bar{margin-top:12px;padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.un6-bar{margin-top:auto;padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .un6-lbl{font-family:var(--font-cond);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#475569}
 .un6-links{display:flex;gap:5px;flex-wrap:wrap}
 .un6-links a{font-size:11.5px;font-weight:600;color:#0369a1;background:#fff;border:1px solid #bae6fd;padding:3px 8px;border-radius:5px;transition:background .15s,color .15s,border-color .15s}
@@ -223,7 +223,7 @@ section[id]{scroll-margin-top:78px}
 .advisory-tag{font-family:var(--font-cond);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:4px;background:rgba(255,255,255,.18);flex-shrink:0}
 .advisory-x{border:0;background:rgba(255,255,255,.12);color:inherit;width:24px;height:24px;border-radius:4px;cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center;flex-shrink:0}
 .advisory-x:hover{background:rgba(255,255,255,.24)}
-.pass-lookup-card{margin-top:auto;padding:20px;border-radius:14px;background:linear-gradient(180deg,#f0f9ff 0%,#f8fafc 100%);border:1px solid #bae6fd}
+.pass-lookup-card{margin-top:auto;padding:16px 18px;border-radius:12px;background:linear-gradient(180deg,#f0f9ff 0%,#f8fafc 100%);border:1px solid #bae6fd}
 .plc-head-left{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .plc-icon{width:38px;height:38px;border-radius:10px;background:#009edb;color:#fff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 6px 14px -6px rgba(0,158,219,.65)}
 .plc-icon svg{width:18px;height:18px}
@@ -650,31 +650,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
           <span class="gate-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><line x1="2" y1="2" x2="22" y2="22"/></svg><span>No gate photography</span></span>
         </div>
 
-        <!-- Self-Service Live Pass Lookup -->
-        <div class="pass-lookup-card">
-          <div class="plc-head-left">
-            <div class="plc-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <div>
-              <h4>Check your pass status</h4>
-              <p>Enter your pass reference and registered email to verify your clearance before traveling.</p>
-            </div>
+        <div class="un6-bar" aria-label="Visitor rules in 6 official UN languages">
+          <span class="un6-lbl" id="un6Lbl">Rules in 6 UN languages</span>
+          <div class="un6-links">
+            <a href="/app?rules&lang=en">English</a>
+            <a href="/app?rules&lang=fr">Français</a>
+            <a href="/app?rules&lang=es">Español</a>
+            <a href="/app?rules&lang=ar" dir="rtl">العربية</a>
+            <a href="/app?rules&lang=zh">中文</a>
+            <a href="/app?rules&lang=ru">Русский</a>
           </div>
-          <form id="passLookupForm" class="plc-form" novalidate onsubmit="event.preventDefault();lookupPass();">
-            <div class="plc-input-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 13h10"/></svg>
-              <input id="lookupInput" type="text" aria-label="Pass reference or code" placeholder="Pass reference" required autocomplete="off">
-            </div>
-            <div class="plc-input-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg>
-              <input id="lookupEmail" type="email" aria-label="Registered email address" placeholder="Registered email" required autocomplete="email">
-            </div>
-            <button class="pill pill-pri plc-btn" type="submit">Check pass status
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-          </form>
-          <div id="lookupMsg" style="font-size:12.5px;margin-top:10px;display:none"></div>
         </div>
       </div>
 
@@ -698,18 +683,35 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
                 <div><b>Accessibility &amp; assistance (UNDIS)</b><span>Step-free entry and mobility assistance are available at Gate 1; ask your host to note requirements when registering your visit.</span></div>
               </li>
             </ul>
-            <div class="un6-bar" aria-label="Visitor rules in 6 official UN languages">
-              <span class="un6-lbl" id="un6Lbl">Rules in 6 UN languages</span>
-              <div class="un6-links">
-                <a href="/app?rules&lang=en">English</a>
-                <a href="/app?rules&lang=fr">Français</a>
-                <a href="/app?rules&lang=es">Español</a>
-                <a href="/app?rules&lang=ar" dir="rtl">العربية</a>
-                <a href="/app?rules&lang=zh">中文</a>
-                <a href="/app?rules&lang=ru">Русский</a>
+          </div>
+
+          <!-- Self-Service Live Pass Lookup -->
+          <div class="pass-lookup-card">
+            <div class="plc-head-left">
+              <div class="plc-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <h4>Check your pass status</h4>
+                <p>Enter your pass reference and registered email to verify your clearance before traveling.</p>
               </div>
             </div>
+            <form id="passLookupForm" class="plc-form" novalidate onsubmit="event.preventDefault();lookupPass();">
+              <div class="plc-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 13h10"/></svg>
+                <input id="lookupInput" type="text" aria-label="Pass reference or code" placeholder="Pass reference" required autocomplete="off">
+              </div>
+              <div class="plc-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg>
+                <input id="lookupEmail" type="email" aria-label="Registered email address" placeholder="Registered email" required autocomplete="email">
+              </div>
+              <button class="pill pill-pri plc-btn" type="submit">Check pass status
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </form>
+            <div id="lookupMsg" style="font-size:12.5px;margin-top:10px;display:none"></div>
           </div>
+
           <div class="mc-foot" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <a class="pill rules-link pill-sm" href="https://www.google.com/maps/search/?api=1&query=UN+House+Diplomatic+Drive+Abuja" target="_blank" rel="noopener">Open in Google Maps
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -830,8 +832,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       <div class="cta-acts">
         <a class="pill pill-pri" href="/login">Staff sign-in
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="pill pill-light" href="/login?next=demo" id="ctaDemoBtn">Explore the demo</a>
         <a class="pill pill-light" href="/trust" id="ctaTrustBtn">Security Trust Center</a>
-        <a class="pill pill-light" href="/app?rules" id="ctaRulesBtn">Visitor rules (6 languages)</a>
       </div>
     </div>
   </div>
@@ -905,7 +907,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
         <p style="margin:14px 0 0;max-width:340px;line-height:1.6">United Nations Common Services, Abuja. Plot 617/618 Diplomatic Drive, Central Business District, Abuja, Nigeria.</p>
       </div>
       <div><h4>Visitors</h4><ul><li><a href="#visiting">Before you come</a></li><li><a href="/app?rules">Visitor rules</a></li><li><a href="#passes">Pass colours</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=UN+House+Diplomatic+Drive+Abuja" target="_blank" rel="noopener">Directions</a></li></ul></div>
-      <div><h4>Staff</h4><ul><li><a href="/login">Staff sign-in</a></li><li><a href="#how">How a visit works</a></li><li><a href="#security">Security &amp; privacy</a></li><li><a href="/trust">Security Trust Center</a></li></ul></div>
+      <div><h4>Staff</h4><ul><li><a href="/login">Staff sign-in</a></li><li><a href="/login?next=demo">Explore the demo</a></li><li><a href="#how">How a visit works</a></li><li><a href="#security">Security &amp; privacy</a></li><li><a href="/trust">Security Trust Center</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 United Nations Common Services · UN House Abuja</span><span>Authorized use only · All access is logged</span></div>
   </div>
@@ -1183,13 +1185,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 
     swapText('.cta-box h2', 'Vous planifiez une visite ou gérez l’accès au complexe ?');
     swapText('.cta-box p', 'Consultez notre architecture sécurité, le règlement en 6 langues officielles NU ou accédez au portail du personnel.');
+    swapText('#ctaDemoBtn', 'Explorer la démo');
     swapText('#ctaTrustBtn', 'Centre de confiance sécurité');
-    swapText('#ctaRulesBtn', 'Règlement visiteurs (6 langues)');
     swapText('#agenciesTitle', 'Au service de plus de 20 agences et entités NU · Maison des NU Abuja');
     swapText('footer .wrap > .foot > div:nth-child(2) h4', 'Visiteurs');
     swapText('footer .wrap > .foot > div:nth-child(2) li a', ['Avant votre arrivée', 'Règlement visiteurs', 'Couleurs des badges', 'Itinéraire']);
     swapText('footer .wrap > .foot > div:nth-child(3) h4', 'Personnel');
-    swapText('footer .wrap > .foot > div:nth-child(3) li a', ['Connexion personnel', 'Fonctionnement', 'Sécurité & vie privée', 'Centre de confiance sécurité']);
+    swapText('footer .wrap > .foot > div:nth-child(3) li a', ['Connexion personnel', 'Explorer la démo', 'Fonctionnement', 'Sécurité & vie privée', 'Centre de confiance sécurité']);
     swapText('.legal span:last-child', 'Usage autorisé uniquement · Tout accès est journalisé');
     swapText('.ph-brand b', 'Maison des Nations Unies, Abuja');
     swapText('.ph-brand small', 'Fiche de briefing pré-arrivée · Plot 617/618 Diplomatic Drive, CBD');

@@ -359,11 +359,14 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
       swap('#heroLead', 'L’hôte invite. La sécurité valide. Le portail vérifie. Préenregistrement, autorisation UNDSS, contrôle d’identité et alertes en direct pour la Maison des NU Abuja.');
       swap('.step b', ['L’hôte invite', 'La sécurité valide', 'Le portail vérifie']);
       swap('.step span', ['Préenregistrement visiteur', 'Approbation UNDSS', 'ID & badge au Portail 1']);
-      swap('#cardKicker span', 'Connexion personnel');
-      swap('#login_title', 'Bon retour');
+      var isDemoMode = /[?&]next=demo\b/i.test(location.search);
+      swap('#cardKicker span', isDemoMode ? 'Démo interactive' : 'Connexion personnel');
+      swap('#login_title', isDemoMode ? 'Explorer la démo' : 'Bon retour');
       swap('#login_sub', 'Saisissez votre e-mail professionnel des Nations Unies pour recevoir un lien de connexion unique sécurisé. Aucun mot de passe requis.');
-      swap('#tb_title', 'Connexion du personnel temporairement suspendue');
-      swap('#tb_body', 'La connexion est temporairement désactivée pendant la finalisation de la revue de sécurité et de l’intégration avec UN ICT.');
+      swap('#tb_title', isDemoMode ? 'Démo interactive temporairement suspendue' : 'Connexion du personnel temporairement suspendue');
+      swap('#tb_body', isDemoMode
+        ? 'L’accès à la démo interactive est temporairement suspendu pendant la revue technique UN ICT. Des démonstrations guidées avec données fictives sont disponibles sur demande.'
+        : 'La connexion est temporairement désactivée pendant la finalisation de la revue de sécurité et de l’intégration avec UN ICT.');
       swap('#ml_email_lbl', 'E-mail professionnel');
       swap('#ml_hint', 'Utilisez votre adresse <b>@un.org</b>, <b>@undp.org</b> ou d’une autre agence NU.', true);
       swap('#ml_submit_txt', 'Envoyer mon lien de connexion');
@@ -389,11 +392,13 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
   const auth = typeof firebase !== 'undefined' ? firebase.auth() : null;
 
   var linking = document.documentElement.className.indexOf('linking') >= 0;
+  var IS_DEMO_NEXT = /[?&]next=demo\b/i.test(location.search);
 
   function goToPortal(){ 
+    var dest = IS_DEMO_NEXT ? '/app?demo' : '/app';
     var target = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-      ? '/app'
-      : (location.origin.includes('unhousengvms.com') ? '/app' : 'https://unhousengvms.com/app');
+      ? dest
+      : (location.origin.includes('unhousengvms.com') ? dest : 'https://unhousengvms.com' + dest);
     location.replace(target); 
   }
 
@@ -520,10 +525,20 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
   var mlEmailEl = document.getElementById('ml_email');
   var mlSubmitEl = document.getElementById('ml_submit');
 
-  // Temporary block: sign-in form is paused for general visitors until UN ICT approves launch.
-  // Append ?dev to /login to test with the authorized developer preview account (skillschule@gmail.com).
+  // Temporary block: sign-in & demo access are paused for general visitors until UN ICT approves launch.
+  // Append ?dev (or ?next=demo&dev) to /login to test with the authorized developer preview account (skillschule@gmail.com).
   var DEV_UNLOCK = /[?&]dev\b/.test(location.search);
   var TEMP_BLOCK_ACTIVE = !DEV_UNLOCK;
+  if (IS_DEMO_NEXT && document.documentElement.lang !== 'fr') {
+    var ck = document.querySelector('#cardKicker span');
+    var lt = document.getElementById('login_title');
+    var tbt = document.getElementById('tb_title');
+    var tbb = document.getElementById('tb_body');
+    if (ck) { ck.dataset.enText = 'Interactive Demo'; ck.textContent = 'Interactive Demo'; }
+    if (lt) { lt.dataset.enText = 'Explore the demo'; lt.textContent = 'Explore the demo'; }
+    if (tbt) { tbt.dataset.enText = 'Interactive demo temporarily paused'; tbt.textContent = 'Interactive demo temporarily paused'; }
+    if (tbb) { tbb.dataset.enText = 'Live demo access is temporarily paused while UN ICT technical review is underway. Guided walkthroughs using synthetic data are available on request.'; tbb.textContent = tbb.dataset.enText; }
+  }
   if (DEV_UNLOCK) {
     if (tempBlockEl) tempBlockEl.hidden = true;
     if (formMl) formMl.classList.remove('is-blocked');
@@ -570,7 +585,7 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
       ? location.origin
       : 'https://unhousengvms.com';
     var actionCodeSettings = {
-      url: canonicalOrigin + '/app?auth_email=' + encodeURIComponent(email),
+      url: canonicalOrigin + (IS_DEMO_NEXT ? '/app?demo&auth_email=' : '/app?auth_email=') + encodeURIComponent(email),
       handleCodeInApp: true
     };
 
