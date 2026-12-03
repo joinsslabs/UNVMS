@@ -131,6 +131,19 @@ header{position:relative;z-index:20;border-bottom:3px solid #009edb;background:r
 .submit-btn svg{width:18px;height:18px;transition:transform .2s}
 .submit-btn:hover svg{transform:translateX(3px)}
 
+/* Temporary sign-in pause notice */
+.temp-block{
+  display:flex;align-items:flex-start;gap:10px;padding:12px 13px;margin:0 0 16px;
+  border-radius:10px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:12.5px;line-height:1.48;
+}
+.temp-block svg{width:16px;height:16px;color:#d97706;flex-shrink:0;margin-top:2px}
+.temp-block b{display:block;font-size:13px;color:#78350f;margin-bottom:2px}
+.temp-block[hidden]{display:none}
+#form_ml.is-blocked{opacity:.58;user-select:none}
+#form_ml.is-blocked input,#form_ml.is-blocked button{cursor:not-allowed;background:#f1f5f9;color:#64748b;box-shadow:none;transform:none}
+#form_ml.is-blocked button{background:#94a3b8;color:#fff}
+html.linking .temp-block{display:none}
+
 .form-message{display:none;font-size:13px;line-height:1.5;border-radius:12px;padding:11px 13px;margin:0 0 14px}
 .form-message.err,.form-message.error{display:block;background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
 .form-message.ok{display:block;background:linear-gradient(135deg,#f0fdf4,#ecfeff);border:1px solid #a7f3d0;color:#065f46;padding:18px 16px;font-size:13.5px}
@@ -235,7 +248,7 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
     <div class="meta desk">
       <span><b>Plot 617/618</b> Diplomatic Drive, Abuja</span>
       <span><b>UNDSS</b> Security Level 2</span>
-      <span id="metaCopy">© 2026 United Nations Common Services · UN House Abuja · Built by <a href="https://skill-sch.com" target="_blank" rel="noopener">SKILL.SCH</a></span>
+      <span id="metaCopy">© 2026 United Nations Common Services · UN House Abuja</span>
     </div>
   </section>
 
@@ -262,17 +275,25 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
       <h2 id="login_title">Welcome back</h2>
       <p class="subtitle" id="login_sub">Enter your UN work email and we'll send you a secure one-time sign-in link. No password needed.</p>
 
-      <form id="form_ml" novalidate>
+      <div class="temp-block" id="temp_block" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <div>
+          <b id="tb_title">Staff sign-in temporarily paused</b>
+          <span id="tb_body">Sign-in is temporarily disabled while UN ICT security review and onboarding are being finalized.</span>
+        </div>
+      </div>
+
+      <form id="form_ml" class="is-blocked" novalidate>
         <div class="field">
           <label for="ml_email" id="ml_email_lbl">Work email</label>
           <div class="wrap">
             <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg>
-            <input type="email" id="ml_email" placeholder="name@un.org" autocomplete="email" inputmode="email" autofocus required>
+            <input type="email" id="ml_email" placeholder="name@un.org" autocomplete="email" inputmode="email" disabled required>
           </div>
         </div>
         <p class="hint" id="ml_hint">Use your <b>@un.org</b>, <b>@undp.org</b> or other UN agency address.</p>
         <div class="form-message" id="ml_err"></div>
-        <button class="submit-btn" type="submit" id="ml_submit">
+        <button class="submit-btn" type="submit" id="ml_submit" disabled>
           <span id="ml_submit_txt">Send my sign-in link</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
@@ -342,6 +363,8 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
       swap('#cardKicker span', 'Connexion personnel');
       swap('#login_title', 'Bon retour');
       swap('#login_sub', 'Saisissez votre e-mail professionnel des Nations Unies pour recevoir un lien de connexion unique sécurisé. Aucun mot de passe requis.');
+      swap('#tb_title', 'Connexion du personnel temporairement suspendue');
+      swap('#tb_body', 'La connexion est temporairement désactivée pendant la finalisation de la revue de sécurité et de l’intégration avec UN ICT.');
       swap('#ml_email_lbl', 'E-mail professionnel');
       swap('#ml_hint', 'Utilisez votre adresse <b>@un.org</b>, <b>@undp.org</b> ou d’une autre agence NU.', true);
       swap('#ml_submit_txt', 'Envoyer mon lien de connexion');
@@ -494,25 +517,45 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
   }
 
   var formMl = document.getElementById('form_ml');
+  var tempBlockEl = document.getElementById('temp_block');
+  var mlEmailEl = document.getElementById('ml_email');
+  var mlSubmitEl = document.getElementById('ml_submit');
 
-  // Only UN agency addresses (plus the test account) may sign in. Must match unEmail() in firestore.rules.
-  var UN_EMAIL_RE = /^[^@\s]+@([a-z0-9-]+\.)*(undp\.org|un\.org|who\.int|unicef\.org|wfp\.org|unhcr\.org|unfpa\.org|unaids\.org|unodc\.org|unesco\.org|ilo\.org|fao\.org|unwomen\.org|iom\.int)$/i;
+  // Temporary block: sign-in form is paused for general visitors until UN ICT approves launch.
+  // Append ?dev to /login to test with the authorized developer preview account (skillschule@gmail.com).
+  var DEV_UNLOCK = /[?&]dev\b/.test(location.search);
+  var TEMP_BLOCK_ACTIVE = !DEV_UNLOCK;
+  if (DEV_UNLOCK) {
+    if (tempBlockEl) tempBlockEl.hidden = true;
+    if (formMl) formMl.classList.remove('is-blocked');
+    if (mlEmailEl) { mlEmailEl.disabled = false; mlEmailEl.focus(); }
+    if (mlSubmitEl) mlSubmitEl.disabled = false;
+  }
+
+  // Matches app.html & firestore.rules lockdown (only skillschule@gmail.com may authenticate right now).
+  // Original UN agency regex preserved for re-enabling after UN ICT sign-off:
+  // var UN_EMAIL_RE = /^[^@\s]+@([a-z0-9-]+\.)*(undp\.org|un\.org|who\.int|unicef\.org|wfp\.org|unhcr\.org|unfpa\.org|unaids\.org|unodc\.org|unesco\.org|ilo\.org|fao\.org|unwomen\.org|iom\.int)$/i;
   var TEST_EMAILS = ['skillschule@gmail.com'];
-  function isAllowedEmail(em){ em = (em || '').trim(); return UN_EMAIL_RE.test(em) || TEST_EMAILS.indexOf(em.toLowerCase()) >= 0; }
+  function isAllowedEmail(em){ em = (em || '').trim().toLowerCase(); return !!em && TEST_EMAILS.indexOf(em) >= 0; }
 
   // Magic Link Submit
   formMl.addEventListener('submit', function(e){
     e.preventDefault();
+    var errEl = document.getElementById('ml_err');
+    if (TEMP_BLOCK_ACTIVE) {
+      errEl.className = 'form-message err';
+      errEl.textContent = 'Staff sign-in is temporarily paused while UN ICT review and onboarding are being finalized.';
+      return;
+    }
     var email = document.getElementById('ml_email').value.trim();
     var nameEl = document.getElementById('ml_name');
     var name = nameEl ? nameEl.value.trim() : '';
-    var errEl = document.getElementById('ml_err');
     var btn = document.getElementById('ml_submit');
     errEl.className = 'form-message';
     errEl.textContent = '';
     if (!isAllowedEmail(email)) {
       errEl.className = 'form-message err';
-      errEl.textContent = 'Please use your official UN email address (e.g. @un.org, @undp.org).';
+      errEl.textContent = 'Staff sign-in is temporarily paused. Access is currently limited to the authorized preview account.';
       return;
     }
     btn.disabled = true;
@@ -547,7 +590,7 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
         }
         formMl.innerHTML = '<div class="form-message ok" style="text-align:left;line-height:1.5">' +
           '<div style="font-size:15px;font-weight:700;margin-bottom:4px">✉️ Check your inbox!</div>' +
-          'A secure one-time authentication link has been dispatched to <b>' + email + '</b>.<br>' +
+          'A secure one-time authentication link has been dispatched to <b>' + email.replace(/[<>&"']/g, '') + '</b>.<br>' +
           '<div style="background:rgba(2,132,199,0.08);border:1px solid rgba(2,132,199,0.25);border-radius:8px;padding:8px 10px;margin-top:10px;font-size:11.5px;color:#0369a1;line-height:1.4">' +
           '<b>ℹ️ Enterprise Email Delivery Advisory:</b><br>' +
           'Enterprise security filters (Microsoft 365 Defender / Proofpoint) scan external authentication links and may delay delivery by 1–3 minutes. If not visible immediately, please check your Outlook Junk / Quarantine folder.' +
