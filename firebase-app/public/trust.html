@@ -82,18 +82,9 @@ code{
   min-height:38px;
   display:flex;
   align-items:center;
-  justify-content:space-between;
+  justify-content:flex-end;
   gap:16px;
 }
-.un-welcome{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  color:#333333;
-  font-weight:500;
-}
-.un-welcome:hover{color:var(--un-blue-dark);text-decoration:none}
-.un-welcome svg{width:14px;height:14px;color:var(--un-blue);flex-shrink:0}
 .un-lang-bar{
   display:inline-flex;
   align-items:center;
@@ -926,13 +917,9 @@ footer{
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 
-<!-- UN.ORG TOP BRAND BAR -->
+<!-- TOP UTILITY BAR -->
 <div class="un-brandbar">
   <div class="wrap un-brandbar-in">
-    <a href="https://www.un.org/en/" target="_blank" rel="noopener" class="un-welcome">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 3 10.5h2.5V20h5v-5.5h3V20h5v-9.5H21L12 3z"/></svg>
-      <span>Welcome to the United Nations</span>
-    </a>
     <div class="un-lang-bar" role="group" aria-label="Language">
       <button type="button" class="un-lang-btn active" data-set-lang="en">English</button>
       <button type="button" class="un-lang-btn" data-set-lang="fr">Français</button>
@@ -1590,7 +1577,6 @@ footer{
     document.querySelectorAll('[data-set-lang]').forEach(function(b){
       b.classList.toggle('active', b.getAttribute('data-set-lang') === currentLang);
     });
-    swap('.un-welcome span', 'Bienvenue aux Nations Unies');
     swap('.un-emblem-wordmark', 'Nations<br>Unies', true);
     swap('#siteTitle', 'Maison des NU Abuja');
     swap('#siteSub', 'Système de gestion des visiteurs · Centre de confiance sécurité');
