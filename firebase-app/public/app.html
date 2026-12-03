@@ -1542,34 +1542,8 @@ function detectDeviceInfo(){
 async function resolveGeoTelemetry(){
   if(window._unhGeoTelemetry) return window._unhGeoTelemetry;
   const dev=detectDeviceInfo();
+  // Privacy-by-design: avoid sending staff IPs to external third-party geo-IP APIs.
   const out={ip:"",location:`UN House / ${dev.tz}`,city:"",region:"",country:"",countryCode:"",isp:"",tz:dev.tz};
-  const fetchWithTimeout=(u,ms=4000)=>{
-    const ctrl=typeof AbortController!=="undefined"?new AbortController():null;
-    const timer=ctrl?setTimeout(()=>ctrl.abort(),ms):null;
-    return fetch(u,ctrl?{signal:ctrl.signal}:undefined).finally(()=>{if(timer)clearTimeout(timer)});
-  };
-  try{
-    const r=await fetchWithTimeout("https://ipapi.co/json/",4000);
-    if(r.ok){
-      const d=await r.json();
-      if(d&&d.ip){
-        out.ip=String(d.ip);
-        out.city=d.city||"";
-        out.region=d.region||"";
-        out.country=d.country_name||d.country||"";
-        out.countryCode=String(d.country_code||d.country||"").toUpperCase();
-        out.isp=d.org||"";
-        const place=[out.city,out.region,out.country].filter(Boolean).join(", ");
-        out.location=[place,out.isp].filter(Boolean).join(" · ")||out.location;
-      }
-    }
-  }catch(e){}
-  if(!out.ip){
-    try{
-      const r2=await fetchWithTimeout("https://api.ipify.org?format=json",3500);
-      if(r2.ok){const d2=await r2.json(); if(d2&&d2.ip) out.ip=String(d2.ip);}
-    }catch(e){}
-  }
   if(!out.ip && DEMO) out.ip="197.210.54.118";
   if(out.ip) window._unhClientIp=out.ip;
   window._unhGeoTelemetry=out;
@@ -1708,6 +1682,10 @@ async function applyPlatformBlock({uid="",email="",ip="",who="",reason="",blockA
   }
   try{
     await db.collection("accessBlocks").doc(blkId).set(blk);
+    // Also write deterministic UID block document enforced server-side by isNotBlocked(uid) in firestore.rules.
+    if(blk.blockAccount && uid){
+      try{ await db.collection("accessBlocks").doc(uid).set({...blk,id:uid}); }catch(e){}
+    }
     for(const x of accessLogs){
       const hit=(logId && x.id===logId) || (blk.blockAccount && ((uid && x.uid===uid) || (em && (x.email||"").toLowerCase()===em))) || (blk.blockIp && cleanIp && x.ip===cleanIp);
       if(hit){ try{ await db.collection("accessLogs").doc(x.id).update(logPatch); }catch(e){} }
@@ -1815,6 +1793,7 @@ async function unblockPlatformAccess(logId){
   if(DEMO){ saveDemo(); toast(`✓ UNDSS block lifted for ${r.who}.`); render(); return; }
   try{
     for(const b of matchedBlocks){ try{ await db.collection("accessBlocks").doc(b.id).update({active:false,unblockedAt:now(),unblockedBy:op()}); }catch(e){} }
+    if(r.uid){ try{ await db.collection("accessBlocks").doc(r.uid).update({active:false,unblockedAt:now(),unblockedBy:op()}); }catch(e){} }
     for(const x of accessLogs){
       const same=(x.id===logId)||(r.uid&&x.uid===r.uid)||(em&&(x.email||"").toLowerCase()===em)||(r.ip&&x.ip===r.ip);
       if(same){ try{ await db.collection("accessLogs").doc(x.id).update(unPatch); }catch(e){} }
@@ -1907,11 +1886,18 @@ function startData(){
     const iq=me.role==="host"?db.collection("invites").where("hostUid","==",me.uid):db.collection("invites");
     unsubs.push(iq.onSnapshot(s=>{invites=s.docs.map(d=>({...d.data(),id:d.id}));if(view==="register")render()},()=>{}));
   }
-  unsubs.push(db.collection("accessBlocks").onSnapshot(s=>{
-    accessBlocks=s.docs.map(d=>({...d.data(),id:d.id}));
-    if(checkActiveAccessBlock()) return;
-    if(view==="forensic") render();
-  },()=>{}));
+  if(["admin","sec_admin","sec_deputy"].includes(me.role)){
+    unsubs.push(db.collection("accessBlocks").onSnapshot(s=>{
+      accessBlocks=s.docs.map(d=>({...d.data(),id:d.id}));
+      if(checkActiveAccessBlock()) return;
+      if(view==="forensic") render();
+    },()=>{}));
+  } else {
+    unsubs.push(db.collection("accessBlocks").doc(me.uid).onSnapshot(s=>{
+      accessBlocks=s.exists?[{...s.data(),id:s.id}]:[];
+      if(checkActiveAccessBlock()) return;
+    },()=>{}));
+  }
   if(["admin","sec_admin","sec_deputy"].includes(me.role)) unsubs.push(db.collection("accessLogs").orderBy("at","desc").limit(250).onSnapshot(s=>{
     accessLogs=s.docs.map(d=>({...d.data(),id:d.id})); if(view==="forensic") render();
   },()=>{}));
@@ -11415,6 +11401,7 @@ function wire(){
         const same=(x.blockId===blk.id)||(blk.uid&&x.uid===blk.uid)||(em&&(x.email||"").toLowerCase()===em)||(blk.ip&&x.ip===blk.ip);
         if(same){ try{ await db.collection("accessLogs").doc(x.id).update({blocked:false,blockedReason:"",unblockedAt:now(),unblockedBy:op()}); }catch(e){} }
       }
+      if(blk.uid){ try{ await db.collection("accessBlocks").doc(blk.uid).update({active:false,unblockedAt:now(),unblockedBy:op()}); }catch(e){} }
       if(blk.uid && ["admin","sec_admin"].includes(myRole())){ try{ await db.collection("staff").doc(blk.uid).update({active:true}); }catch(e){} }
       toast(`✓ UNDSS block lifted for ${blk.who||blk.email||blk.ip}.`);
       render();

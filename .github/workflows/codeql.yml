@@ -2,9 +2,9 @@ name: "UN Security Audit - CodeQL SAST"
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "main-temp" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "main-temp" ]
   schedule:
     - cron: '0 6 * * 1'
   workflow_dispatch:

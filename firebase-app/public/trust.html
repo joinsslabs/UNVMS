@@ -246,6 +246,7 @@ footer{background:#04132c;color:#94a3b8;padding:42px 0 30px;font-size:13px;borde
       <a href="#controls">Controls</a>
       <a href="#privacy">Privacy &amp; Headers</a>
       <a href="#rbac">RBAC Matrix</a>
+      <a href="#subprocessors">Sub-Processors</a>
       <a href="#verification">Verification</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -420,9 +421,9 @@ footer{background:#04132c;color:#94a3b8;padding:42px 0 30px;font-size:13px;borde
 
         <article class="ctrl-card" data-cat="threat">
           <div class="ctrl-head"><span class="ctrl-cat">Threat &amp; Audit</span><span class="ctrl-state">Active</span></div>
-          <h3>UNDSS Forensic Telemetry &amp; Instant Lockout</h3>
-          <p>Logs platform sessions (IP, geo-location, ISP, browser/OS, timezone) and automatically flags off-hours or non-Nigeria access anomalies. FSM admins can suspend accounts or IPs in real time via <code>accessBlocks</code>.</p>
-          <div class="ctrl-proof"><code>/accessLogs</code> <code>/accessBlocks</code></div>
+          <h3>UNDSS Forensic Logging &amp; Server-Enforced Lockout</h3>
+          <p>Logs staff sessions (device, browser/OS, timezone, off-hours anomaly detection) with UID ownership binding and zero third-party geo-IP leaks. FSM admins can suspend accounts server-side via <code>accessBlocks/{uid}</code> enforced directly inside <code>isStaff()</code>.</p>
+          <div class="ctrl-proof"><code>isNotBlocked()</code> <code>/accessLogs</code> <code>/accessBlocks</code></div>
         </article>
 
         <!-- App & Infrastructure -->
@@ -473,7 +474,7 @@ footer{background:#04132c;color:#94a3b8;padding:42px 0 30px;font-size:13px;borde
         <div class="panel-card">
           <div class="panel-head">
             <h3 id="privCardTitle">Data Minimization &amp; Storage Boundaries</h3>
-            <span>europe-west1 · AES-256</span>
+            <span>AES-256 · TLS 1.3</span>
           </div>
           <div class="panel-body">
             <div class="data-list">
@@ -637,13 +638,75 @@ footer{background:#04132c;color:#94a3b8;padding:42px 0 30px;font-size:13px;borde
     </div>
   </section>
 
-  <!-- AUTOMATED SECURITY VERIFICATION & SUPPLY CHAIN -->
-  <section id="verification">
+  <!-- SUB-PROCESSORS, DATA RESIDENCY & DEPLOYMENT TRANSPARENCY -->
+  <section id="subprocessors">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow" id="verEyebrow">Continuous Security Assurance</div>
-        <h2 id="verTitle">Automated static analysis &amp; minimal dependency footprint.</h2>
-        <p id="verSub">Every code change is verified through automated SAST workflows, secret scanning, and a minimal Node.js 22 backend dependency profile.</p>
+        <div class="eyebrow" id="subEyebrow">Sub-Processors &amp; Data Sovereignty</div>
+        <h2 id="subTitle">Transparent infrastructure footprint — zero hidden trackers.</h2>
+        <p id="subSub">Every external component used by UN House Abuja VMS is documented below alongside its exact security scope, activation state, and data-residency boundary.</p>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="trust-tbl">
+          <thead>
+            <tr>
+              <th>Component / Sub-Processor</th>
+              <th>Purpose</th>
+              <th>Security &amp; Residency</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="role-name">Google Cloud / Firebase Hosting &amp; Auth</span><code>TLS 1.3 · ISO 27001 · SOC 2</code></td>
+              <td>Static web delivery, strict HTTP headers, and passwordless email-link verification</td>
+              <td>Global HTTPS edge; zero staff passwords stored</td>
+              <td><span class="badge-s badge-ok">Active</span></td>
+            </tr>
+            <tr>
+              <td><span class="role-name">Cloud Firestore Database</span><code>AES-256 at Rest</code></td>
+              <td>Role-scoped visit records, passes, invites, watchlist, and access controls</td>
+              <td>Server-enforced RBAC &amp; blocklists via <code>firestore.rules</code></td>
+              <td><span class="badge-s badge-ok">Active</span></td>
+            </tr>
+            <tr>
+              <td><span class="role-name">Cloud Functions (Node.js 22)</span><code>europe-west1 (EU)</code></td>
+              <td>Server-side <code>auditVisitors</code>, <code>watchlistOnCreate</code>, <code>retention</code> (365d), and SMTP notifications</td>
+              <td>3 runtime deps; secrets in Google Cloud Secret Manager</td>
+              <td><span class="badge-s badge-blue">Server Functions (Blaze)</span></td>
+            </tr>
+            <tr>
+              <td><span class="role-name">Microsoft 365 Entra ID &amp; Teams</span><code>UN ICT Opt-In</code></td>
+              <td>Enterprise SSO offboarding and host arrival Adaptive Cards via Power Automate</td>
+              <td>Deferred until UN ICT grants tenant consent; zero M365 creds stored</td>
+              <td><span class="badge-s badge-amber">Opt-In / Ready</span></td>
+            </tr>
+            <tr>
+              <td><span class="role-name">Optional AI Assistant &amp; List OCR</span><code>config/features</code></td>
+              <td>Operations query helper and handwritten visitor list extraction</td>
+              <td>Switched OFF by default; requires admin toggle + server token &amp; audit log</td>
+              <td><span class="badge-s badge-no">Disabled by Default</span></td>
+            </tr>
+            <tr>
+              <td><span class="role-name">Third-Party Analytics, Ads &amp; Geo-IP APIs</span><code>Zero External Trackers</code></td>
+              <td>No Google Analytics, no advertising scripts, and no external browser IP lookup services</td>
+              <td>Blocked by strict <code>Content-Security-Policy</code></td>
+              <td><span class="badge-s badge-ok">None Used</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTOMATED SECURITY VERIFICATION & SUPPLY CHAIN -->
+  <section class="alt" id="verification">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow" id="verEyebrow">Continuous Security Assurance &amp; Continuity</div>
+        <h2 id="verTitle">Automated testing, minimal dependencies &amp; handover readiness.</h2>
+        <p id="verSub">Security controls are continuously verified through automated SAST workflows, Firestore rules unit tests, and a minimal Node.js 22 backend footprint.</p>
       </div>
 
       <div class="ci-grid">
@@ -658,16 +721,31 @@ footer{background:#04132c;color:#94a3b8;padding:42px 0 30px;font-size:13px;borde
           <p id="ci2P">Runs <code>p/security-audit</code>, <code>p/owasp-top-ten</code>, and <code>p/secrets</code> scans alongside <code>npm audit --omit=dev</code> across backend Cloud Functions.</p>
         </div>
         <div class="ci-card">
+          <span class="ci-meta">firebase-app/test/firestore.rules.test.js</span>
+          <h3 id="ci3T">Automated Firestore Security Rules Tests</h3>
+          <p id="ci3P">Emulator test suite proving deny-by-default auth, host tenant isolation, dual-control anti-self-approval, watchlist admission locks, server-side <code>accessBlocks</code>, and <code>/audit</code> immutability.</p>
+        </div>
+        <div class="ci-card">
           <span class="ci-meta">run_code_scan.js · functions/package.json</span>
-          <h3 id="ci3T">6-Stage Local Scanner &amp; 3-Dep Backend</h3>
-          <p id="ci3P">Verifies zero hardcoded secrets, Firestore rule invariants, XSS escaping, and HTTP headers. Backend runs on Node.js 22 with just 3 runtime packages (<code>firebase-admin</code>, <code>firebase-functions</code>, <code>nodemailer</code>).</p>
+          <h3 id="ci4T">6-Stage Static Audit &amp; 3-Dep Backend</h3>
+          <p id="ci4P">Verifies zero hardcoded secrets, rule invariants, XSS escaping, CSP headers, and zero third-party geo-IP origins. Backend runs on Node.js 22 with just 3 runtime packages.</p>
+        </div>
+        <div class="ci-card">
+          <span class="ci-meta">Continuity &amp; Incident Response</span>
+          <h3 id="ci5T">Backups, Offline Stations &amp; Rapid Lockout</h3>
+          <p id="ci5P">Firestore offline persistence keeps all 4 stations running during outages; FSM admins can immediately revoke staff access server-side while scheduled exports protect historical continuity.</p>
+        </div>
+        <div class="ci-card">
+          <span class="ci-meta">Governance &amp; Sovereignty</span>
+          <h3 id="ci6T">Full UN ICT Ownership &amp; IP Handover</h3>
+          <p id="ci6P">Designed for full repository, source-code, CI pipeline, and cloud-project transfer to UN Common Services / ICT with zero proprietary vendor lock-in.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- SECURITY FAQ -->
-  <section class="alt" id="faq">
+  <section id="faq">
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow" id="faqEyebrow">Security Questions</div>
@@ -774,7 +852,7 @@ footer{background:#04132c;color:#94a3b8;padding:42px 0 30px;font-size:13px;borde
     swap('.un-motto', 'Paix, dignité et égalité sur une planète saine');
     swap('.brand b', 'Maison des NU Abuja');
     swap('.brand small', 'Centre de confiance sécurité');
-    swap('.links a', ['Conformité', 'Contrôles', 'Vie privée & En-têtes', 'Matrice RBAC', 'Vérification', 'FAQ']);
+    swap('.links a', ['Conformité', 'Contrôles', 'Vie privée & En-têtes', 'Matrice RBAC', 'Sous-traitants', 'Vérification', 'FAQ']);
     swap('#navPortalBtn', '← Portail visiteurs');
     swap('#navPrintBtn span', 'Imprimer');
     swap('#heroBadge', 'Architecture de sécurité & contrôles vérifiés dans le code');
@@ -790,8 +868,10 @@ footer{background:#04132c;color:#94a3b8;padding:42px 0 30px;font-size:13px;borde
     swap('#privTitle', 'Ce que nous collectons, ce que nous ne stockons jamais et comment chaque requête est protégée.');
     swap('#rbacEyebrow', 'Contrôle d’accès au moindre privilège');
     swap('#rbacTitle', 'RBAC appliqué côté serveur à chaque poste du complexe.');
-    swap('#verEyebrow', 'Assurance sécurité continue');
-    swap('#verTitle', 'Analyse statique automatisée & surface de dépendances minimale.');
+    swap('#subEyebrow', 'Sous-traitants & souveraineté des données');
+    swap('#subTitle', 'Une empreinte d’infrastructure transparente — zéro traceur caché.');
+    swap('#verEyebrow', 'Assurance sécurité continue & continuité');
+    swap('#verTitle', 'Tests automatisés, dépendances minimales & transfert complet.');
     swap('#faqEyebrow', 'Questions sécurité');
     swap('#faqTitle', 'Questions fréquentes des équipes TIC, UNDSS et visiteurs.');
     swap('#tabAll', 'Tous les contrôles (15)');

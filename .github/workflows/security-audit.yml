@@ -2,9 +2,9 @@ name: "UN Security Compliance - Semgrep & Integrity Audit"
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "main-temp" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "main-temp" ]
   workflow_dispatch:
 
 jobs:

@@ -216,7 +216,7 @@ const crypto = require("crypto");
 const GEMINI_API_KEY = defineSecret("GEMINI_API_KEY");
 const GEMINI_MODEL = defineString("GEMINI_MODEL", { default: "gemini-2.0-flash" });
 const BOOKING_API_KEY = defineSecret("BOOKING_API_KEY");
-const ORIGINS = [/^https:\/\/unhouse-vms-abj26\.(web\.app|firebaseapp\.com)$/];
+const ORIGINS = [/^https:\/\/(unhouse-vms(-abj26)?\.(web\.app|firebaseapp\.com)|unhousengvms\.com)$/];
 
 async function staffFromRequest(req) {
   const m = (req.get("Authorization") || "").match(/^Bearer (.+)$/);

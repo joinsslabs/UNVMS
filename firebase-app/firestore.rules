@@ -14,9 +14,14 @@ service cloud.firestore {
     function staffPath(uid) { return /databases/$(db)/documents/staff/$(uid); }
     function setupPath() { return /databases/$(db)/documents/config/setup; }
     function me() { return get(staffPath(request.auth.uid)).data; }
+    function isNotBlocked(uid) {
+      return !exists(/databases/$(db)/documents/accessBlocks/$(uid))
+        || get(/databases/$(db)/documents/accessBlocks/$(uid)).data.active != true;
+    }
     function isStaff() {
       return signedIn() && exists(staffPath(request.auth.uid))
-        && me().active == true && me().role != 'pending';
+        && me().active == true && me().role != 'pending'
+        && isNotBlocked(request.auth.uid);
     }
     function hasRole(roles) { return isStaff() && me().role in roles; }
     function isAdmin() { return hasRole(['admin', 'sec_admin']); }
@@ -299,16 +304,81 @@ service cloud.firestore {
 
     // Platform login & session access telemetry for UNDSS FSM forensic audits.
     match /accessLogs/{id} {
+      function isValidAccessLog(d) {
+        return d.keys().hasOnly([
+            'id', 'uid', 'who', 'role', 'agency', 'email', 'at', 'ip',
+            'location', 'countryCode', 'device', 'tz', 'authMethod',
+            'suspicious', 'suspicionReason', 'flaggedManual', 'blocked',
+            'blockedReason', 'blockedBy', 'blockedAt', 'blockId',
+            'unblockedAt', 'unblockedBy'
+          ])
+          && d.uid is string && d.uid.size() > 0 && d.uid.size() <= 128
+          && d.email is string && d.email.size() > 0 && d.email.size() <= 254
+          && d.at is int && d.at > 0
+          && (!('id' in d) || (d.id is string && d.id.size() <= 128))
+          && (!('who' in d) || (d.who is string && d.who.size() <= 160))
+          && (!('role' in d) || (d.role is string && d.role.size() <= 40))
+          && (!('agency' in d) || (d.agency is string && d.agency.size() <= 120))
+          && (!('ip' in d) || (d.ip is string && d.ip.size() <= 64))
+          && (!('location' in d) || (d.location is string && d.location.size() <= 200))
+          && (!('countryCode' in d) || (d.countryCode is string && d.countryCode.size() <= 16))
+          && (!('device' in d) || (d.device is string && d.device.size() <= 200))
+          && (!('tz' in d) || (d.tz is string && d.tz.size() <= 80))
+          && (!('authMethod' in d) || (d.authMethod is string && d.authMethod.size() <= 120))
+          && (!('suspicious' in d) || d.suspicious is bool)
+          && (!('suspicionReason' in d) || (d.suspicionReason is string && d.suspicionReason.size() <= 500))
+          && (!('flaggedManual' in d) || d.flaggedManual is bool)
+          && (!('blocked' in d) || d.blocked is bool)
+          && (!('blockedReason' in d) || (d.blockedReason is string && d.blockedReason.size() <= 500))
+          && (!('blockedBy' in d) || (d.blockedBy is string && d.blockedBy.size() <= 160))
+          && (!('blockedAt' in d) || (d.blockedAt is int && d.blockedAt >= 0))
+          && (!('blockId' in d) || (d.blockId is string && d.blockId.size() <= 128))
+          && (!('unblockedAt' in d) || (d.unblockedAt is int && d.unblockedAt >= 0))
+          && (!('unblockedBy' in d) || (d.unblockedBy is string && d.unblockedBy.size() <= 160));
+      }
       allow read: if hasRole(['admin', 'sec_admin', 'sec_deputy']);
-      allow create: if signedIn();
-      allow update: if hasRole(['admin', 'sec_admin', 'sec_deputy']);
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email.lower()
+        && request.resource.data.at is int
+        && isValidAccessLog(request.resource.data);
+      allow update: if hasRole(['admin', 'sec_admin', 'sec_deputy'])
+        && isValidAccessLog(request.resource.data)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['uid', 'email', 'at']);
       allow delete: if false;
     }
 
     // Active UNDSS blocks (by uid, email, or IP) to suspend platform access.
     match /accessBlocks/{id} {
-      allow read: if signedIn();
-      allow create, update, delete: if hasRole(['admin', 'sec_admin', 'sec_deputy']);
+      function isValidAccessBlock(d) {
+        return d.keys().hasOnly([
+            'id', 'uid', 'email', 'ip', 'who', 'blockAccount', 'blockIp',
+            'reason', 'active', 'at', 'createdBy', 'createdByUid',
+            'unblockedAt', 'unblockedBy'
+          ])
+          && d.active is bool
+          && (!('id' in d) || (d.id is string && d.id.size() <= 128))
+          && (!('uid' in d) || (d.uid is string && d.uid.size() <= 128))
+          && (!('email' in d) || (d.email is string && d.email.size() <= 254))
+          && (!('ip' in d) || (d.ip is string && d.ip.size() <= 64))
+          && (!('who' in d) || (d.who is string && d.who.size() <= 160))
+          && (!('blockAccount' in d) || d.blockAccount is bool)
+          && (!('blockIp' in d) || d.blockIp is bool)
+          && (!('reason' in d) || (d.reason is string && d.reason.size() <= 500))
+          && (!('at' in d) || (d.at is int && d.at > 0))
+          && (!('createdBy' in d) || (d.createdBy is string && d.createdBy.size() <= 160))
+          && (!('createdByUid' in d) || (d.createdByUid is string && d.createdByUid.size() <= 128))
+          && (!('unblockedAt' in d) || (d.unblockedAt is int && d.unblockedAt > 0))
+          && (!('unblockedBy' in d) || (d.unblockedBy is string && d.unblockedBy.size() <= 160));
+      }
+      allow read: if hasRole(['admin', 'sec_admin', 'sec_deputy'])
+        || (signedIn() && id == request.auth.uid);
+      allow create: if hasRole(['admin', 'sec_admin', 'sec_deputy'])
+        && isValidAccessBlock(request.resource.data)
+        && (!('createdByUid' in request.resource.data) || request.resource.data.createdByUid == request.auth.uid);
+      allow update: if hasRole(['admin', 'sec_admin', 'sec_deputy'])
+        && isValidAccessBlock(request.resource.data);
+      allow delete: if hasRole(['admin', 'sec_admin', 'sec_deputy']);
     }
   }
 }

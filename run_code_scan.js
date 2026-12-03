@@ -70,9 +70,12 @@ if (fs.existsSync('firebase-app/firestore.rules')) {
   const checks = [
     { name: 'Authentication Requirement', test: rules.includes('request.auth != null') },
     { name: 'Role Enforcement', test: rules.includes('hasRole(') || rules.includes('me().role') },
-    { name: 'Append-only Audit Trail Protection', test: rules.includes('match /audit/') && rules.includes('allow delete: if false') },
+    { name: 'Server-Side Block Enforcement', test: rules.includes('isNotBlocked(') && rules.includes('accessBlocks') },
+    { name: 'Access Log Ownership Binding', test: rules.includes('request.resource.data.uid == request.auth.uid') },
+    { name: 'Append-only Audit Trail Protection', test: rules.includes('match /audit/') && rules.includes('allow write: if false') },
     { name: 'Admin Setup Single-Write Lock', test: rules.includes('match /config/setup') && rules.includes('!exists(setupPath())') },
-    { name: 'Host Tenant Isolation', test: rules.includes('requestedByUid') || rules.includes('isStaff()') }
+    { name: 'Host Tenant Isolation', test: rules.includes('requestedByUid') || rules.includes('isStaff()') },
+    { name: 'Dual-Control Separation of Duties', test: rules.includes('o().requestedByUid != request.auth.uid') }
   ];
 
   checks.forEach(c => {
@@ -110,17 +113,30 @@ console.log(results.xssSanitization.pass ? '  -> PASS: Context-aware HTML escapi
 console.log('\n[4/6] Auditing Security Headers & Hosting Configuration...');
 if (fs.existsSync('firebase-app/firebase.json')) {
   const fbJson = JSON.parse(fs.readFileSync('firebase-app/firebase.json', 'utf8'));
-  const headers = fbJson.hosting?.headers || [];
-  
-  const hasNoCache = headers.some(h => 
-    h.headers && h.headers.some(x => x.key.toLowerCase() === 'cache-control' && x.value.includes('no-cache'))
-  );
+  const hostingList = Array.isArray(fbJson.hosting) ? fbJson.hosting : (fbJson.hosting ? [fbJson.hosting] : []);
+  const headers = hostingList.flatMap(s => s.headers || []);
+  const allHeaders = headers.flatMap(h => h.headers || []);
+  const hasHeader = (name, substr) => allHeaders.some(x => x.key.toLowerCase() === name && (!substr || x.value.includes(substr)));
 
-  if (!hasNoCache) {
-    results.headersAndTls.findings.push('Recommended: Ensure Cache-Control: no-cache header is enforced on dynamic scripts.');
+  if (!hasHeader('cache-control', 'no-cache')) {
+    results.headersAndTls.pass = false;
+    results.headersAndTls.findings.push('Missing Cache-Control: no-cache header.');
+  }
+  if (!hasHeader('content-security-policy', "frame-ancestors 'none'")) {
+    results.headersAndTls.pass = false;
+    results.headersAndTls.findings.push('Missing Content-Security-Policy frame-ancestors none.');
+  }
+  if (!hasHeader('x-frame-options', 'DENY')) {
+    results.headersAndTls.pass = false;
+    results.headersAndTls.findings.push('Missing X-Frame-Options: DENY.');
+  }
+  const cspHeader = allHeaders.find(x => x.key.toLowerCase() === 'content-security-policy');
+  if (cspHeader && /ipapi\.co|api\.ipify\.org/i.test(cspHeader.value)) {
+    results.headersAndTls.pass = false;
+    results.headersAndTls.findings.push('External third-party geo-IP origin still present in CSP.');
   }
 }
-console.log('  -> PASS: HTTPS / TLS 1.3 enforced by Google Global CDN. Stale cache prevention active.');
+console.log(results.headersAndTls.pass ? '  -> PASS: HTTPS / TLS 1.3, strict CSP, DENY framing, and zero third-party geo-IP origins verified.' : '  -> WARN: ' + results.headersAndTls.findings.join('; '));
 
 // 5. Backend Dependency Audit (Functions)
 console.log('\n[5/6] Checking Backend Functions & Node Dependencies...');
