@@ -12,6 +12,10 @@
         {
           "source": "/login",
           "destination": "/login.html"
+        },
+        {
+          "source": "/trust",
+          "destination": "/trust.html"
         }
       ],
       "headers": [
