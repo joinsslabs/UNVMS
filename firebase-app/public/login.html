@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Access Temporarily Suspended</title>
+<title>Staff Sign-In Closed · UN House Abuja VMS</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#041e42">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,6 +97,20 @@ a{color:inherit}
 .card h2::after{content:"";display:block;width:48px;height:3px;background:#009edb;margin:14px auto 0;border-radius:2px}
 .card .subtitle{margin:0 auto 22px;max-width:390px;font-size:15px;line-height:1.62;color:var(--muted)}
 
+.card-acts{display:grid;gap:10px;margin:0 0 18px}
+.portal-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;border-radius:10px;
+  background:linear-gradient(135deg,#041e42 0%,#092653 100%);color:#fff;font:700 14px var(--font-sans);
+  text-decoration:none;box-shadow:0 10px 22px -12px rgba(4,30,66,.7);transition:transform .15s,filter .2s;
+}
+.portal-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.trust-link{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:40px;border-radius:10px;
+  background:#f0f9ff;color:#0369a1;border:1px solid #bae6fd;font:700 13px var(--font-sans);
+  text-decoration:none;transition:background .15s,border-color .15s;
+}
+.trust-link:hover{background:#e0f2fe;border-color:#7dd3fc}
+
 .demo-gate{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);text-align:left}
 .demo-gate-toggle{
   width:100%;border:0;background:none;padding:4px 2px;display:flex;align-items:center;justify-content:space-between;
@@ -138,7 +152,7 @@ a{color:inherit}
 /* sign-in link states */
 .link-status{display:none;text-align:center;padding:6px 0 0}
 html.linking .link-status{display:block}
-html.linking .icon-wrap,html.linking #login_title,html.linking #login_sub,html.linking .demo-gate{display:none}
+html.linking .icon-wrap,html.linking #login_title,html.linking #login_sub,html.linking .card-acts,html.linking .demo-gate{display:none}
 html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
 .link-spinner{width:44px;height:44px;margin:6px auto 18px;border-radius:50%;border:3px solid #e0f2fe;border-top-color:#009edb;animation:link-spin .8s linear infinite}
 @keyframes link-spin{to{transform:rotate(360deg)}}
@@ -163,7 +177,7 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
 <main class="stage">
   <section class="card" role="status" aria-live="polite">
     <div class="top-bar">
-      <span class="badge" id="statusBadge"><i></i><span>Access Suspended</span></span>
+      <span class="badge" id="statusBadge"><i></i><span>Staff Portal Closed</span></span>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" class="active" data-set-lang="en">EN</button>
         <button type="button" data-set-lang="fr">FR</button>
@@ -192,8 +206,13 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
       </svg>
     </div>
 
-    <h2 id="login_title">Access Temporarily Suspended</h2>
-    <p class="subtitle" id="login_sub">This platform is currently unavailable for public access. Further updates will be communicated.</p>
+    <h2 id="login_title">Staff Sign-In Currently Closed</h2>
+    <p class="subtitle" id="login_sub">Staff authentication and operations console access are currently closed while onboarding and commissioning are being finalized. Visitor guidelines and our Security Trust Center remain available.</p>
+
+    <div class="card-acts" id="cardActs">
+      <a class="portal-btn" href="/" id="returnPortalBtn">← Return to Visitor Portal</a>
+      <a class="trust-link" href="/trust" id="viewTrustBtn">View Security Trust Center →</a>
+    </div>
 
     <div class="demo-gate" id="demoGate">
       <button type="button" class="demo-gate-toggle" id="demoGateToggle" aria-expanded="false" aria-controls="demoGateBody">
@@ -222,7 +241,7 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
       </div>
     </div>
 
-    <div class="meta" id="metaStatus">Platform Notice · Access Unavailable</div>
+    <div class="meta" id="metaStatus">Staff Operations Console · Commissioning</div>
   </section>
 </main>
 
@@ -248,14 +267,16 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
     document.querySelectorAll('[data-set-lang]').forEach(function(b){
       b.classList.toggle('active', b.getAttribute('data-set-lang') === currentLang);
     });
-    swap('#statusBadge span', 'Accès suspendu');
-    swap('#login_title', 'Accès temporairement suspendu');
-    swap('#login_sub', 'Cette plateforme est actuellement indisponible au public. De nouvelles informations seront communiquées.');
+    swap('#statusBadge span', 'Portail personnel fermé');
+    swap('#login_title', 'Connexion du personnel actuellement fermée');
+    swap('#login_sub', 'L’authentification du personnel et l’accès à la console opérationnelle sont actuellement fermés pendant la finalisation de la mise en service. Les consignes visiteurs et notre Centre de confiance sécurité restent disponibles.');
+    swap('#returnPortalBtn', '← Retour au portail visiteurs');
+    swap('#viewTrustBtn', 'Voir le Centre de confiance sécurité →');
     swap('#demoGateLabel', 'Accès aperçu autorisé');
     swap('#ml_email_lbl', 'E-mail autorisé');
     swap('#ml_hint', 'Les liens de vérification sont délivrés exclusivement au compte d’aperçu autorisé.');
     swap('#ml_submit_txt', 'Envoyer le lien d’aperçu');
-    swap('#metaStatus', 'Avis de la plateforme · Accès indisponible');
+    swap('#metaStatus', 'Console opérationnelle · Mise en service');
   };
 
   document.querySelectorAll('[data-set-lang]').forEach(function(b){
@@ -289,8 +310,8 @@ html.linking:not(.link-interactive) .stage{opacity:0;pointer-events:none}
   function suspendedError(){
     var fr = document.documentElement.lang === 'fr';
     return fr
-      ? 'Cette plateforme est actuellement indisponible au public. De nouvelles informations seront communiquées.'
-      : 'This platform is currently unavailable for public access. Further updates will be communicated.';
+      ? 'La connexion du personnel est actuellement fermée pendant la mise en service. L’accès est réservé aux comptes d’aperçu autorisés.'
+      : 'Staff sign-in is currently closed during onboarding and commissioning. Access is restricted to authorized preview accounts.';
   }
 
   var gateToggle = document.getElementById('demoGateToggle');

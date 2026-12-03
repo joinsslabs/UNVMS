@@ -8,6 +8,18 @@
         "firebase.json",
         "**/.*"
       ],
+      "redirects": [
+        {
+          "source": "/architecture",
+          "destination": "/trust",
+          "type": 301
+        },
+        {
+          "source": "/architecture.html",
+          "destination": "/trust",
+          "type": 301
+        }
+      ],
       "rewrites": [
         {
           "source": "/login",
