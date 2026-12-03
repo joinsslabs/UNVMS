@@ -140,23 +140,22 @@ section[id]{scroll-margin-top:78px}
 .passes{background:#f8fafc;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:76px 0}
 .passes .sec-head{margin-bottom:32px}
 .pass-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.pass{border-radius:14px;overflow:hidden;border:1px solid #dbe4ee;background:#fff;box-shadow:0 8px 24px -18px rgba(4,30,66,.35);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;display:flex;flex-direction:column}
-.pass:hover{transform:translateY(-3px);box-shadow:0 18px 34px -16px rgba(4,30,66,.26);border-color:#cbd5e1}
-.pass .top{min-height:98px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 14px 12px;color:#fff}
-.pass .top::before{content:"";position:absolute;top:10px;left:50%;width:38px;height:7px;margin-left:-19px;border-radius:999px;background:rgba(4,19,44,.34);box-shadow:inset 0 1px 2px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.3)}
-.pass .top::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:rgba(255,255,255,.28)}
+.pass{border-radius:14px;overflow:hidden;border:1px solid #dbe4ee;border-top:5px solid var(--pc,#0284c7);background:#fff;box-shadow:0 8px 24px -18px rgba(4,30,66,.28);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;display:flex;flex-direction:column}
+.pass:hover{transform:translateY(-3px);box-shadow:0 18px 34px -16px rgba(4,30,66,.22);border-color:#cbd5e1}
+.pass .top{min-height:92px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 14px 12px;background:var(--pbg,#f8fafc);border-bottom:1px solid var(--pbd,#e2e8f0);color:var(--navy)}
+.pass .top::before{content:"";position:absolute;top:10px;left:50%;width:36px;height:6px;margin-left:-18px;border-radius:999px;background:rgba(15,23,42,.12);box-shadow:inset 0 1px 1px rgba(15,23,42,.18)}
 .pass .top-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
-.pass .top .tag-series{font-family:var(--font-cond);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
-.pass .top .tag-code{font-family:var(--font-cond);font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.26);line-height:1.1}
-.pass .top b{font-family:var(--font-cond);font-size:15.5px;font-weight:700;letter-spacing:.09em;line-height:1.1}
+.pass .top .tag-series{font-family:var(--font-cond);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pc,#0284c7)}
+.pass .top .tag-code{font-family:var(--font-cond);font-size:10px;font-weight:700;letter-spacing:.07em;padding:2px 6px;border-radius:4px;background:#fff;border:1px solid var(--pbd,#dbe4ee);color:var(--pc,#0369a1);line-height:1.15}
+.pass .top b{font-family:var(--font-cond);font-size:15.5px;font-weight:700;letter-spacing:.08em;line-height:1.1;color:#041e42}
 .pass .body{padding:14px 14px 13px;flex:1;display:flex;flex-direction:column;gap:10px}
 .pass h3{margin:0;font-size:14.5px;color:var(--navy);font-weight:700;line-height:1.25}
 .pass p{margin:0;font-size:12.2px;line-height:1.48;color:var(--muted);flex:1}
 .pass .pmeta{display:flex;flex-direction:column;gap:5px;padding-top:9px;border-top:1px solid #f1f5f9;font-size:11.5px;line-height:1.35}
 .pass .pmeta div{display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
 .pass .pmeta strong{color:var(--navy);font-weight:600;text-align:right}
-.pass .scope-badge{display:inline-flex;align-items:center;gap:6px;width:100%;justify-content:center;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.02em}
-.pass .scope-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.pass .scope-badge{display:inline-flex;align-items:center;gap:6px;width:100%;justify-content:center;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.02em;background:#f8fafc;color:#334155;border:1px solid #e2e8f0}
+.pass .scope-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pc,#0284c7);flex-shrink:0}
 .pass-note{margin-top:18px;padding:11px 16px;border-radius:10px;background:#fff;border:1px solid #dbe4ee;border-left:3px solid var(--blue);display:flex;align-items:center;gap:10px;font-size:12.8px;color:var(--muted);line-height:1.45}
 .pass-note svg{width:16px;height:16px;color:var(--blue);flex-shrink:0}
 .pass-note b{color:var(--navy)}
@@ -514,8 +513,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 
       <!-- 5 Physical Compound Tags -->
       <div class="pass-grid">
-        <div class="pass reveal">
-          <div class="top" style="background:linear-gradient(145deg,#009edb,#0369a1)">
+        <div class="pass reveal" style="--pc:#0284c7;--pbg:#f0f9ff;--pbd:#e0f2fe">
+          <div class="top">
             <div class="top-row"><span class="tag-series">Blue Lanyard</span><span class="tag-code">V-SERIES</span></div>
             <b>VISITOR</b>
           </div>
@@ -526,12 +525,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
               <div><span class="pm-k">Entry</span><strong>Gate 1</strong></div>
               <div><span class="pm-k">Zone</span><strong>Approved room</strong></div>
             </div>
-            <span class="scope-badge" style="background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd">Host Escort</span>
+            <span class="scope-badge">Host Escort</span>
           </div>
         </div>
 
-        <div class="pass reveal">
-          <div class="top" style="background:linear-gradient(145deg,#d97706,#92400e)">
+        <div class="pass reveal" style="--pc:#b45309;--pbg:#fffbeb;--pbd:#fef3c7">
+          <div class="top">
             <div class="top-row"><span class="tag-series">Amber Lanyard</span><span class="tag-code">C-SERIES</span></div>
             <b>CONTRACTOR</b>
           </div>
@@ -542,12 +541,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
               <div><span class="pm-k">Entry</span><strong>Gate 1</strong></div>
               <div><span class="pm-k">Zone</span><strong>Work-order area</strong></div>
             </div>
-            <span class="scope-badge" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a">Work-Order Bounds</span>
+            <span class="scope-badge">Work-Order Bounds</span>
           </div>
         </div>
 
-        <div class="pass reveal">
-          <div class="top" style="background:linear-gradient(145deg,#9f1239,#6b0f2b)">
+        <div class="pass reveal" style="--pc:#9f1239;--pbg:#fff1f2;--pbd:#ffe4e6">
+          <div class="top">
             <div class="top-row"><span class="tag-series">Burgundy Lanyard</span><span class="tag-code">D-SERIES</span></div>
             <b>DELIVERY</b>
           </div>
@@ -558,12 +557,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
               <div><span class="pm-k">Entry</span><strong>Gate 1 X-Ray</strong></div>
               <div><span class="pm-k">Zone</span><strong>Registry / Mail</strong></div>
             </div>
-            <span class="scope-badge" style="background:#ffe4e6;color:#9f1239;border:1px solid #fecdd3">Intake Gate Only</span>
+            <span class="scope-badge">Intake Gate Only</span>
           </div>
         </div>
 
-        <div class="pass reveal">
-          <div class="top" style="background:linear-gradient(145deg,#15803d,#14532d)">
+        <div class="pass reveal" style="--pc:#15803d;--pbg:#f0fdf4;--pbd:#dcfce7">
+          <div class="top">
             <div class="top-row"><span class="tag-series">Green Lanyard</span><span class="tag-code">P-SERIES</span></div>
             <b>PROTOCOL</b>
           </div>
@@ -574,12 +573,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
               <div><span class="pm-k">Entry</span><strong>Gate 1 / Protocol</strong></div>
               <div><span class="pm-k">Zone</span><strong>Conference wing</strong></div>
             </div>
-            <span class="scope-badge" style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0">Designated Escort</span>
+            <span class="scope-badge">Designated Escort</span>
           </div>
         </div>
 
-        <div class="pass reveal">
-          <div class="top" style="background:linear-gradient(145deg,#b8860b,#784c04)">
+        <div class="pass reveal" style="--pc:#a16207;--pbg:#fefce8;--pbd:#fef08a">
+          <div class="top">
             <div class="top-row"><span class="tag-series">Gold Lanyard</span><span class="tag-code">VIP-SERIES</span></div>
             <b>VIP DIPLOMATIC</b>
           </div>
@@ -590,7 +589,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
               <div><span class="pm-k">Entry</span><strong>Station 4 VIP</strong></div>
               <div><span class="pm-k">Zone</span><strong>Diplomatic / All</strong></div>
             </div>
-            <span class="scope-badge" style="background:#fef9c3;color:#854d0e;border:1px solid #fde047">VIP Protocol Escort</span>
+            <span class="scope-badge">VIP Protocol Escort</span>
           </div>
         </div>
       </div>
