@@ -135,8 +135,12 @@ if (fs.existsSync('firebase-app/firebase.json')) {
     results.headersAndTls.pass = false;
     results.headersAndTls.findings.push('External third-party geo-IP origin still present in CSP.');
   }
+  if (!fs.existsSync('firebase-app/public/.well-known/security.txt')) {
+    results.headersAndTls.pass = false;
+    results.headersAndTls.findings.push('Missing RFC 9116 /.well-known/security.txt file.');
+  }
 }
-console.log(results.headersAndTls.pass ? '  -> PASS: HTTPS / TLS 1.3, strict CSP, DENY framing, and zero third-party geo-IP origins verified.' : '  -> WARN: ' + results.headersAndTls.findings.join('; '));
+console.log(results.headersAndTls.pass ? '  -> PASS: HTTPS / TLS 1.3, strict CSP, DENY framing, RFC 9116 security.txt, and zero third-party geo-IP origins verified.' : '  -> WARN: ' + results.headersAndTls.findings.join('; '));
 
 // 5. Backend Dependency Audit (Functions)
 console.log('\n[5/6] Checking Backend Functions & Node Dependencies...');

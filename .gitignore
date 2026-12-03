@@ -14,3 +14,8 @@ users.json
 .env.local
 .runtimeconfig.json
 service-account*.json
+
+# Internal negotiation / handover notes & local evidence outputs
+PROJECT_HANDOVER_STATE.md
+archive/internal-notes/
+UN_ICT_Security_Evidence_Report.txt

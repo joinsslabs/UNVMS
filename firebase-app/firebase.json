@@ -6,7 +6,10 @@
       "cleanUrls": true,
       "ignore": [
         "firebase.json",
-        "**/.*"
+        "**/.DS_Store",
+        "**/.env*",
+        "**/.git/**",
+        "**/.firebase/**"
       ],
       "redirects": [
         {

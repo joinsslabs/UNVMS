@@ -1,0 +1,6 @@
+# RFC 9116 Security Disclosure Policy — UN House Abuja Visitor Management System
+Contact: mailto:security@skill-sch.com
+Expires: 2027-12-03T23:59:59.000Z
+Preferred-Languages: en, fr
+Canonical: https://unhousengvms.com/.well-known/security.txt
+Policy: https://unhousengvms.com/trust
