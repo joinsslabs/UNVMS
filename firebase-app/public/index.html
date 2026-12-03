@@ -841,7 +841,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.02, rootMargin: '0px 0px 80px 0px' });
     items.forEach(function(x, i){ x.style.transitionDelay = (i % 5) * 60 + 'ms'; io.observe(x); });
   } else { items.forEach(function(x){ x.classList.add('in'); }); }
 
