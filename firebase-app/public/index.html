@@ -528,7 +528,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
           <form id="passLookupForm" class="plc-form" novalidate onsubmit="event.preventDefault();lookupPass();">
             <div class="plc-input-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 13h10"/></svg>
-              <input id="lookupInput" type="text" aria-label="Pass reference or code" placeholder="Pass ref (UNH-…)" required autocomplete="off">
+              <input id="lookupInput" type="text" aria-label="Pass reference or code" placeholder="Pass reference" required autocomplete="off">
             </div>
             <div class="plc-input-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg>
@@ -826,7 +826,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
     swapKeepSvg('#copyAddrBtn', 'Copier l’adresse');
     swapText('.plc-head-left h4', 'Vérifier l’état de votre laissez-passer');
     swapText('.plc-head-left p', 'Saisissez votre référence et l’e-mail enregistré pour consulter votre autorisation.');
-    swapAttr('#lookupInput', 'placeholder', 'Réf. badge (UNH-…)');
+    swapAttr('#lookupInput', 'placeholder', 'Référence du badge');
     swapAttr('#lookupEmail', 'placeholder', 'E-mail enregistré');
     swapKeepSvg('.plc-btn', 'Vérifier l’état du badge');
 
@@ -914,14 +914,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
     }
 
     if (!rawVal) {
-      showBox('err', fr ? 'Veuillez saisir votre référence de badge (ex. UNH-261123-5B48).' : 'Please enter your pass reference or code (e.g. UNH-261123-5B48).');
+      showBox('err', fr ? 'Veuillez saisir votre référence de badge.' : 'Please enter your pass reference or code.');
       document.getElementById('lookupInput').focus();
       return;
     }
     var val = rawVal.toUpperCase();
     var validRef = /^(UNH-[A-Z0-9-]{3,}|UNHPASS-\d{4,}|DEMO|[A-Z0-9_-]{6,})$/i.test(val);
     if (!validRef) {
-      showBox('err', fr ? 'Format de référence non reconnu. Utilisez votre code UNH-… figurant dans votre e-mail.' : 'That pass reference looks incomplete. Check your email for the full UNH-… code.');
+      showBox('err', fr ? 'Format de référence non reconnu. Vérifiez le code complet figurant dans votre e-mail.' : 'That pass reference looks incomplete. Check your email for the full reference code.');
       document.getElementById('lookupInput').focus();
       return;
     }
