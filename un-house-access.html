@@ -793,26 +793,99 @@ body.pass-mode .lang button.on{background:#0875df!important;color:#ffffff!import
 .lang-un-extra.open{display:inline-flex}
 @keyframes cutePop{0%{opacity:0;transform:scale(.85)}100%{opacity:1;transform:scale(1)}}
 
-/* Visitor Rules & Guidelines Layout */
-.rules-wrap{max-width:920px;width:100%;margin:20px auto 40px;padding:0 16px}
-.rules-hero{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:36px 32px;box-shadow:var(--shadow);margin-bottom:24px;position:relative;overflow:hidden}
-.rules-hero::before{content:"";position:absolute;top:-80px;right:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(8,127,197,.08) 0%,transparent 70%);pointer-events:none}
-.rules-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:24px;scrollbar-width:none}
-.rules-nav::-webkit-scrollbar{display:none}
-.rules-nav-pill{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:7px 14px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .15s;text-decoration:none}
-.rules-nav-pill:hover,.rules-nav-pill.active{background:#e0f2fe;color:#0284c7;border-color:#bae6fd}
-.rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:24px}
-.rule-card{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 10px rgba(0,0,0,.03);transition:all .2s;position:relative}
-.rule-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(11,74,144,.09);border-color:#93c5fd}
+/* Visitor Rules & Guidelines Layout (Authentic UN.org Editorial Design) */
+body.rules-mode{background:#ffffff!important;color:#222222!important;color-scheme:light!important;font-family:"Roboto","Segoe UI",Arial,sans-serif}
+body.rules-mode::before,body.rules-mode .top,body.rules-mode header.top,body.rules-mode nav#nav,body.rules-mode .appfoot{display:none!important}
+body.rules-mode .wrap{display:block!important;max-width:100%!important;width:100%!important;margin:0!important;padding:0!important;min-height:100vh!important}
+body.rules-mode main,body.rules-mode #main{padding:0!important;margin:0!important;display:block!important;max-width:100%!important;width:100%!important}
+body.rules-mode #main>*{max-width:100%!important;width:100%!important;margin:0!important}
+.ur-wrap{width:min(1170px,calc(100% - 40px));margin:0 auto}
+.ur-brandbar{background:#f2f2f2;border-bottom:1px solid #d9d9d9;font-size:12.5px;color:#4d4d4d}
+.ur-brandbar-in{min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ur-bar-label{font-family:"Roboto Condensed","Roboto",Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#595959}
+.ur-langs{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ur-lang-btn{all:unset;cursor:pointer;padding:10px 2px 8px;border-bottom:2px solid transparent;font-size:12.5px;font-weight:500;color:#4d4d4d;transition:color .15s,border-color .15s}
+.ur-lang-btn:hover{color:#0077b8}
+.ur-lang-btn.on{color:#222222!important;font-weight:700!important;border-bottom-color:#009edb!important}
+.ur-masthead{background:#ffffff;border-bottom:3px solid #009edb;position:sticky;top:0;z-index:40;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.ur-masthead-in{padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.ur-lockup{display:flex;align-items:center;gap:16px;color:#222222;text-decoration:none}
+.ur-emblem-box{display:flex;align-items:center;gap:12px;padding-right:16px;border-right:1px solid #cccccc}
+.ur-emblem-box img{height:44px;width:auto;display:block}
+.ur-wordmark{font-family:"Roboto Condensed","Roboto",Arial,sans-serif;font-size:18px;font-weight:700;line-height:1.05;letter-spacing:.03em;text-transform:uppercase;color:#222222}
+.ur-site-id b{display:block;font-family:"Roboto Condensed","Roboto",Arial,sans-serif;font-size:17px;font-weight:700;color:#222222;line-height:1.15}
+.ur-site-id span{display:block;font-size:12.5px;color:#595959;margin-top:2px}
+.ur-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ur-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 15px;border-radius:2px;font-family:"Roboto Condensed","Roboto",Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s}
+.ur-btn svg{width:14px;height:14px}
+.ur-btn-pri{background:#009edb;color:#ffffff;border:1px solid #009edb}
+.ur-btn-pri:hover{background:#0077b8;border-color:#0077b8}
+.ur-btn-out{background:#ffffff;color:#333333;border:1px solid #bfbfbf}
+.ur-btn-out:hover{background:#f2f2f2;border-color:#8c8c8c}
+.ur-hero{background:#f7f9fb;border-bottom:1px solid #d9d9d9;padding:40px 0 44px}
+.ur-crumb{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#767676;margin-bottom:20px}
+.ur-crumb a{color:#0077b8;text-decoration:none;font-weight:500}
+.ur-crumb a:hover{text-decoration:underline}
+.ur-hero-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:36px;align-items:start}
+.ur-hero-copy{border-left:4px solid #009edb;padding-left:22px}
+[dir="rtl"] .ur-hero-copy{border-left:0;padding-left:0;border-right:4px solid #009edb;padding-right:22px}
+.ur-kicker{font-family:"Roboto Condensed","Roboto",Arial,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0077b8;margin-bottom:8px}
+.ur-hero h1{margin:0 0 12px;font-family:"Roboto Condensed","Roboto",Arial,sans-serif;font-size:clamp(30px,4vw,44px);font-weight:700;line-height:1.08;color:#222222}
+.ur-hero p{margin:0;font-size:15.5px;line-height:1.65;color:#4d4d4d;max-width:620px}
+.ur-fact{background:#ffffff;border:1px solid #d9d9d9;border-top:4px solid #009edb;padding:20px 22px}
+.ur-fact-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid #e8e8e8}
+.ur-fact-head b{font-family:"Roboto Condensed","Roboto",Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#222222}
+.ur-fact-tag{font-family:"Roboto Condensed","Roboto",Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0077b8;background:#eff8fc;border:1px solid #b8e1f4;padding:2px 8px}
+.ur-fact-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.ur-fact-list li{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding-bottom:9px;border-bottom:1px solid #f0f0f0}
+.ur-fact-list li:last-child{padding-bottom:0;border-bottom:0}
+.ur-fact-list span{color:#595959}
+.ur-fact-list strong{color:#222222;font-weight:700;text-align:end}
+.ur-sec{padding:48px 0}
+.ur-sec-alt{background:#f2f2f2;border-top:1px solid #d9d9d9;border-bottom:1px solid #d9d9d9;padding:42px 0}
+.ur-sec-head{margin-bottom:28px;max-width:740px}
+.ur-sec-head h2{margin:0;font-family:"Roboto Condensed","Roboto",Arial,sans-serif;font-size:clamp(24px,3vw,32px);font-weight:700;color:#222222;line-height:1.15}
+.ur-sec-head h2::after{content:"";display:block;width:52px;height:3px;background:#009edb;margin:10px 0 12px}
+.ur-sec-head p{margin:0;font-size:15px;color:#595959;line-height:1.6}
+.rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0}
+.rule-card{background:#ffffff;border:1px solid #d9d9d9;border-top:3px solid #009edb;border-radius:2px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:none;transition:box-shadow .15s,border-color .15s}
+.rule-card:hover{transform:none;border-color:#009edb;box-shadow:0 6px 18px rgba(0,0,0,.06)}
 .rule-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.rule-icon{width:44px;height:44px;border-radius:12px;background:#eef7ff;color:var(--blue);display:grid;place-items:center;flex-shrink:0}
-.rule-icon svg{width:22px;height:22px}
-.rule-num{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--blue);background:rgba(8,127,197,.08);padding:3px 8px;border-radius:6px;text-transform:uppercase}
-.rule-tag{font-size:10px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.rule-title{font-size:15px;font-weight:800;color:var(--navy);margin:0;line-height:1.25}
-.rule-text{font-size:13px;color:var(--text);line-height:1.55;margin:0;opacity:.92}
-.rule-tip{background:var(--surface2);border-left:3px solid var(--blue);padding:9px 12px;border-radius:6px;font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:auto}
-.rule-tip strong{color:var(--navy)}
+.rule-icon{width:42px;height:42px;border-radius:2px;background:#eff8fc;border:1px solid #b8e1f4;color:#0077b8;display:grid;place-items:center;flex-shrink:0}
+.rule-icon svg{width:20px;height:20px}
+.rule-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.rule-num{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:11px;font-weight:600;letter-spacing:.06em;color:#0077b8;background:#eff8fc;border:1px solid #b8e1f4;padding:2px 7px;border-radius:2px}
+.rule-tag{font-family:"Roboto Condensed","Roboto",Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#595959}
+.rule-title{font-family:"Roboto Condensed","Roboto",Arial,sans-serif;font-size:18px;font-weight:700;color:#222222;margin:0;line-height:1.25}
+.rule-text{font-size:14px;color:#444444;line-height:1.62;margin:0;opacity:1;flex:1}
+.rule-tip{background:#f7f9fb;border:1px solid #e2e8f0;border-left:3px solid #009edb;padding:10px 12px;border-radius:2px;font-size:12.5px;color:#4d4d4d;line-height:1.5;margin-top:auto}
+[dir="rtl"] .rule-tip{border-left:1px solid #e2e8f0;border-right:3px solid #009edb}
+.rule-tip strong{color:#222222}
+.ur-advisory-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.ur-box{background:#ffffff;border:1px solid #d9d9d9;border-top:3px solid #009edb;padding:22px 24px}
+.ur-box h3{margin:0 0 8px;font-family:"Roboto Condensed","Roboto",Arial,sans-serif;font-size:18px;font-weight:700;color:#222222}
+.ur-box p{margin:0 0 14px;font-size:13.5px;color:#595959;line-height:1.6}
+.ur-prohib{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ur-prohib-item{background:#fdf2f2;border:1px solid #f2c2c2;padding:9px 11px;font-size:12.5px;font-weight:600;color:#991b1b;display:flex;align-items:center;gap:8px;border-radius:2px}
+.ur-foot{background:#333333;color:#d9d9d9;border-top:4px solid #009edb;font-size:13px;padding:30px 0 24px}
+.ur-foot-in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid #4d4d4d}
+.ur-foot-brand{display:flex;align-items:center;gap:12px;color:#ffffff}
+.ur-foot-brand img{height:36px;width:auto;filter:brightness(0) invert(1)}
+.ur-foot-brand b{display:block;font-family:"Roboto Condensed","Roboto",Arial,sans-serif;font-size:16px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.ur-foot-brand small{display:block;font-size:12px;color:#cccccc}
+.ur-foot-links{display:flex;gap:18px;flex-wrap:wrap;font-family:"Roboto Condensed","Roboto",Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.ur-foot-links a{color:#ffffff;text-decoration:none}
+.ur-foot-links a:hover{color:#7dd3fc;text-decoration:underline}
+.ur-foot-sub{padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#bdbdbd}
+@media (max-width:980px){.ur-hero-grid,.ur-advisory-grid{grid-template-columns:1fr}.rules-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.ur-emblem-box{border-right:0;padding-right:0}.ur-lockup{flex-direction:column;align-items:flex-start;gap:8px}.rules-grid,.ur-prohib{grid-template-columns:1fr}.ur-sec{padding:34px 0}}
+@media print{
+  .ur-brandbar,.ur-actions,.ur-foot,.ur-crumb{display:none!important}
+  .ur-masthead{position:static!important;box-shadow:none!important}
+  .ur-hero,.ur-sec,.ur-sec-alt{background:#ffffff!important;padding:14px 0!important}
+  .rules-grid{grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
+  .rule-card,.ur-fact,.ur-box{break-inside:avoid;border:1px solid #cccccc!important}
+}
 
 /* Lanyard Reference Section */
 .lanyard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
@@ -6928,61 +7001,164 @@ const RULES_I18N = {
 
 function showRules(){
   document.body.classList.add("guest-mode", "rules-mode");
+  const UI_I18N = {
+    en:{bar:"Official UN Languages",siteSub:"Visitor Management System · Compound Rules & Protocol",print:"Print Rules",home:"Home",crumb:"Visitor Rules",kicker:"Compound Access Protocol",lead:"All external visitors, delegates, and contractors entering United Nations House, Abuja must observe the following UNDSS safety, identification, and escort procedures.",factTitle:"Entry Essentials",factTag:"UNDSS Level 2",hLbl:"Visiting Hours",hVal:"Mon–Fri · 08:00–17:00 WAT",gLbl:"Entry Gate",gVal:"Gate 1 (Station 1)",idLbl:"Photo ID Policy",idVal:"Physical Custody · Zero Cloud Scans",escLbl:"Escort Rule",escVal:"Host Escort Required",secKicker:"Mandatory Protocol",secTitle:"Six Compound Rules for Every Visitor",secSub:"Please review these requirements before arriving at Gate 1 to ensure smooth verification and entry.",tipLbl:"Protocol note:",prohibTitle:"Prohibited & Restricted Items",prohibDesc:"All bags, parcels, and vehicles undergo UNDSS security screening at the perimeter gate. The following items are not permitted inside the compound:",prohib:["Weapons, knives or sharp objects","Unscreened parcels or packages","Unauthorized cameras or recording gear","Flammable or hazardous materials"],trustTitle:"Visitor Privacy & Security Assurance",trustDesc:"Your registration details are used strictly for compound security and emergency muster accountability. Government photo IDs are never scanned or uploaded.",trustBtn:"Open Security Trust Center →",passBtn:"Check Pass Status",ftPortal:"Visitor Portal",ftTrust:"Security Trust Center",ftLogin:"Staff Sign-In"},
+    fr:{bar:"Langues officielles des NU",siteSub:"Système de gestion des visiteurs · Règlement du complexe",print:"Imprimer",home:"Accueil",crumb:"Règlement visiteurs",kicker:"Protocole d’accès au complexe",lead:"Tous les visiteurs, délégués et prestataires entrant à la Maison des Nations Unies à Abuja doivent respecter les consignes UNDSS ci-dessous.",factTitle:"Essentiels d’entrée",factTag:"UNDSS Niveau 2",hLbl:"Heures de visite",hVal:"Lun–Ven · 08h00–17h00 WAT",gLbl:"Portail d’entrée",gVal:"Portail 1 (Poste 1)",idLbl:"Pièce d’identité",idVal:"Vérification sur place · Zéro scan",escLbl:"Escorte",escVal:"Escorte de l’hôte requise",secKicker:"Protocole obligatoire",secTitle:"Six règles du complexe pour chaque visiteur",secSub:"Veuillez consulter ces règles avant votre arrivée au Portail 1.",tipLbl:"Note de protocole :",prohibTitle:"Articles interdits et réglementés",prohibDesc:"Tous les sacs, colis et véhicules sont soumis au contrôle UNDSS au portail :",prohib:["Armes ou objets tranchants","Colis non contrôlés","Caméras / enregistreurs non autorisés","Matières inflammables ou dangereuses"],trustTitle:"Confidentialité et sécurité des visiteurs",trustDesc:"Vos informations servent uniquement à la sécurité du site et au suivi d’évacuation. Les pièces d’identité ne sont jamais scannées ni stockées en ligne.",trustBtn:"Centre de confiance sécurité →",passBtn:"Vérifier mon badge",ftPortal:"Portail visiteurs",ftTrust:"Centre de confiance sécurité",ftLogin:"Connexion personnel"},
+    es:{bar:"Idiomas oficiales de la ONU",siteSub:"Sistema de Gestión de Visitantes · Normas del Recinto",print:"Imprimir",home:"Inicio",crumb:"Normas para visitantes",kicker:"Protocolo de acceso",lead:"Todos los visitantes y contratistas que ingresen a la Casa de las Naciones Unidas en Abuya deben cumplir las siguientes normas de seguridad UNDSS.",factTitle:"Datos clave de acceso",factTag:"UNDSS Nivel 2",hLbl:"Horario de visitas",hVal:"Lun–Vie · 08:00–17:00 WAT",gLbl:"Puerta de ingreso",gVal:"Puerta 1 (Estación 1)",idLbl:"Documento de identidad",idVal:"Custodia física · Sin escaneo",escLbl:"Acompañamiento",escVal:"Anfitrión obligatorio",secKicker:"Protocolo obligatorio",secTitle:"Seis normas del recinto para cada visitante",secSub:"Revise estas normas antes de llegar a la Puerta 1.",tipLbl:"Nota de protocolo:",prohibTitle:"Artículos prohibidos y restringidos",prohibDesc:"Todos los bolsos, paquetes y vehículos pasan por control de seguridad UNDSS en la entrada:",prohib:["Armas u objetos punzocortantes","Paquetes sin inspección","Cámaras o grabadoras no autorizadas","Materiales inflamables o peligrosos"],trustTitle:"Privacidad y seguridad del visitante",trustDesc:"Sus datos se utilizan exclusivamente para la seguridad del recinto. Los documentos de identidad nunca se escanean ni se suben a la nube.",trustBtn:"Centro de Confianza de Seguridad →",passBtn:"Verificar pase",ftPortal:"Portal de visitantes",ftTrust:"Centro de Confianza",ftLogin:"Acceso personal"},
+    ar:{bar:"اللغات الرسمية للأمم المتحدة",siteSub:"نظام إدارة الزوار · قواعد وبروتوكول المجمع",print:"طباعة القواعد",home:"الرئيسية",crumb:"قواعد الزوار",kicker:"بروتوكول الدخول إلى المجمع",lead:"يجب على جميع الزوار والوفود والمقاولين الداخلين إلى بيت الأمم المتحدة في أبوجا الالتزام بإجراءات السلامة والهوية والمرافقة التالية.",factTitle:"معلومات الدخول الأساسية",factTag:"مستوى أمان UNDSS 2",hLbl:"ساعات الزيارة",hVal:"الإثنين–الجمعة · 08:00–17:00",gLbl:"بوابة الدخول",gVal:"البوابة 1 (المحطة 1)",idLbl:"سياسة الهوية",idVal:"فحص شخصي · دون مسح سحابي",escLbl:"المرافقة",escVal:"مرافقة المضيف إلزامية",secKicker:"بروتوكول إلزامي",secTitle:"ست قواعد أساسية لكل زائر",secSub:"يرجى مراجعة هذه القواعد قبل الوصول إلى البوابة 1 لضمان سرعة الدخول.",tipLbl:"ملاحظة بروتوكولية:",prohibTitle:"المواد المحظورة والمقيدة",prohibDesc:"تخضع جميع الحقائب والطرود والمركبات للتفتيش الأمني عند البوابة:",prohib:["الأسلحة أو الأدوات الحادة","الطرود غير المفحوصة","أجهزة التصوير والتسجيل غير المصرح بها","المواد القابلة للاشتعال أو الخطرة"],trustTitle:"خصوصية وأمن بيانات الزوار",trustDesc:"تُستخدم بياناتك حصريًا لأمن المجمع وسجلات الطوارئ. لا يتم مسح بطاقات الهوية أو تحميلها إلكترونيًا أبدًا.",trustBtn:"مركز الثقة الأمنية →",passBtn:"التحقق من التصريح",ftPortal:"بوابة الزوار",ftTrust:"مركز الثقة الأمنية",ftLogin:"دخول الموظفين"},
+    zh:{bar:"联合国官方语言",siteSub:"访客管理系统 · 院区规则与礼宾规程",print:"打印规则",home:"首页",crumb:"访客规则",kicker:"院区准入规程",lead:"所有进入阿布贾联合国大厦的访客、代表团成员和承包商均须遵守以下联合国安保（UNDSS）规定。",factTitle:"入场须知",factTag:"UNDSS 二级安保",hLbl:"访客时间",hVal:"周一至周五 · 08:00–17:00",gLbl:"入口大门",gVal:"1号门（第一站）",idLbl:"证件隐私",idVal:"现场核验 · 严禁云端扫描",escLbl:"陪同要求",escVal:"须由接待员工全程陪同",secKicker:"强制规程",secTitle:"每位访客须遵守的六项院区规则",secSub:"请在抵达1号门前阅读以下规定，以便顺利完成核验入场。",tipLbl:"礼宾提示：",prohibTitle:"禁带及限制物品",prohibDesc:"所有行李、包裹和车辆均须在大门接受 UNDSS 安检，严禁携带以下物品入内：",prohib:["武器或尖锐物品","未经安检的包裹","未经批准的摄影或录音设备","易燃或危险物品"],trustTitle:"访客隐私与安全保障",trustDesc:"您的登记信息仅用于院区安保和应急点名，官方身份证件绝不扫描或上传至云端。",trustBtn:"安全信任中心 →",passBtn:"查询通行证",ftPortal:"访客门户",ftTrust:"安全信任中心",ftLogin:"员工登录"},
+    ru:{bar:"Официальные языки ООН",siteSub:"Система управления посетителями · Правила комплекса",print:"Печать",home:"Главная",crumb:"Правила для посетителей",kicker:"Протокол доступа",lead:"Все посетители, делегаты и подрядчики, входящие в Дом ООН в Абудже, обязаны соблюдать следующие правила безопасности UNDSS.",factTitle:"Основные сведения",factTag:"UNDSS Уровень 2",hLbl:"Часы посещения",hVal:"Пн–Пт · 08:00–17:00 WAT",gLbl:"Пункт входа",gVal:"Ворота 1 (Станция 1)",idLbl:"Проверка документов",idVal:"Личный осмотр · Без сканов",escLbl:"Сопровождение",escVal:"Обязательно с принимающим",secKicker:"Обязательный протокол",secTitle:"Шесть правил комплекса для каждого посетителя",secSub:"Ознакомьтесь с требованиями перед прибытием на Ворота 1.",tipLbl:"Примечание:",prohibTitle:"Запрещённые и ограниченные предметы",prohibDesc:"Все сумки, посылки и транспорт проходят досмотр UNDSS на входе:",prohib:["Оружие или колюще-режущие предметы","Недосмотренные посылки","Несанкционированные камеры и диктофоны","Огнеопасные и опасные вещества"],trustTitle:"Конфиденциальность и безопасность",trustDesc:"Ваши данные используются исключительно для обеспечения безопасности и эвакуационного учёта. Документы не сканируются и не загружаются в облако.",trustBtn:"Центр доверия безопасности →",passBtn:"Проверить пропуск",ftPortal:"Портал посетителей",ftTrust:"Центр доверия",ftLogin:"Вход персонала"}
+  };
+
   const draw=()=>{
     const info = RULES_I18N[LANG] || RULES_I18N.en;
+    const ui = UI_I18N[LANG] || UI_I18N.en;
     const isRtl = LANG==="ar";
+    document.title = `${info.title} | UN House Abuja VMS`;
 
-    $("#main").innerHTML = `${langSwitch()}
-    <div class="rules-wrap" ${isRtl?'dir="rtl"':''}>
-
-      <!-- CLEAN MINIMAL HEADER -->
-      <div class="rules-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:16px;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:20px;padding:20px 24px;box-shadow:0 4px 18px rgba(16,45,76,.04)">
-        <div style="display:flex;align-items:center;gap:14px">
-          <div style="width:44px;height:44px;border-radius:12px;background:#eef7ff;border:1.5px solid #bae6fd;display:grid;place-items:center;flex-shrink:0">
-            <img src="un-emblem.svg" alt="UN Emblem" style="width:28px;height:28px">
+    $("#main").innerHTML = `
+    <div ${isRtl?'dir="rtl"':''}>
+      <!-- 6 OFFICIAL UN LANGUAGES BAR -->
+      <div class="ur-brandbar">
+        <div class="ur-wrap ur-brandbar-in">
+          <span class="ur-bar-label">${esc(ui.bar)}</span>
+          <div class="ur-langs" role="group" aria-label="Official UN Languages">
+            <button type="button" class="ur-lang-btn ${LANG==="en"?"on":""}" data-lang="en">English</button>
+            <button type="button" class="ur-lang-btn ${LANG==="fr"?"on":""}" data-lang="fr">Français</button>
+            <button type="button" class="ur-lang-btn ${LANG==="es"?"on":""}" data-lang="es">Español</button>
+            <button type="button" class="ur-lang-btn ${LANG==="ar"?"on":""}" data-lang="ar" dir="rtl">العربية</button>
+            <button type="button" class="ur-lang-btn ${LANG==="zh"?"on":""}" data-lang="zh">中文</button>
+            <button type="button" class="ur-lang-btn ${LANG==="ru"?"on":""}" data-lang="ru">Русский</button>
           </div>
-          <div>
-            <h1 class="rules-hero-title" style="margin:0;font-size:24px;letter-spacing:-.4px;white-space:nowrap">
-              ${esc(info.title)}
-            </h1>
-            <div style="font-size:12px;color:var(--muted);font-weight:600;margin-top:2px">
-              ${esc(info.subtitle)}
+        </div>
+      </div>
+
+      <!-- UN.ORG WHITE MASTHEAD -->
+      <header class="ur-masthead">
+        <div class="ur-wrap ur-masthead-in">
+          <a class="ur-lockup" href="index.html">
+            <div class="ur-emblem-box">
+              <img src="un-emblem.svg" alt="United Nations">
+              <div class="ur-wordmark">United<br>Nations</div>
+            </div>
+            <div class="ur-site-id">
+              <b>UN House Abuja</b>
+              <span>${esc(ui.siteSub)}</span>
+            </div>
+          </a>
+          <div class="ur-actions">
+            <a href="index.html" class="ur-btn ur-btn-out">${esc(info.returnBtn)}</a>
+            <button type="button" class="ur-btn ur-btn-pri" id="rulesPrintBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>${esc(ui.print)}</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- EDITORIAL HERO -->
+      <section class="ur-hero">
+        <div class="ur-wrap">
+          <div class="ur-crumb"><a href="index.html">${esc(ui.home)}</a><span>/</span><span>${esc(ui.crumb)}</span></div>
+          <div class="ur-hero-grid">
+            <div class="ur-hero-copy">
+              <div class="ur-kicker">${esc(ui.kicker)}</div>
+              <h1>${esc(info.title)}</h1>
+              <p>${esc(ui.lead)}</p>
+            </div>
+            <aside class="ur-fact">
+              <div class="ur-fact-head">
+                <b>${esc(ui.factTitle)}</b>
+                <span class="ur-fact-tag">${esc(ui.factTag)}</span>
+              </div>
+              <ul class="ur-fact-list">
+                <li><span>${esc(ui.hLbl)}</span><strong>${esc(ui.hVal)}</strong></li>
+                <li><span>${esc(ui.gLbl)}</span><strong>${esc(ui.gVal)}</strong></li>
+                <li><span>${esc(ui.idLbl)}</span><strong>${esc(ui.idVal)}</strong></li>
+                <li><span>${esc(ui.escLbl)}</span><strong>${esc(ui.escVal)}</strong></li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 COMPOUND VISITOR RULES -->
+      <section class="ur-sec">
+        <div class="ur-wrap">
+          <div class="ur-sec-head">
+            <div class="ur-kicker">${esc(ui.secKicker)}</div>
+            <h2>${esc(ui.secTitle)}</h2>
+            <p>${esc(ui.secSub)}</p>
+          </div>
+          <div class="rules-grid">
+            ${info.rules.map(r=>`
+              <article class="rule-card">
+                <div class="rule-card-top">
+                  <div class="rule-icon">${r.icon}</div>
+                  <div class="rule-meta">
+                    <span class="rule-num">${esc(r.num)}</span>
+                    <span class="rule-tag">${esc(r.tag)}</span>
+                  </div>
+                </div>
+                <h3 class="rule-title">${esc(r.title)}</h3>
+                <p class="rule-text">${esc(r.text)}</p>
+                ${r.tip ? `<div class="rule-tip"><strong>${esc(ui.tipLbl)}</strong> ${esc(r.tip)}</div>` : ''}
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <!-- PROHIBITED ITEMS & PRIVACY ASSURANCE -->
+      <section class="ur-sec-alt">
+        <div class="ur-wrap ur-advisory-grid">
+          <div class="ur-box">
+            <h3>${esc(ui.prohibTitle)}</h3>
+            <p>${esc(ui.prohibDesc)}</p>
+            <div class="ur-prohib">
+              ${ui.prohib.map(item=>`<div class="ur-prohib-item"><span>✕</span><span>${esc(item)}</span></div>`).join("")}
+            </div>
+          </div>
+          <div class="ur-box" style="display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <h3>${esc(ui.trustTitle)}</h3>
+              <p>${esc(ui.trustDesc)}</p>
+            </div>
+            <div class="ur-actions" style="margin-top:8px">
+              <a href="/trust" class="ur-btn ur-btn-pri">${esc(ui.trustBtn)}</a>
+              <a href="index.html#visiting" class="ur-btn ur-btn-out">${esc(ui.passBtn)}</a>
             </div>
           </div>
         </div>
+      </section>
 
-        <a href="index.html" class="btn" style="border:1.5px solid var(--line);background:var(--surface2);font-size:12.5px;padding:8px 16px;color:var(--blue);font-weight:750;text-decoration:none;display:inline-flex;align-items:center;gap:6px">
-          ${esc(info.returnBtn)}
-        </a>
-      </div>
-
-      <!-- THE 6 VISITOR RULES ONLY -->
-      <div class="rules-section-container" style="padding:28px">
-        <div class="rules-grid" style="margin-top:0">
-          ${info.rules.map(r=>`
-            <article class="rule-card">
-              <div class="rule-card-top">
-                <div class="rule-icon">${r.icon}</div>
-                <div style="display:flex;flex-direction:column;align-items:flex-end">
-                  <span class="rule-num">${esc(r.num)}</span>
-                  <span class="rule-tag" style="margin-top:3px">${esc(r.tag)}</span>
-                </div>
+      <!-- UN.ORG CHARCOAL FOOTER -->
+      <footer class="ur-foot">
+        <div class="ur-wrap">
+          <div class="ur-foot-in">
+            <div class="ur-foot-brand">
+              <img src="un-emblem.svg" alt="United Nations">
+              <div>
+                <b>United Nations</b>
+                <small>UN House Abuja · Visitor Management System</small>
               </div>
-              <h3 class="rule-title">${esc(r.title)}</h3>
-              <p class="rule-text">${esc(r.text)}</p>
-              ${r.tip ? `<div class="rule-tip"><strong>Protocol tip:</strong> ${esc(r.tip)}</div>` : ''}
-            </article>
-          `).join("")}
+            </div>
+            <div class="ur-foot-links">
+              <a href="index.html">${esc(ui.ftPortal)}</a>
+              <a href="/trust">${esc(ui.ftTrust)}</a>
+              <a href="/login">${esc(ui.ftLogin)}</a>
+            </div>
+          </div>
+          <div class="ur-foot-sub">
+            <span>© 2026 United Nations Common Services · UN House Abuja</span>
+            <span>Plot 617/618 Diplomatic Drive, Central Business District, Abuja</span>
+          </div>
         </div>
-      </div>
-
-      <!-- FOOTER -->
-      <div style="text-align:center;margin-top:22px;font-size:12px;color:var(--muted);font-family:var(--mono)">
-        United Nations House Abuja · Plot 617/618 Diplomatic Drive
-      </div>
-
+      </footer>
     </div>`;
 
+    const pBtn = $("#rulesPrintBtn");
+    if (pBtn) pBtn.addEventListener("click", () => window.print());
     wireLang(draw);
   };
   draw();
