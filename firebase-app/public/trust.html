@@ -778,46 +778,177 @@ table.un-tbl tbody tr:hover{background:#f7f9fb}
 }
 
 /* =========================================================
-   EDITORIAL FAQ ACCORDION
+   EDITORIAL FAQ ACCORDION + ICT REVIEW SIDEBAR
    ========================================================= */
+.faq-head-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:28px;
+}
+.faq-head-row .sec-head{margin-bottom:0}
+.faq-toggle-all{
+  border:1px solid #bfbfbf;
+  background:#ffffff;
+  color:var(--ink-2);
+  height:36px;
+  padding:0 14px;
+  border-radius:2px;
+  font-family:var(--font-cond);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.faq-toggle-all:hover{background:#f2f2f2;border-color:#8c8c8c;color:var(--ink)}
+.faq-layout{
+  display:grid;
+  grid-template-columns:1.55fr .65fr;
+  gap:28px;
+  align-items:start;
+}
 .faq{
-  max-width:860px;
-  border-top:1px solid var(--line);
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-top:3px solid var(--un-blue);
 }
 .faq details{
-  border-bottom:1px solid var(--line);
+  border-bottom:1px solid var(--line-light);
+  border-left:3px solid transparent;
   background:#ffffff;
+  transition:border-left-color .15s,background .15s;
+}
+.faq details:last-child{border-bottom:0}
+.faq details[open]{
+  border-left-color:var(--un-blue);
+  background:#fbfdff;
 }
 .faq summary{
   list-style:none;
   cursor:pointer;
-  padding:18px 4px;
-  font-family:var(--font-cond);
-  font-size:18px;
-  font-weight:700;
-  color:var(--ink);
+  padding:20px 24px;
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:16px;
 }
 .faq summary::-webkit-details-marker{display:none}
-.faq summary:hover{color:var(--un-blue-dark)}
+.faq-q-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+.faq-cat{
+  font-family:var(--font-cond);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--un-blue-dark);
+}
+.faq-q{
+  font-family:var(--font-cond);
+  font-size:18px;
+  font-weight:700;
+  line-height:1.25;
+  color:var(--ink);
+  transition:color .15s;
+}
+.faq summary:hover .faq-q{color:var(--un-blue-dark)}
 .faq summary::after{
   content:"+";
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  border:1px solid #d9d9d9;
+  border-radius:2px;
+  background:#ffffff;
   font-family:var(--font-sans);
-  font-size:22px;
+  font-size:19px;
   font-weight:400;
-  color:var(--un-blue);
+  line-height:1;
+  color:var(--un-blue-dark);
   flex-shrink:0;
-  transition:transform .2s;
+  transition:transform .2s,background .15s,border-color .15s,color .15s;
 }
-.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details[open] summary::after{
+  transform:rotate(45deg);
+  background:var(--un-blue);
+  border-color:var(--un-blue);
+  color:#ffffff;
+}
 .faq .a{
-  padding:0 4px 18px;
+  padding:0 24px 22px;
   font-size:14.5px;
+  color:var(--ink-2);
+  line-height:1.7;
+}
+.faq-proof{
+  margin-top:10px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+/* Sticky UN ICT Review Companion Card */
+.faq-aside{
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-top:3px solid var(--un-blue);
+  padding:22px 24px;
+  position:sticky;
+  top:76px;
+}
+.faq-aside .kicker{margin-bottom:6px}
+.faq-aside h3{
+  margin:0 0 10px;
+  font-family:var(--font-cond);
+  font-size:20px;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.2;
+}
+.faq-aside p{
+  margin:0 0 16px;
+  font-size:13.5px;
   color:var(--muted);
-  line-height:1.68;
+  line-height:1.6;
+}
+.faq-artifacts{
+  list-style:none;
+  margin:0 0 20px;
+  padding:14px 0 0;
+  border-top:1px solid var(--line-light);
+  display:grid;
+  gap:10px;
+}
+.faq-artifacts li{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13px;
+  color:var(--ink-2);
+}
+.faq-artifacts li span{font-weight:500}
+.faq-aside-acts{
+  display:grid;
+  gap:8px;
+}
+.faq-aside-acts .un-btn{width:100%}
+@media (max-width:960px){
+  .faq-layout{grid-template-columns:1fr}
+  .faq-aside{position:static}
+}
+@media (max-width:620px){
+  .faq summary{padding:16px 16px}
+  .faq .a{padding:0 16px 18px}
 }
 
 /* =========================================================
@@ -1463,32 +1594,137 @@ footer{
   <!-- SECURITY FAQ -->
   <section class="band-soft" id="faq">
     <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker" id="faqEyebrow">Questions &amp; Answers</div>
-        <h2 id="faqTitle">Frequently asked by UN ICT, UNDSS and visitors</h2>
+      <div class="faq-head-row">
+        <div class="sec-head">
+          <div class="kicker" id="faqEyebrow">Questions &amp; Answers</div>
+          <h2 id="faqTitle">Frequently asked by UN ICT, UNDSS and visitors</h2>
+          <p id="faqSub">Direct, code-grounded answers on data privacy, server enforcement, identity governance, and operational resilience.</p>
+        </div>
+        <button type="button" class="faq-toggle-all" id="faqToggleAll">Expand all</button>
       </div>
 
-      <div class="faq">
-        <details>
-          <summary>Are visitor passports or national ID cards ever scanned or stored online?</summary>
-          <div class="a">No. Government photo IDs are inspected physically at Station 2 and held securely in on-site custody in exchange for a numbered lanyard. The system never captures, uploads, or stores ID scans or biometric photos.</div>
-        </details>
-        <details>
-          <summary>Can a staff member approve their own visitor or contractor request?</summary>
-          <div class="a">No. Dual-control separation of duties is enforced inside <code>firestore.rules</code> (<code>o().requestedByUid != request.auth.uid</code>). Even if browser code is modified, the Firestore backend rejects self-approval attempts.</div>
-        </details>
-        <details>
-          <summary>What happens if a visitor matches an entry on the UNDSS watchlist?</summary>
-          <div class="a">Server-side Cloud Functions automatically flag the visit (<code>watchFlag: true</code>) using accent-normalized, alias-aware matching. Database security rules block Gate and VIP stations from admitting flagged visitors unless an authorized Approver or FSM explicitly records an audited override.</div>
-        </details>
-        <details>
-          <summary>Can audit logs or visitor history be deleted or altered by staff?</summary>
-          <div class="a">No. Real visitor documents cannot be deleted by clients, visit activity logs are strictly append-only, and the independent server-side <code>/audit</code> collection forbids all client writes and deletes. Expired records are purged only by the automated 365-day retention function.</div>
-        </details>
-        <details>
-          <summary>Are AI features enabled by default on visitor data?</summary>
-          <div class="a">No. Both the optional operations assistant and handwritten list reader are disabled by default in <code>config/features</code>, require explicit administrator activation, verify Firebase ID tokens and staff roles server-side, and log every invocation to <code>/audit</code>.</div>
-        </details>
+      <div class="faq-layout">
+        <div class="faq" id="faqList">
+          <details open>
+            <summary>
+              <span class="faq-q-wrap">
+                <span class="faq-cat">Data Privacy</span>
+                <span class="faq-q">Are visitor passports or national ID cards ever scanned or stored online?</span>
+              </span>
+            </summary>
+            <div class="a">
+              No. Government photo IDs (NIN, international passport, driver's licence, or diplomatic ID) are inspected physically at Station 2 and held securely in on-site custody in exchange for a numbered lanyard. The system never captures, uploads, or stores ID scans or biometric photos.
+              <div class="faq-proof"><code>Zero Cloud Storage Bucket</code> <code>Station 2 Custody Protocol</code></div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="faq-q-wrap">
+                <span class="faq-cat">Access Control</span>
+                <span class="faq-q">Can a staff member approve their own visitor or contractor request?</span>
+              </span>
+            </summary>
+            <div class="a">
+              No. Dual-control separation of duties is enforced directly inside Cloud Firestore Security Rules. Even if someone modifies browser JavaScript, the Firestore backend rejects any attempt to approve or reject a request created by the same user.
+              <div class="faq-proof"><code>firestore.rules</code> <code>o().requestedByUid != request.auth.uid</code></div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="faq-q-wrap">
+                <span class="faq-cat">UNDSS Watchlist</span>
+                <span class="faq-q">What happens if a visitor matches an entry on the UNDSS watchlist?</span>
+              </span>
+            </summary>
+            <div class="a">
+              Server-side Cloud Functions automatically flag the visit using accent-normalized, alias-aware matching whenever a visit is created or the watchlist is updated. Database rules block Gate and VIP stations from admitting flagged visitors unless an authorized Approver or FSM records an explicit, audited override.
+              <div class="faq-proof"><code>watchlistOnCreate</code> <code>watchlistSweep</code> <code>watchFlag == false</code></div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="faq-q-wrap">
+                <span class="faq-cat">Audit &amp; Forensics</span>
+                <span class="faq-q">Can audit logs or visitor history be deleted or altered by staff?</span>
+              </span>
+            </summary>
+            <div class="a">
+              No. Real visitor records cannot be deleted by clients, embedded activity logs are strictly append-only, and the independent server-side <code>/audit</code> collection denies all browser writes and deletes. Expired records are removed only by the automated 365-day retention sweep.
+              <div class="faq-proof"><code>auditVisitors</code> <code>allow write: if false</code> <code>logAppended()</code></div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="faq-q-wrap">
+                <span class="faq-cat">Identity &amp; SSO</span>
+                <span class="faq-q">How does Microsoft 365 Entra ID SSO and staff offboarding work?</span>
+              </span>
+            </summary>
+            <div class="a">
+              The platform supports passwordless verified-email sign-in restricted to official UN agency domains and is architected for Microsoft 365 Entra ID (Azure AD) SSO once UN ICT grants tenant consent. In addition, FSM administrators can immediately revoke any staff account server-side via <code>staff/{uid}.active = false</code> and <code>accessBlocks/{uid}</code>.
+              <div class="faq-proof"><code>isNotBlocked(uid)</code> <code>Entra ID Ready</code></div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="faq-q-wrap">
+                <span class="faq-cat">AI Governance</span>
+                <span class="faq-q">Are AI features enabled by default on visitor data?</span>
+              </span>
+            </summary>
+            <div class="a">
+              No. Both the optional operations assistant and handwritten list reader are switched off by default in <code>config/features</code>. They require explicit administrator activation, verify Firebase ID tokens and authorized staff roles server-side, and log every invocation to <code>/audit</code>.
+              <div class="faq-proof"><code>config/features</code> <code>verifyIdToken()</code></div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="faq-q-wrap">
+                <span class="faq-cat">Operational Resilience</span>
+                <span class="faq-q">What happens during an internet outage or compound emergency evacuation?</span>
+              </span>
+            </summary>
+            <div class="a">
+              Service Worker shell caching and Firestore multi-tab offline persistence keep Gate, Documentation, Reception, and VIP desks functioning during network drops, syncing queued updates automatically upon reconnection. Security officers have a 1-tap live muster roll of everyone currently inside the compound.
+              <div class="faq-proof"><code>sw.js</code> <code>enablePersistence()</code> <code>/rollcalls</code></div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="faq-q-wrap">
+                <span class="faq-cat">Ownership &amp; Handover</span>
+                <span class="faq-q">Does the UN retain full source code, repository, and data ownership?</span>
+              </span>
+            </summary>
+            <div class="a">
+              Yes. Under formal deployment agreement, full GitHub repository ownership, complete source code, automated CodeQL/Semgrep security pipelines, Firestore rules tests, and cloud project ownership transfer cleanly to UN Common Services / ICT with zero proprietary vendor lock-in.
+              <div class="faq-proof"><code>Full Repo Transfer</code> <code>Zero Lock-In</code></div>
+            </div>
+          </details>
+        </div>
+
+        <aside class="faq-aside" aria-label="UN ICT Audit Evidence">
+          <div class="kicker" id="asideKicker">For UN ICT &amp; UNDSS Reviewers</div>
+          <h3 id="asideTitle">Audit-Ready Verification Package</h3>
+          <p id="asideDesc">Technical evidence artifacts maintained in the repository for formal security review and commissioning sign-off.</p>
+          <ul class="faq-artifacts">
+            <li><span id="art1">Firestore Rules Test Suite</span><code>firestore.rules.test.js</code></li>
+            <li><span id="art2">CodeQL SAST Report</span><code>SARIF (30d)</code></li>
+            <li><span id="art3">Semgrep OWASP Scan</span><code>security-audit.yml</code></li>
+            <li><span id="art4">6-Stage Local Scanner</span><code>run_code_scan.js</code></li>
+          </ul>
+          <div class="faq-aside-acts">
+            <button type="button" class="un-btn un-btn-pri" onclick="window.print()" id="asidePrintBtn">Print Security Brief</button>
+            <a class="un-btn un-btn-out" href="/" id="asidePortalBtn">← Return to Visitor Portal</a>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
@@ -1550,6 +1786,25 @@ footer{
   });
   if (searchInp) searchInp.addEventListener('input', filterControls);
 
+  // FAQ Expand All / Collapse All
+  var faqToggleAll = document.getElementById('faqToggleAll');
+  var faqDetails = document.querySelectorAll('#faqList details');
+  function syncFaqBtn(){
+    if (!faqToggleAll) return;
+    var allOpen = Array.prototype.every.call(faqDetails, function(d){ return d.open; });
+    faqToggleAll.textContent = currentLang === 'fr'
+      ? (allOpen ? 'Tout réduire' : 'Tout développer')
+      : (allOpen ? 'Collapse all' : 'Expand all');
+  }
+  if (faqToggleAll) {
+    faqToggleAll.addEventListener('click', function(){
+      var allOpen = Array.prototype.every.call(faqDetails, function(d){ return d.open; });
+      faqDetails.forEach(function(d){ d.open = !allOpen; });
+      syncFaqBtn();
+    });
+    faqDetails.forEach(function(d){ d.addEventListener('toggle', syncFaqBtn); });
+  }
+
   // EN / FR Bilingual Sync with index.html
   var currentLang = 'en';
   try { if (localStorage.getItem('lang') === 'fr') currentLang = 'fr'; } catch (e) {}
@@ -1608,6 +1863,24 @@ footer{
     swap('#verTitle', 'Tests automatisés, dépendances minimales et transfert TIC');
     swap('#faqEyebrow', 'Questions & réponses');
     swap('#faqTitle', 'Questions fréquentes des équipes TIC, UNDSS et visiteurs');
+    swap('#faqSub', 'Réponses directes et vérifiées dans le code sur la confidentialité, le contrôle serveur, l’identité et la résilience.');
+    swap('#asideKicker', 'Pour les auditeurs TIC & UNDSS');
+    swap('#asideTitle', 'Dossier de vérification d’audit');
+    swap('#asideDesc', 'Preuves techniques maintenues dans le dépôt pour l’examen formel de sécurité et la mise en service.');
+    swap('#asidePrintBtn', 'Imprimer le dossier sécurité');
+    swap('#asidePortalBtn', '← Retour au portail visiteurs');
+    swap('.faq-cat', ['Vie privée', 'Contrôle d’accès', 'Liste de vigilance UNDSS', 'Audit & traçabilité', 'Identité & SSO', 'Gouvernance IA', 'Résilience opérationnelle', 'Propriété & transfert']);
+    swap('.faq-q', [
+      'Les passeports ou pièces d’identité des visiteurs sont-ils scannés ou stockés en ligne ?',
+      'Un membre du personnel peut-il approuver sa propre demande de visiteur ou de prestataire ?',
+      'Que se passe-t-il si un visiteur correspond à la liste de vigilance UNDSS ?',
+      'Les journaux d’audit ou l’historique des visites peuvent-ils être supprimés ou modifiés ?',
+      'Comment fonctionnent le SSO Microsoft 365 Entra ID et la révocation des comptes ?',
+      'Les fonctionnalités d’IA sont-elles activées par défaut sur les données des visiteurs ?',
+      'Que se passe-t-il en cas de coupure Internet ou d’évacuation du complexe ?',
+      'Les Nations Unies conservent-elles la pleine propriété du code source et des données ?'
+    ]);
+    syncFaqBtn();
     swap('#tabAll', 'Tous les contrôles (15)');
     swap('#tabIdentity', 'Identité & RBAC');
     swap('#tabPrivacy', 'Vie privée');
