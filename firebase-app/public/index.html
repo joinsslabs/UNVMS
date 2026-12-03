@@ -92,6 +92,7 @@ header.solid .un-topbar{max-height:0;opacity:0;border-bottom-color:transparent}
 
 /* ---------- sections ---------- */
 section{padding:92px 0}
+section[id]{scroll-margin-top:78px}
 .eyebrow{font-family:var(--font-cond);font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
 .sec-head{max-width:640px;margin-bottom:40px}
 .sec-head h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;letter-spacing:-.015em;line-height:1.15;margin:8px 0 12px}
@@ -202,7 +203,7 @@ section{padding:92px 0}
 .plc-btn{grid-column:1/-1;width:100%;height:42px;padding:0 18px;border-radius:8px;justify-content:center;font-size:13.5px;font-weight:700;white-space:nowrap;border:0;cursor:pointer}
 @media (max-width:620px){.plc-form{grid-template-columns:1fr}}
 .mapcard{border-radius:16px;overflow:hidden;position:relative;color:var(--ink);display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:3px solid #009edb;box-shadow:0 16px 38px -24px rgba(4,30,66,.22)}
-.mapcard img{width:100%;height:auto;display:block;object-fit:contain;border-bottom:1px solid var(--line)}
+.mapcard img{width:100%;height:230px;display:block;object-fit:cover;object-position:center 38%;border-bottom:1px solid var(--line)}
 .mapcard .in{padding:26px 28px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
 .mapcard h3{margin:0 0 6px;font-family:var(--font-cond);font-size:22px;font-weight:700;color:#041e42;letter-spacing:.01em}
 .mapcard p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
@@ -248,6 +249,15 @@ section{padding:92px 0}
 .cta-box{border-radius:28px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:linear-gradient(120deg,#e0f2fe,#eef2ff);border:1px solid #bfdbfe}
 .cta-box h2{margin:0 0 6px;font-size:28px;letter-spacing:-.02em}
 .cta-box p{margin:0;color:var(--muted)}
+
+.marquee-track{display:flex;width:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent)}
+.marquee-content{display:flex;align-items:center;gap:22px;padding-right:22px;white-space:nowrap;flex-shrink:0;animation:scrollLeft 34s linear infinite}
+.marquee-track:hover .marquee-content{animation-play-state:paused}
+.agency-tag{display:inline-flex;align-items:center;gap:8px;height:36px;background:#f8fafc;border:1px solid #e2e8f0;padding:5px 13px;border-radius:999px;transition:border-color .2s,transform .2s}
+.agency-tag:hover{border-color:#bae6fd;background:#fff;transform:translateY(-1px)}
+.agency-logo{height:18px;width:auto;max-width:48px;object-fit:contain;display:block;flex-shrink:0}
+.agency-name{font-size:12.5px;font-weight:700;color:#334155;letter-spacing:.01em;border-left:1px solid #e2e8f0;padding-left:8px;line-height:1}
+@keyframes scrollLeft{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 
 footer{background:#04132c;color:#94a3b8;padding:52px 0 30px;font-size:13.5px}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
@@ -440,7 +450,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 <section class="who">
   <div class="wrap who-grid">
     <div class="who-card blue reveal"><h3>Visitors</h3><p>Your UN staff host registers your visit in advance. You receive an official Digital Access Pass directly by email with QR clearance.</p></div>
-    <div class="who-card mint reveal"><h3>UN staff hosts</h3><p>Pre-register official visitors in seconds and receive instant Microsoft Teams alerts the moment they arrive.</p></div>
+    <div class="who-card mint reveal"><h3>UN staff hosts</h3><p>Pre-register official visitors in seconds and receive arrival notifications (email &amp; Microsoft Teams-ready).</p></div>
     <div class="who-card peach reveal"><h3>Contractors</h3><p>Dated, named site access requested by a UN focal point and cleared by Security.</p></div>
     <div class="who-card lilac reveal"><h3>Security &amp; reception</h3><p>Watchlist screening, lanyard issuance, and a live view of everyone on site.</p></div>
   </div>
@@ -452,7 +462,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
     <div class="timeline">
       <div class="st reveal"><div class="num">1</div><small>Station 1</small><h3>Gate reception</h3><p>Pre-approval verified and screened against the UNDSS watchlist before entry.</p></div>
       <div class="st reveal"><div class="num">2</div><small>Station 2</small><h3>ID &amp; Pass Issuance</h3><p>Government photo ID held in secure custody in exchange for a numbered, colour-coded lanyard.</p></div>
-      <div class="st reveal"><div class="num">3</div><small>Station 3</small><h3>Reception &amp; Departure</h3><p>Host notified automatically on Teams; lanyard returned and ID released on sign-out.</p></div>
+      <div class="st reveal"><div class="num">3</div><small>Station 3</small><h3>Reception &amp; Departure</h3><p>Host notified upon arrival; lanyard returned and photo ID released on sign-out.</p></div>
       <div class="st vip reveal"><div class="num">★</div><small>Express Lane</small><h3>VIP &amp; Protocol Gate</h3><p>Ambassadors, ministers, and accredited VIPs fast-tracked with a dedicated protocol escort.</p></div>
     </div>
   </div>
@@ -563,7 +573,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       <div class="info reveal">
         <div class="info-head">
           <h3>What you'll need</h3>
-          <a class="pill rules-link pill-sm" href="app.html?rules">Read the visitor rules
+          <a class="pill rules-link pill-sm" href="/app?rules">Read the visitor rules
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <ul class="list" style="margin-bottom:20px">
@@ -631,7 +641,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
   </div>
 </section>
 
-<section id="faq" style="padding-top:20px">
+<section id="faq" style="padding-top:36px">
   <div class="wrap">
     <div class="sec-head center reveal"><div class="eyebrow">Questions</div><h2>Good to know.</h2></div>
     <div class="faq">
@@ -651,11 +661,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       <div class="sec-head">
         <div class="eyebrow">Security &amp; privacy</div>
         <h2>Built for a UN compound.</h2>
-        <p>Engineered around UNDSS Security Level 2 procedures, strict server-side access controls, and UN personal data protection principles.</p>
+        <p>Engineered around UNDSS security procedures, strict server-side access controls, and UN personal data protection principles.</p>
       </div>
       <div class="sec-cta-wrap">
         <div class="sec-standards">
-          <span class="sec-std">UNDSS Level 2</span>
+          <span class="sec-std">UNDSS Procedures</span>
           <span class="sec-std">UN HLCM Privacy</span>
           <span class="sec-std">NDPA 2023</span>
         </div>
@@ -716,7 +726,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
           <span class="f-tag">Immutable Audit</span>
         </div>
         <h3>Full audit trail</h3>
-        <p>Every registration, approval, check-in, and departure is recorded in a tamper-resistant server audit trail with automated 365-day retention purges.</p>
+        <p>Every registration, approval, check-in, and departure is recorded in a tamper-resistant audit trail with a configurable retention policy (default 365 days).</p>
       </div>
     </div>
 
@@ -746,7 +756,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 <section class="agencies-sec" style="padding:36px 0;background:#ffffff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden">
   <div class="wrap" style="padding:0 24px">
     <div style="text-align:center;margin-bottom:16px">
-      <div style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Resident Agencies &amp; Entities · UN House Abuja</div>
+      <div id="agenciesTitle" style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Resident Agencies &amp; Entities · UN House Abuja</div>
     </div>
     <div class="marquee-track">
       <div class="marquee-content">
@@ -777,20 +787,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       </div>
     </div>
   </div>
-  <style>
-    .marquee-track{display:flex;width:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent)}
-    .marquee-content{display:flex;align-items:center;gap:22px;padding-right:22px;white-space:nowrap;flex-shrink:0;animation:scrollLeft 34s linear infinite}
-    .marquee-track:hover .marquee-content{animation-play-state:paused}
-    .agency-tag{display:inline-flex;align-items:center;gap:8px;height:36px;background:#f8fafc;border:1px solid #e2e8f0;padding:5px 13px;border-radius:999px;transition:border-color .2s,transform .2s}
-    .agency-tag:hover{border-color:#bae6fd;background:#fff;transform:translateY(-1px)}
-    .agency-logo{height:18px;width:auto;max-width:48px;object-fit:contain;display:block;flex-shrink:0}
-    .agency-name{font-size:12.5px;font-weight:750;color:#334155;letter-spacing:.01em;border-left:1px solid #e2e8f0;padding-left:8px;line-height:1}
-    @keyframes scrollLeft{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-  </style>
 </section>
 <div class="print-footer">
   <span>United Nations Common Services · UN House Abuja · Plot 617/618 Diplomatic Drive, Abuja FCT</span>
-  <span>UNDSS Security Level 2 · All visits must be pre-registered by a UN staff host</span>
+  <span>UNDSS Compound Security · All visits must be pre-registered by a UN staff host</span>
 </div>
 </main>
 
@@ -801,7 +801,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
         <a class="brand" href="/" style="margin-bottom:14px"><img src="un-emblem.svg" alt="United Nations"><div><b>UN House Abuja</b><small>Visitor Management System</small></div></a>
         <p style="margin:14px 0 0;max-width:340px;line-height:1.6">United Nations Common Services, Abuja. Plot 617/618 Diplomatic Drive, Central Business District, Abuja, Nigeria.</p>
       </div>
-      <div><h4>Visitors</h4><ul><li><a href="#visiting">Before you come</a></li><li><a href="app.html?rules">Visitor rules</a></li><li><a href="#passes">Pass colours</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=UN+House+Diplomatic+Drive+Abuja" target="_blank" rel="noopener">Directions</a></li></ul></div>
+      <div><h4>Visitors</h4><ul><li><a href="#visiting">Before you come</a></li><li><a href="/app?rules">Visitor rules</a></li><li><a href="#passes">Pass colours</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=UN+House+Diplomatic+Drive+Abuja" target="_blank" rel="noopener">Directions</a></li></ul></div>
       <div><h4>Staff</h4><ul><li><a href="/login">Staff sign-in</a></li><li><a href="#how">How a visit works</a></li><li><a href="#security">Security &amp; privacy</a></li><li><a href="/trust">Security Trust Center</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 United Nations Common Services · UN House Abuja</span><span>Authorized use only · All access is logged</span></div>
@@ -994,7 +994,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 
     swapText('#security .eyebrow', 'Sécurité & confidentialité');
     swapText('#security h2', 'Conçu pour un complexe des NU.');
-    swapText('#security .sec-head p', 'Conçu selon les procédures UNDSS niveau 2, le contrôle d’accès serveur et les principes de protection des données des Nations Unies.');
+    swapText('#security .sec-head p', 'Conçu selon les procédures de sécurité UNDSS, le contrôle d’accès serveur et les principes de protection des données des Nations Unies.');
+    swapText('.sec-std', ['Procédures UNDSS', 'Confidentialité HLCM', 'NDPA 2023']);
     swapKeepSvg('#secTrustBtn', 'Centre de confiance sécurité');
     swapText('#secRibbonLink', 'Consulter les 15 contrôles de sécurité →');
     swapText('.f-tag', ['RBAC serveur', 'Double contrôle', 'Blocage BDD', 'Zéro scan ID', 'Appel en 1 clic', 'Audit immuable']);
@@ -1005,11 +1006,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       'Les noms sont vérifiés automatiquement sur la liste UNDSS ; une correspondance bloque l’admission sans dérogation auditée.',
       'Les pièces d’identité sont inspectées au Poste 2 et conservées sur place, jamais photographiées ni stockées dans le cloud.',
       'Une liste en temps réel de toutes les personnes sur site, avec continuité hors ligne, prête pour un appel d’évacuation.',
-      'Chaque inscription, approbation, entrée et sortie est tracée dans un journal serveur infalsifiable avec purge automatique à 365 jours.'
+      'Chaque inscription, approbation, entrée et sortie est tracée dans un journal infalsifiable avec politique de conservation configurable (365 jours par défaut).'
     ]);
 
     swapText('.cta-box h2', 'Personnel des NU ? Connectez-vous pour inviter un visiteur.');
     swapText('.cta-box p', 'Utilisez votre e-mail professionnel NU. Un lien unique sécurisé vous sera envoyé.');
+    swapText('#agenciesTitle', 'Agences et entités résidentes · Maison des NU Abuja');
     swapText('footer .wrap > .foot > div:nth-child(2) h4', 'Visiteurs');
     swapText('footer .wrap > .foot > div:nth-child(2) li a', ['Avant votre arrivée', 'Règlement visiteurs', 'Couleurs des badges', 'Itinéraire']);
     swapText('footer .wrap > .foot > div:nth-child(3) h4', 'Personnel');
@@ -1020,7 +1022,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
     swapText('.ph-meta b', 'Système de gestion des visiteurs');
     swapText('.print-footer span', [
       'Services Communs des Nations Unies · Maison des NU Abuja · Plot 617/618 Diplomatic Drive, Abuja FCT',
-      'Niveau de sécurité UNDSS 2 · Toute visite doit être préenregistrée par un hôte NU'
+      'Sécurité UNDSS · Toute visite doit être préenregistrée par un hôte NU'
     ]);
     if (typeof window.renderPublicAdvisory === 'function') window.renderPublicAdvisory();
   };
@@ -1084,8 +1086,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
     } catch (e) {}
 
     showBox('ok', (fr
-      ? '✓ Référence <b>' + safeVal + statusBadge + '</b> prête à vérifier · Ouverture du badge numérique… '
-      : '✓ Reference <b>' + safeVal + statusBadge + '</b> verified · Opening Digital Pass… ') +
+      ? 'Recherche du badge <b>' + safeVal + statusBadge + '</b> · Ouverture pour vérification en direct… '
+      : 'Looking up pass <b>' + safeVal + statusBadge + '</b> · Opening Digital Pass to check live status… ') +
       '<a href="' + targetUrl + '" style="color:#0077b8;font-weight:700;text-decoration:underline">' + (fr ? 'Ouvrir →' : 'Open →') + '</a>');
     setTimeout(function(){ window.location.href = targetUrl; }, 550);
   };
@@ -1093,15 +1095,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
   // Copy UN House Abuja address button
   var copyBtn = document.getElementById('copyAddrBtn');
   if (copyBtn) {
+    var copyTimer = null;
     copyBtn.addEventListener('click', function(){
       var addr = 'UN House Abuja, Plot 617/618 Diplomatic Drive, Central Business District, Abuja FCT, Nigeria';
       var done = function(){
         var fr = currentLang === 'fr';
         copyBtn.classList.add('copied');
-        swapKeepSvg('#copyAddrBtn', fr ? '✓ Adresse copiée' : '✓ Address copied');
         var txtNode = copyBtn.firstChild;
         if (txtNode && txtNode.nodeType === 3) txtNode.nodeValue = (fr ? '✓ Adresse copiée' : '✓ Address copied') + '\n              ';
-        setTimeout(function(){
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(function(){
           copyBtn.classList.remove('copied');
           if (txtNode && txtNode.nodeType === 3) txtNode.nodeValue = (currentLang === 'fr' ? 'Copier l’adresse' : 'Copy address') + '\n              ';
         }, 2200);
