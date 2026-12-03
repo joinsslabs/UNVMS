@@ -136,18 +136,29 @@ section{padding:92px 0}
 .st h3{margin:0 0 8px;font-size:17px}
 .st p{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
 
-.passes{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.pass-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.pass{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
-.pass:hover{transform:translateY(-4px);box-shadow:0 12px 28px -8px rgba(11,107,203,.15)}
-.pass .top{height:92px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px;color:#fff}
-.pass .top::before{content:"";position:absolute;top:10px;left:50%;width:34px;height:6px;margin-left:-17px;border-radius:4px;background:rgba(255,255,255,.55)}
-.pass .top .tag-series{font-family:var(--font-cond);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.9;margin-bottom:2px}
-.pass .top b{font-size:13px;letter-spacing:.12em}
-.pass .body{padding:14px;flex:1;display:flex;flex-direction:column}
-.pass h3{margin:0 0 6px;font-size:14.5px;color:var(--navy);font-weight:700}
-.pass p{margin:0;font-size:12px;line-height:1.5;color:var(--muted);flex:1}
-.pass .scope-badge{margin-top:10px;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;display:inline-block}
+.passes{background:#f8fafc;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:76px 0}
+.passes .sec-head{margin-bottom:32px}
+.pass-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.pass{border-radius:14px;overflow:hidden;border:1px solid #dbe4ee;background:#fff;box-shadow:0 8px 24px -18px rgba(4,30,66,.35);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;display:flex;flex-direction:column}
+.pass:hover{transform:translateY(-3px);box-shadow:0 18px 34px -16px rgba(4,30,66,.26);border-color:#cbd5e1}
+.pass .top{min-height:98px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 14px 12px;color:#fff}
+.pass .top::before{content:"";position:absolute;top:10px;left:50%;width:38px;height:7px;margin-left:-19px;border-radius:999px;background:rgba(4,19,44,.34);box-shadow:inset 0 1px 2px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.3)}
+.pass .top::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:rgba(255,255,255,.28)}
+.pass .top-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.pass .top .tag-series{font-family:var(--font-cond);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
+.pass .top .tag-code{font-family:var(--font-cond);font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.26);line-height:1.1}
+.pass .top b{font-family:var(--font-cond);font-size:15.5px;font-weight:700;letter-spacing:.09em;line-height:1.1}
+.pass .body{padding:14px 14px 13px;flex:1;display:flex;flex-direction:column;gap:10px}
+.pass h3{margin:0;font-size:14.5px;color:var(--navy);font-weight:700;line-height:1.25}
+.pass p{margin:0;font-size:12.2px;line-height:1.48;color:var(--muted);flex:1}
+.pass .pmeta{display:flex;flex-direction:column;gap:5px;padding-top:9px;border-top:1px solid #f1f5f9;font-size:11.5px;line-height:1.35}
+.pass .pmeta div{display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
+.pass .pmeta strong{color:var(--navy);font-weight:600;text-align:right}
+.pass .scope-badge{display:inline-flex;align-items:center;gap:6px;width:100%;justify-content:center;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.02em}
+.pass .scope-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.pass-note{margin-top:18px;padding:11px 16px;border-radius:10px;background:#fff;border:1px solid #dbe4ee;border-left:3px solid var(--blue);display:flex;align-items:center;gap:10px;font-size:12.8px;color:var(--muted);line-height:1.45}
+.pass-note svg{width:16px;height:16px;color:var(--blue);flex-shrink:0}
+.pass-note b{color:var(--navy)}
 
 .visit{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:stretch}
 .info{background:#fff;border:1px solid var(--line);border-top:3px solid #009edb;border-radius:16px;padding:28px;display:flex;flex-direction:column;box-shadow:0 16px 38px -24px rgba(4,30,66,.22)}
@@ -264,7 +275,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 .faq .a{padding:0 18px 16px;color:var(--muted);font-size:14px;line-height:1.65}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
-.pass.reveal.in:hover{transform:translateY(-4px) rotate(-.5deg)}
+.pass.reveal.in:hover{transform:translateY(-3px)}
 
 @media (max-width:1020px){
   .links{display:none}
@@ -458,64 +469,89 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       <!-- 5 Physical Compound Tags -->
       <div class="pass-grid">
         <div class="pass reveal">
-          <div class="top" style="background:linear-gradient(135deg,#0ea5e9,#0369a1)">
-            <div class="tag-series">V-Series · Blue Lanyard</div>
+          <div class="top" style="background:linear-gradient(145deg,#009edb,#0369a1)">
+            <div class="top-row"><span class="tag-series">Blue Lanyard</span><span class="tag-code">V-SERIES</span></div>
             <b>VISITOR</b>
           </div>
           <div class="body">
             <h3>General visitor</h3>
-            <p>Admitted at Station 1 after ID check. Restricted to the host's approved floor, wing, and meeting room.</p>
-            <div><span class="scope-badge" style="background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd">Host Escort</span></div>
+            <p>Issued after Gate 1 ID verification for scheduled meetings in the host's approved wing and room.</p>
+            <div class="pmeta">
+              <div><span class="pm-k">Entry</span><strong>Gate 1</strong></div>
+              <div><span class="pm-k">Zone</span><strong>Approved room</strong></div>
+            </div>
+            <span class="scope-badge" style="background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd">Host Escort</span>
           </div>
         </div>
 
         <div class="pass reveal">
-          <div class="top" style="background:linear-gradient(135deg,#f59e0b,#b45309)">
-            <div class="tag-series">C-Series · Amber Lanyard</div>
+          <div class="top" style="background:linear-gradient(145deg,#d97706,#92400e)">
+            <div class="top-row"><span class="tag-series">Amber Lanyard</span><span class="tag-code">C-SERIES</span></div>
             <b>CONTRACTOR</b>
           </div>
           <div class="body">
             <h3>Contractor &amp; vendor</h3>
-            <p>Pre-cleared by Facilities Security (FSM) for specific dates and scopes. Access bounded to work order areas.</p>
-            <div><span class="scope-badge" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a">Work-Order Bounds</span></div>
+            <p>Pre-cleared by Facilities Security (FSM) for dated work orders and authorized maintenance zones.</p>
+            <div class="pmeta">
+              <div><span class="pm-k">Entry</span><strong>Gate 1</strong></div>
+              <div><span class="pm-k">Zone</span><strong>Work-order area</strong></div>
+            </div>
+            <span class="scope-badge" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a">Work-Order Bounds</span>
           </div>
         </div>
 
         <div class="pass reveal">
-          <div class="top" style="background:linear-gradient(135deg,#be185d,#831843)">
-            <div class="tag-series">D-Series · Burgundy Lanyard</div>
+          <div class="top" style="background:linear-gradient(145deg,#9f1239,#6b0f2b)">
+            <div class="top-row"><span class="tag-series">Burgundy Lanyard</span><span class="tag-code">D-SERIES</span></div>
             <b>DELIVERY</b>
           </div>
           <div class="body">
             <h3>Courier &amp; dispatch</h3>
-            <p>Mandatory Smiths Detection X-Ray screening at Station 1. Restricted to Registry or Mailroom intake.</p>
-            <div><span class="scope-badge" style="background:#fce7f3;color:#831843;border:1px solid #fbcfe8">Intake Gate Only</span></div>
+            <p>Mandatory X-ray screening at Station 1. Restricted strictly to Registry or Mailroom drop-off.</p>
+            <div class="pmeta">
+              <div><span class="pm-k">Entry</span><strong>Gate 1 X-Ray</strong></div>
+              <div><span class="pm-k">Zone</span><strong>Registry / Mail</strong></div>
+            </div>
+            <span class="scope-badge" style="background:#ffe4e6;color:#9f1239;border:1px solid #fecdd3">Intake Gate Only</span>
           </div>
         </div>
 
         <div class="pass reveal">
-          <div class="top" style="background:linear-gradient(135deg,#22c55e,#15803d)">
-            <div class="tag-series">P-Series · Green Lanyard</div>
+          <div class="top" style="background:linear-gradient(145deg,#15803d,#14532d)">
+            <div class="top-row"><span class="tag-series">Green Lanyard</span><span class="tag-code">P-SERIES</span></div>
             <b>PROTOCOL</b>
           </div>
           <div class="body">
             <h3>Protocol visitor</h3>
-            <p>Official government engagements, delegations, and working groups. Accompanied by designated UN protocol focal points.</p>
-            <div><span class="scope-badge" style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0">Designated Escort</span></div>
+            <p>Official government engagements, delegations, and working groups accompanied by UN protocol staff.</p>
+            <div class="pmeta">
+              <div><span class="pm-k">Entry</span><strong>Gate 1 / Protocol</strong></div>
+              <div><span class="pm-k">Zone</span><strong>Conference wing</strong></div>
+            </div>
+            <span class="scope-badge" style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0">Designated Escort</span>
           </div>
         </div>
 
         <div class="pass reveal">
-          <div class="top" style="background:linear-gradient(135deg,#6366f1,#4338ca)">
-            <div class="tag-series">VIP-Series · Gold Lanyard</div>
+          <div class="top" style="background:linear-gradient(145deg,#b8860b,#784c04)">
+            <div class="top-row"><span class="tag-series">Gold Lanyard</span><span class="tag-code">VIP-SERIES</span></div>
             <b>VIP DIPLOMATIC</b>
           </div>
           <div class="body">
             <h3>Ambassadors &amp; Ministers</h3>
-            <p>Direct reception via Station 4 Diplomatic Gate with motorcade parking and designated protocol focal point.</p>
-            <div><span class="scope-badge" style="background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe">VIP Protocol Escort</span></div>
+            <p>Direct reception via Station 4 Diplomatic Gate with dedicated motorcade parking and protocol escort.</p>
+            <div class="pmeta">
+              <div><span class="pm-k">Entry</span><strong>Station 4 VIP</strong></div>
+              <div><span class="pm-k">Zone</span><strong>Diplomatic / All</strong></div>
+            </div>
+            <span class="scope-badge" style="background:#fef9c3;color:#854d0e;border:1px solid #fde047">VIP Protocol Escort</span>
           </div>
         </div>
+      </div>
+
+      <div class="pass-note reveal" id="passNote">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+        <span><b>Wear visibly &amp; return on exit:</b> Keep your security tag displayed above the waist at all times and return it at Station 2 (or Station 4 for VIPs) upon departure to reclaim your photo ID.</span>
       </div>
   </div>
 </section>
@@ -895,17 +931,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
     swapText('#passes .eyebrow', 'Connaître votre badge');
     swapText('#passes h2', 'Badges d’accès. Zones définies.');
     swapText('#passes .sec-head p', 'Chaque visiteur externe reçoit un badge de sécurité couleur correspondant à sa zone d’accès autorisée.');
-    swapText('.pass .tag-series', ['Série V · Cordon bleu', 'Série C · Cordon ambre', 'Série D · Cordon bordeaux', 'Série P · Cordon vert', 'Série VIP · Cordon or']);
+    swapText('.pass .tag-series', ['Cordon bleu', 'Cordon ambre', 'Cordon bordeaux', 'Cordon vert', 'Cordon or']);
+    swapText('.pass .tag-code', ['SÉRIE V', 'SÉRIE C', 'SÉRIE D', 'SÉRIE P', 'SÉRIE VIP']);
     swapText('.pass .top b', ['VISITEUR', 'PRESTATAIRE', 'LIVRAISON', 'PROTOCOLE', 'VIP DIPLOMATIQUE']);
     swapText('.pass .body h3', ['Visiteur général', 'Prestataire & fournisseur', 'Coursier & messagerie', 'Visiteur protocolaire', 'Ambassadeurs & Ministres']);
     swapText('.pass .body p', [
-      'Admis au Poste 1 après contrôle d’identité. Limité à l’étage, à l’aile et à la salle approuvés.',
-      'Pré-validé par la Sécurité des installations (FSM) pour des dates et interventions précises.',
-      'Contrôle rayons X Smiths Detection obligatoire au Poste 1. Limité au bureau du courrier.',
-      'Rencontres gouvernementales officielles, délégations et groupes de travail avec point focal.',
-      'Accueil direct via le portail diplomatique Poste 4 avec stationnement réservé et escorte.'
+      'Remis après contrôle d’identité au Portail 1 pour les réunions dans l’aile et la salle approuvées.',
+      'Pré-validé par la Sécurité des installations (FSM) pour des dates et zones d’intervention précises.',
+      'Contrôle rayons X obligatoire au Poste 1. Limité strictement au bureau du courrier ou à l’enregistrement.',
+      'Rencontres gouvernementales officielles, délégations et groupes de travail accompagnés par le protocole NU.',
+      'Accueil direct via le portail diplomatique Poste 4 avec stationnement dédié et escorte protocolaire.'
     ]);
+    swapText('.pass .pmeta .pm-k', ['Entrée', 'Zone', 'Entrée', 'Zone', 'Entrée', 'Zone', 'Entrée', 'Zone', 'Entrée', 'Zone']);
+    swapText('.pass .pmeta strong', ['Portail 1', 'Salle approuvée', 'Portail 1', 'Zone travaux', 'Portail 1 X-Ray', 'Courrier / Régie', 'Portail 1 / Protocole', 'Aile conférences', 'Poste 4 VIP', 'Diplomatique']);
     swapText('.pass .scope-badge', ['Escorte hôte', 'Zone d’intervention', 'Portail de réception', 'Escorte dédiée', 'Escorte protocole VIP']);
+    swapText('#passNote span', '<b>Port visible et restitution au départ :</b> Gardez votre badge visible au-dessus de la taille en permanence et restituez-le au Poste 2 (ou Poste 4 pour les VIP) en sortant pour récupérer votre pièce d’identité.', true);
 
     swapText('#visiting .eyebrow', 'Visiter la Maison des NU');
     swapText('#visiting h2', 'Avant votre arrivée.');
