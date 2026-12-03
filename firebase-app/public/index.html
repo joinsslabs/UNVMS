@@ -179,6 +179,35 @@ section[id]{scroll-margin-top:78px}
 .subtle-act-btn:hover{background:#f0f9ff;border-color:#7dd3fc;color:var(--blue-dark)}
 .subtle-act-btn.copied{background:#ecfdf5;border-color:#86efac;color:#166534}
 .subtle-act-btn svg{width:14px;height:14px}
+
+/* Interactive Visit-Type Selector, Gate Reminders & 6 UN Languages bar */
+.info-acts{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.vt-wrap{margin:14px 0 8px;padding:13px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0}
+.vt-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.vt-tab{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#334155;font:700 11.5px var(--font-sans);cursor:pointer;transition:all .15s}
+.vt-tab i{width:7px;height:7px;border-radius:50%;background:var(--dot,#009edb);flex-shrink:0}
+.vt-tab:hover{border-color:#7dd3fc;color:#041e42}
+.vt-tab.active{background:#041e42;color:#fff;border-color:#041e42;box-shadow:0 4px 10px -4px rgba(4,30,66,.5)}
+.vt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vt-cell{background:#fff;border:1px solid #e2e8f0;border-left:3px solid var(--vt-c,#009edb);border-radius:8px;padding:8px 10px}
+.vt-cell small{display:block;font-family:var(--font-cond);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin-bottom:2px}
+.vt-cell b{display:block;font-size:12.5px;line-height:1.35;color:#0f172a;font-weight:600}
+@media (max-width:560px){.vt-grid{grid-template-columns:1fr}}
+
+.gate-reminders{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding-top:12px;border-top:1px solid #f1f5f9}
+.gate-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:6px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:11.5px;font-weight:600}
+.gate-pill svg{width:12px;height:12px;color:#d97706;flex-shrink:0}
+
+.un6-bar{margin-top:12px;padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.un6-lbl{font-family:var(--font-cond);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#475569}
+.un6-links{display:flex;gap:5px;flex-wrap:wrap}
+.un6-links a{font-size:11.5px;font-weight:600;color:#0369a1;background:#fff;border:1px solid #bae6fd;padding:3px 8px;border-radius:5px;transition:background .15s,color .15s,border-color .15s}
+.un6-links a:hover{background:#009edb;color:#fff;border-color:#009edb}
+
+.cta-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill-light{color:#041e42;background:#fff;border:1px solid #cbd5e1;box-shadow:0 4px 12px -8px rgba(4,30,66,.3)}
+.pill-light:hover{background:#f8fafc;border-color:#7dd3fc;color:#0077b8;transform:translateY(-1px)}
+.agency-logo.un-generic{opacity:.72}
 .advisory-bar{margin-bottom:26px;padding:11px 14px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;line-height:1.45;backdrop-filter:blur(8px);border:1px solid rgba(125,211,252,.35);background:rgba(0,158,219,.16);color:#f0f9ff}
 .advisory-bar[hidden]{display:none}
 .advisory-bar.warn{background:rgba(245,158,11,.18);border-color:rgba(252,211,77,.45);color:#fef3c7}
@@ -320,7 +349,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 @media print{
   @page{size:A4;margin:12mm 14mm}
   html,body{background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  header,.skip,.hero,.who,.passes,#faq,#security,.cta,.agencies-sec,footer,.pass-lookup-card,.rules-link,.mc-foot,.subtle-act-btn,.advisory-bar{display:none!important}
+  header,.skip,.hero,.who,.passes,#faq,#security,.cta,.agencies-sec,footer,.pass-lookup-card,.rules-link,.mc-foot,.subtle-act-btn,.advisory-bar,.vt-tabs,.un6-bar{display:none!important}
   .reveal{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
   .wrap{width:100%!important;max-width:none!important;margin:0!important}
   .print-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:10px;margin-bottom:14px;border-bottom:2.5px solid #009edb}
@@ -573,16 +602,44 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       <div class="info reveal">
         <div class="info-head">
           <h3>What you'll need</h3>
-          <a class="pill rules-link pill-sm" href="/app?rules">Read the visitor rules
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <div class="info-acts">
+            <button type="button" class="pill pill-sm subtle-act-btn" id="printGuideBtn" onclick="window.print()">Print arrival sheet
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+            <a class="pill rules-link pill-sm" href="/app?rules">Read visitor rules
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
         </div>
-        <ul class="list" style="margin-bottom:20px">
+
+        <!-- Interactive Visit-Type Pre-Arrival Selector -->
+        <div class="vt-wrap" aria-label="Pre-arrival guide by visit type">
+          <div class="vt-tabs" id="visitTypeTabs" role="tablist">
+            <button type="button" class="vt-tab active" role="tab" aria-selected="true" data-vt="visitor" style="--dot:#009edb"><i></i><span>General Visitor</span></button>
+            <button type="button" class="vt-tab" role="tab" aria-selected="false" data-vt="contractor" style="--dot:#d97706"><i></i><span>Contractor</span></button>
+            <button type="button" class="vt-tab" role="tab" aria-selected="false" data-vt="vip" style="--dot:#b8860b"><i></i><span>Diplomatic / VIP</span></button>
+            <button type="button" class="vt-tab" role="tab" aria-selected="false" data-vt="delivery" style="--dot:#9f1239"><i></i><span>Delivery</span></button>
+          </div>
+          <div class="vt-grid" id="visitBrief" style="--vt-c:#009edb" aria-live="polite">
+            <div class="vt-cell"><small id="vtLblGate">Entry Gate</small><b id="vtValGate">Gate 1 (Station 1 Reception)</b></div>
+            <div class="vt-cell"><small id="vtLblTag">Assigned Tag</small><b id="vtValTag">Blue Lanyard · V-Series</b></div>
+            <div class="vt-cell"><small id="vtLblBring">Bring / Clearance</small><b id="vtValBring">QR Pass + Gov Photo ID</b></div>
+            <div class="vt-cell"><small id="vtLblEscort">Parking &amp; Escort</small><b id="vtValEscort">Drop-off outside Gate 1 · Host escort</b></div>
+          </div>
+        </div>
+
+        <ul class="list" style="margin-bottom:14px">
           <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"/></svg></div><div><b>Your Digital Visitor QR Pass</b><span>Received by email from your UN host prior to arrival. Present on your phone or printed copy at Gate 1.</span></div></li>
           <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></svg></div><div><b>Valid government photo ID</b><span>NIN, passport, driver's licence, or diplomatic ID. Inspected in person and held securely at Station 2 in exchange for your lanyard.</span></div></li>
           <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>Visiting hours</b><span>Monday to Friday, 08:00 to 17:00 WAT (excluding official UN holidays).</span></div></li>
           <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><b>Security screening</b><span>All bags, parcels, and vehicles undergo UNDSS screening at the perimeter gate.</span></div></li>
           <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><b>Visitor lanyard &amp; host escort</b><span>Wear your colour-coded lanyard visibly at all times; your host will receive you at internal reception.</span></div></li>
         </ul>
+
+        <!-- 3-Pill Gate Reminders -->
+        <div class="gate-reminders" id="gateReminders" aria-label="Key gate reminders">
+          <span class="gate-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>Pre-clearance required (no walk-ins)</span></span>
+          <span class="gate-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Vehicles by prior authorization</span></span>
+          <span class="gate-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><line x1="2" y1="2" x2="22" y2="22"/></svg><span>No photography at checkpoints</span></span>
+        </div>
 
         <!-- Self-Service Live Pass Lookup -->
         <div class="pass-lookup-card">
@@ -625,9 +682,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
               </li>
               <li>
                 <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-                <div><b>Arrive at Gate 1 (Station 1)</b><span>Main visitor &amp; pedestrian reception — VIPs use Protocol Gate</span></div>
+                <div><b>Arrive at Gate 1 (Station 1)</b><span>Main visitor &amp; pedestrian reception — VIPs use Station 4 Protocol Gate</span></div>
+              </li>
+              <li>
+                <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M9 12h6M12 9v5l3 4M9 18l3-4"/></svg></div>
+                <div><b>Accessibility &amp; assistance (UNDIS)</b><span>Step-free entry and mobility assistance are available at Gate 1; ask your host to note requirements when registering your visit.</span></div>
               </li>
             </ul>
+            <div class="un6-bar" aria-label="Visitor rules in 6 official UN languages">
+              <span class="un6-lbl" id="un6Lbl">Rules in 6 UN languages</span>
+              <div class="un6-links">
+                <a href="/app?rules&lang=en">English</a>
+                <a href="/app?rules&lang=fr">Français</a>
+                <a href="/app?rules&lang=es">Español</a>
+                <a href="/app?rules&lang=ar" dir="rtl">العربية</a>
+                <a href="/app?rules&lang=zh">中文</a>
+                <a href="/app?rules&lang=ru">Русский</a>
+              </div>
+            </div>
           </div>
           <div class="mc-foot" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <a class="pill rules-link pill-sm" href="https://www.google.com/maps/search/?api=1&query=UN+House+Diplomatic+Drive+Abuja" target="_blank" rel="noopener">Open in Google Maps
@@ -745,9 +817,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 <section class="cta">
   <div class="wrap">
     <div class="cta-box reveal">
-      <div><h2>UN staff? Sign in to invite a guest.</h2><p>Use your UN work email. We'll send you a secure one-time link.</p></div>
-      <a class="pill pill-pri" href="/login">Staff sign-in
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div><h2>Planning a visit or managing compound access?</h2><p>Review our security posture, read visitor rules in 6 official UN languages, or access the staff portal.</p></div>
+      <div class="cta-acts">
+        <a class="pill pill-pri" href="/login">Staff sign-in
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="pill pill-light" href="/trust" id="ctaTrustBtn">Security Trust Center</a>
+        <a class="pill pill-light" href="/app?rules" id="ctaRulesBtn">Visitor rules (6 languages)</a>
+      </div>
     </div>
   </div>
 </section>
@@ -756,10 +832,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 <section class="agencies-sec" style="padding:36px 0;background:#ffffff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden">
   <div class="wrap" style="padding:0 24px">
     <div style="text-align:center;margin-bottom:16px">
-      <div id="agenciesTitle" style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Resident Agencies &amp; Entities · UN House Abuja</div>
+      <div id="agenciesTitle" style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Serving 20+ Resident UN Agencies &amp; Entities · UN House Abuja</div>
     </div>
     <div class="marquee-track">
       <div class="marquee-content">
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">UNRCO</span></span>
         <span class="agency-tag"><img class="agency-logo" src="logos/undp.svg" alt=""><span class="agency-name">UNDP</span></span>
         <span class="agency-tag"><img class="agency-logo" src="logos/unicef.svg" alt=""><span class="agency-name">UNICEF</span></span>
         <span class="agency-tag"><img class="agency-logo" src="logos/who.svg" alt=""><span class="agency-name">WHO</span></span>
@@ -770,9 +847,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
         <span class="agency-tag"><img class="agency-logo" src="logos/ocha.svg" alt=""><span class="agency-name">OCHA</span></span>
         <span class="agency-tag"><img class="agency-logo" src="logos/undss.svg" alt=""><span class="agency-name">UNDSS</span></span>
         <span class="agency-tag"><img class="agency-logo" src="logos/iom.svg" alt=""><span class="agency-name">IOM</span></span>
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">UNESCO</span></span>
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">FAO</span></span>
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">ILO</span></span>
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">UNODC</span></span>
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">UNAIDS</span></span>
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">UNIDO</span></span>
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">UNIC</span></span>
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">UN-Habitat</span></span>
         <span class="agency-tag"><img class="agency-logo" src="logos/un-cs.svg" alt=""><span class="agency-name">Common Services</span></span>
       </div>
       <div class="marquee-content" aria-hidden="true">
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">UNRCO</span></span>
         <span class="agency-tag"><img class="agency-logo" src="logos/undp.svg" alt=""><span class="agency-name">UNDP</span></span>
         <span class="agency-tag"><img class="agency-logo" src="logos/unicef.svg" alt=""><span class="agency-name">UNICEF</span></span>
         <span class="agency-tag"><img class="agency-logo" src="logos/who.svg" alt=""><span class="agency-name">WHO</span></span>
@@ -783,6 +869,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
         <span class="agency-tag"><img class="agency-logo" src="logos/ocha.svg" alt=""><span class="agency-name">OCHA</span></span>
         <span class="agency-tag"><img class="agency-logo" src="logos/undss.svg" alt=""><span class="agency-name">UNDSS</span></span>
         <span class="agency-tag"><img class="agency-logo" src="logos/iom.svg" alt=""><span class="agency-name">IOM</span></span>
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">UNESCO</span></span>
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">FAO</span></span>
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">ILO</span></span>
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">UNODC</span></span>
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">UNAIDS</span></span>
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">UNIDO</span></span>
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">UNIC</span></span>
+        <span class="agency-tag"><img class="agency-logo un-generic" src="un-emblem.svg" alt=""><span class="agency-name">UN-Habitat</span></span>
         <span class="agency-tag"><img class="agency-logo" src="logos/un-cs.svg" alt=""><span class="agency-name">Common Services</span></span>
       </div>
     </div>
@@ -823,15 +917,69 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       var now = new Date(), t = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' });
       var day = new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'Africa/Lagos' }).format(now);
       var hr = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Africa/Lagos' }).format(now));
-      var open = !/Sat|Sun/.test(day) && hr >= 8 && hr < 17;
-      var lbl = currentLang === 'fr'
-        ? (open ? 'Accueil visiteurs ouvert' : 'Accueil visiteurs fermé')
-        : (open ? 'Visitor services open' : 'Visitor services closed');
+      var isWeekend = /Sat|Sun/.test(day);
+      var open = !isWeekend && hr >= 8 && hr < 17;
+      var fr = currentLang === 'fr';
+      var lbl;
+      if (open) {
+        lbl = fr ? 'Accueil ouvert · Ferme à 17h00' : 'Visitor services open · Closes 17:00';
+      } else if (!isWeekend && hr < 8) {
+        lbl = fr ? 'Fermé · Ouvre aujourd’hui 08h00' : 'Closed · Opens today 08:00';
+      } else if (isWeekend || (/Fri/.test(day) && hr >= 17)) {
+        lbl = fr ? 'Fermé · Ouvre lun. 08h00' : 'Closed · Opens Mon 08:00';
+      } else {
+        lbl = fr ? 'Fermé · Ouvre demain 08h00' : 'Closed · Opens tomorrow 08:00';
+      }
       el.textContent = 'Abuja · ' + t + ' · ' + lbl;
       el.parentNode.classList.toggle('closed', !open);
     } catch (e) {}
   }
   if (el) { tick(); setInterval(tick, 30000); }
+
+  // Interactive Visit-Type Pre-Arrival Selector
+  var activeVisitType = 'visitor';
+  var VISIT_TYPES = {
+    visitor: {
+      color: '#009edb',
+      en: { gate: 'Gate 1 (Station 1 Reception)', tag: 'Blue Lanyard · V-Series', bring: 'QR Pass + Gov Photo ID', escort: 'Drop-off outside Gate 1 · Host escort' },
+      fr: { gate: 'Portail 1 (Accueil Poste 1)', tag: 'Cordon bleu · Série V', bring: 'Badge QR + Pièce d’identité', escort: 'Dépose devant Portail 1 · Escorte hôte' }
+    },
+    contractor: {
+      color: '#d97706',
+      en: { gate: 'Gate 1 (Station 1 Clearance)', tag: 'Amber Lanyard · C-Series', bring: 'FSM Dated Clearance + Photo ID', escort: 'Authorized work-order area only' },
+      fr: { gate: 'Portail 1 (Contrôle Poste 1)', tag: 'Cordon ambre · Série C', bring: 'Autorisation FSM datée + Pièce d’ID', escort: 'Zone de travaux autorisée uniquement' }
+    },
+    vip: {
+      color: '#b8860b',
+      en: { gate: 'Station 4 Diplomatic Gate', tag: 'Gold Lanyard · VIP-Series', bring: 'Diplomatic ID · Protocol Pre-Clearance', escort: 'Dedicated motorcade parking · Protocol escort' },
+      fr: { gate: 'Portail diplomatique Poste 4', tag: 'Cordon or · Série VIP', bring: 'Carte diplomatique · Pré-accord protocole', escort: 'Parking cortège dédié · Escorte protocole' }
+    },
+    delivery: {
+      color: '#9f1239',
+      en: { gate: 'Gate 1 X-Ray Screening', tag: 'Burgundy Lanyard · D-Series', bring: 'Waybill / Manifest + Photo ID', escort: 'Intake gate only · Registry or Mailroom' },
+      fr: { gate: 'Portail 1 · Contrôle rayons X', tag: 'Cordon bordeaux · Série D', bring: 'Bordereau de livraison + Pièce d’ID', escort: 'Accès limité au courrier ou à la régie' }
+    }
+  };
+  function renderVisitType(vt){
+    activeVisitType = VISIT_TYPES[vt] ? vt : 'visitor';
+    var data = VISIT_TYPES[activeVisitType];
+    var pack = currentLang === 'fr' ? data.fr : data.en;
+    var brief = document.getElementById('visitBrief');
+    if (brief) brief.style.setProperty('--vt-c', data.color);
+    var g = document.getElementById('vtValGate'), tg = document.getElementById('vtValTag'), br = document.getElementById('vtValBring'), es = document.getElementById('vtValEscort');
+    if (g) g.textContent = pack.gate;
+    if (tg) tg.textContent = pack.tag;
+    if (br) br.textContent = pack.bring;
+    if (es) es.textContent = pack.escort;
+    document.querySelectorAll('#visitTypeTabs .vt-tab').forEach(function(b){
+      var on = b.getAttribute('data-vt') === activeVisitType;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('#visitTypeTabs .vt-tab').forEach(function(b){
+    b.addEventListener('click', function(){ renderVisitType(b.getAttribute('data-vt')); });
+  });
 
   var btn = document.querySelector('.menu-btn'), mnav = document.getElementById('mnav');
   if (btn && mnav) {
@@ -959,7 +1107,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       'Les sacs et colis seront contrôlés au portail.',
       'Portez votre badge couleur de manière visible ; votre hôte vous accueillera à la réception.'
     ]);
-    swapKeepSvg('.info .rules-link', 'Lire le règlement des visiteurs');
+    swapKeepSvg('.info .rules-link', 'Règlement visiteurs');
+    swapKeepSvg('#printGuideBtn', 'Imprimer la fiche');
+    swapText('#visitTypeTabs .vt-tab span', ['Visiteur général', 'Prestataire', 'Diplomatique / VIP', 'Livraison']);
+    swapText('#vtLblGate', 'Portail d’entrée');
+    swapText('#vtLblTag', 'Badge attribué');
+    swapText('#vtLblBring', 'À présenter');
+    swapText('#vtLblEscort', 'Parking & escorte');
+    renderVisitType(activeVisitType);
+    swapText('#gateReminders .gate-pill > span', ['Pré-autorisation obligatoire', 'Véhicules sur autorisation préalable', 'Photos interdites aux postes de contrôle']);
+    swapText('#un6Lbl', 'Règlement en 6 langues officielles NU');
     swapKeepSvg('#copyAddrBtn', 'Copier l’adresse');
     swapText('.plc-head-left h4', 'Vérifier l’état de votre laissez-passer');
     swapText('.plc-head-left p', 'Saisissez votre référence et l’e-mail enregistré pour consulter votre autorisation.');
@@ -969,8 +1126,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 
     swapText('.mapcard h3', 'Maison des NU, Abuja');
     swapText('.mapcard .in > div > p', 'Complexe des Services Communs des Nations Unies dans la zone diplomatique.');
-    swapText('.mc-list b', ['Plot 617/618 Diplomatic Drive', 'Entrée par le Portail 1']);
-    swapText('.mc-list span', ['Central Business District, Abuja FCT', 'Accueil principal des visiteurs & piétons (Poste 1)']);
+    swapText('.mc-list b', ['Plot 617/618 Diplomatic Drive', 'Entrée par le Portail 1', 'Accessibilité & assistance (UNDIS)']);
+    swapText('.mc-list span', [
+      'Central Business District, Abuja FCT',
+      'Accueil principal des visiteurs & piétons — VIP au Portail 4',
+      'Accès de plain-pied et assistance mobilité au Portail 1 ; signalez tout besoin via votre hôte.'
+    ]);
     swapKeepSvg('.mapcard .rules-link', 'Itinéraire sur Google Maps');
 
     swapText('#faq .eyebrow', 'Questions');
@@ -1009,9 +1170,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       'Chaque inscription, approbation, entrée et sortie est tracée dans un journal infalsifiable avec politique de conservation configurable (365 jours par défaut).'
     ]);
 
-    swapText('.cta-box h2', 'Personnel des NU ? Connectez-vous pour inviter un visiteur.');
-    swapText('.cta-box p', 'Utilisez votre e-mail professionnel NU. Un lien unique sécurisé vous sera envoyé.');
-    swapText('#agenciesTitle', 'Agences et entités résidentes · Maison des NU Abuja');
+    swapText('.cta-box h2', 'Vous planifiez une visite ou gérez l’accès au complexe ?');
+    swapText('.cta-box p', 'Consultez notre architecture sécurité, le règlement en 6 langues officielles NU ou accédez au portail du personnel.');
+    swapText('#ctaTrustBtn', 'Centre de confiance sécurité');
+    swapText('#ctaRulesBtn', 'Règlement visiteurs (6 langues)');
+    swapText('#agenciesTitle', 'Au service de plus de 20 agences et entités NU · Maison des NU Abuja');
     swapText('footer .wrap > .foot > div:nth-child(2) h4', 'Visiteurs');
     swapText('footer .wrap > .foot > div:nth-child(2) li a', ['Avant votre arrivée', 'Règlement visiteurs', 'Couleurs des badges', 'Itinéraire']);
     swapText('footer .wrap > .foot > div:nth-child(3) h4', 'Personnel');
