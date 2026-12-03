@@ -162,41 +162,48 @@ section[id]{scroll-margin-top:78px}
 .pass-note b{color:var(--navy)}
 
 .visit{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:stretch}
-.info{background:#fff;border:1px solid var(--line);border-top:3px solid #009edb;border-radius:16px;padding:28px;display:flex;flex-direction:column;box-shadow:0 16px 38px -24px rgba(4,30,66,.22)}
-.info-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:4px;border-bottom:1px solid var(--line)}
-.info h3{margin:0;font-family:var(--font-cond);font-size:21px;font-weight:700;color:#041e42;letter-spacing:.01em}
+.info{background:#fff;border:1px solid var(--line);border-top:3px solid #009edb;border-radius:16px;padding:24px 26px;display:flex;flex-direction:column;box-shadow:0 16px 38px -24px rgba(4,30,66,.22)}
+.info-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:0;border-bottom:1px solid var(--line)}
+.info h3{margin:0;font-family:var(--font-cond);font-size:20px;font-weight:700;color:#041e42;letter-spacing:.01em}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.list li{display:flex;align-items:flex-start;gap:14px;padding:13px 6px;border-bottom:1px solid #f1f5f9;font-size:14.5px;line-height:1.5;border-radius:8px;transition:background .15s}
+.list li{display:flex;align-items:flex-start;gap:12px;padding:10px 6px;border-bottom:1px solid #f1f5f9;font-size:14px;line-height:1.45;border-radius:8px;transition:background .15s}
 .list li:last-child{border-bottom:0}
 .list li:hover{background:#f8fafc}
-.list .ic{width:38px;height:38px;border-radius:10px;background:linear-gradient(145deg,#f0f9ff,#e0f2fe);border:1px solid #bae6fd;color:#0284c7;display:grid;place-items:center;flex-shrink:0;margin-top:1px}
-.list .ic svg{width:18px;height:18px}
-.list b{display:block;font-size:14.5px;font-weight:700;color:#092653;margin-bottom:2px}
-.list span{display:block;color:var(--muted);font-size:13.5px;line-height:1.5}
-.rules-link{background:#f0f9ff;color:#0284c7;border:1px solid #bae6fd;box-shadow:none;height:34px;padding:0 13px;font-size:12.5px}
+.list .ic{width:34px;height:34px;border-radius:9px;background:linear-gradient(145deg,#f0f9ff,#e0f2fe);border:1px solid #bae6fd;color:#0284c7;display:grid;place-items:center;flex-shrink:0;margin-top:1px}
+.list .ic svg{width:16px;height:16px}
+.list b{display:block;font-size:14px;font-weight:700;color:#092653;margin-bottom:1px}
+.list span{display:block;color:var(--muted);font-size:13px;line-height:1.46}
+.rules-link{background:#f0f9ff;color:#0284c7;border:1px solid #bae6fd;box-shadow:none;height:32px;padding:0 11px;font-size:12px}
 .rules-link:hover{background:#e0f2fe;border-color:#7dd3fc;color:#0369a1}
-.subtle-act-btn{background:#f8fafc;color:var(--navy);border:1px solid #cbd5e1;box-shadow:none;cursor:pointer;font-family:inherit;font-weight:600}
+.subtle-act-btn{background:#f8fafc;color:var(--navy);border:1px solid #cbd5e1;box-shadow:none;cursor:pointer;font-family:inherit;font-weight:600;height:32px;padding:0 11px;font-size:12px}
 .subtle-act-btn:hover{background:#f0f9ff;border-color:#7dd3fc;color:var(--blue-dark)}
 .subtle-act-btn.copied{background:#ecfdf5;border-color:#86efac;color:#166534}
-.subtle-act-btn svg{width:14px;height:14px}
+.subtle-act-btn svg{width:13px;height:13px}
 
-/* Interactive Visit-Type Selector, Gate Reminders & 6 UN Languages bar */
-.info-acts{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.vt-wrap{margin:14px 0 8px;padding:13px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0}
-.vt-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.vt-tab{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#334155;font:700 11.5px var(--font-sans);cursor:pointer;transition:all .15s}
+/* Interactive Visit-Type Segmented Control & Dossier Card */
+.info-acts{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.vt-wrap{margin:14px 0 10px}
+.vt-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:3px;border-radius:10px;background:#eef2f7;border:1px solid #e2e8f0;margin-bottom:10px}
+.vt-tab{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 6px;border-radius:7px;border:0;background:transparent;color:#475569;font:700 11.5px var(--font-sans);cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;white-space:nowrap}
 .vt-tab i{width:7px;height:7px;border-radius:50%;background:var(--dot,#009edb);flex-shrink:0}
-.vt-tab:hover{border-color:#7dd3fc;color:#041e42}
-.vt-tab.active{background:#041e42;color:#fff;border-color:#041e42;box-shadow:0 4px 10px -4px rgba(4,30,66,.5)}
-.vt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.vt-cell{background:#fff;border:1px solid #e2e8f0;border-left:3px solid var(--vt-c,#009edb);border-radius:8px;padding:8px 10px}
-.vt-cell small{display:block;font-family:var(--font-cond);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin-bottom:2px}
-.vt-cell b{display:block;font-size:12.5px;line-height:1.35;color:#0f172a;font-weight:600}
-@media (max-width:560px){.vt-grid{grid-template-columns:1fr}}
+.vt-tab:hover{color:#041e42}
+.vt-tab.active{background:#fff;color:#041e42;box-shadow:0 2px 8px -2px rgba(4,30,66,.18),0 0 0 1px rgba(15,23,42,.06)}
+.vt-card{border-radius:10px;border:1px solid #dbe4ee;border-top:3px solid var(--vt-c,#009edb);background:#fff;overflow:hidden;box-shadow:0 6px 18px -14px rgba(4,30,66,.28);transition:border-top-color .2s}
+.vt-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:#f8fafc;border-bottom:1px solid #edf2f7}
+.vt-series{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-cond);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vt-c,#0369a1)}
+.vt-series::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--vt-c,#009edb)}
+.vt-gate-chip{font-family:var(--font-cond);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#334155;background:#fff;border:1px solid #dbe4ee;padding:2px 8px;border-radius:999px}
+.vt-grid{display:grid;grid-template-columns:1fr 1fr;background:#eef2f6;gap:1px}
+.vt-cell{background:#fff;padding:10px 12px}
+.vt-cell small{display:flex;align-items:center;gap:5px;font-family:var(--font-cond);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin-bottom:3px}
+.vt-cell small svg{width:12px;height:12px;color:var(--vt-c,#009edb);flex-shrink:0}
+.vt-cell b{display:block;font-size:12.5px;line-height:1.38;color:#0f172a;font-weight:600}
+@media (max-width:560px){.vt-tabs{grid-template-columns:1fr 1fr}.vt-grid{grid-template-columns:1fr}}
 
-.gate-reminders{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding-top:12px;border-top:1px solid #f1f5f9}
-.gate-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:6px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:11.5px;font-weight:600}
+.gate-reminders{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 16px;padding-top:12px;border-top:1px solid #f1f5f9}
+.gate-pill{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 7px;border-radius:6px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:11px;font-weight:600;white-space:nowrap;text-align:center}
 .gate-pill svg{width:12px;height:12px;color:#d97706;flex-shrink:0}
+@media (max-width:560px){.gate-reminders{grid-template-columns:1fr}}
 
 .un6-bar{margin-top:12px;padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .un6-lbl{font-family:var(--font-cond);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#475569}
@@ -602,27 +609,29 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       <div class="info reveal">
         <div class="info-head">
           <h3>What you'll need</h3>
-          <div class="info-acts">
-            <button type="button" class="pill pill-sm subtle-act-btn" id="printGuideBtn" onclick="window.print()">Print arrival sheet
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
-            <a class="pill rules-link pill-sm" href="/app?rules">Read visitor rules
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
+          <a class="pill rules-link pill-sm" href="/app?rules">Read visitor rules
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
 
         <!-- Interactive Visit-Type Pre-Arrival Selector -->
         <div class="vt-wrap" aria-label="Pre-arrival guide by visit type">
           <div class="vt-tabs" id="visitTypeTabs" role="tablist">
-            <button type="button" class="vt-tab active" role="tab" aria-selected="true" data-vt="visitor" style="--dot:#009edb"><i></i><span>General Visitor</span></button>
+            <button type="button" class="vt-tab active" role="tab" aria-selected="true" data-vt="visitor" style="--dot:#009edb"><i></i><span>Visitor</span></button>
             <button type="button" class="vt-tab" role="tab" aria-selected="false" data-vt="contractor" style="--dot:#d97706"><i></i><span>Contractor</span></button>
-            <button type="button" class="vt-tab" role="tab" aria-selected="false" data-vt="vip" style="--dot:#b8860b"><i></i><span>Diplomatic / VIP</span></button>
+            <button type="button" class="vt-tab" role="tab" aria-selected="false" data-vt="vip" style="--dot:#b8860b"><i></i><span>VIP / Diplomat</span></button>
             <button type="button" class="vt-tab" role="tab" aria-selected="false" data-vt="delivery" style="--dot:#9f1239"><i></i><span>Delivery</span></button>
           </div>
-          <div class="vt-grid" id="visitBrief" style="--vt-c:#009edb" aria-live="polite">
-            <div class="vt-cell"><small id="vtLblGate">Entry Gate</small><b id="vtValGate">Gate 1 (Station 1 Reception)</b></div>
-            <div class="vt-cell"><small id="vtLblTag">Assigned Tag</small><b id="vtValTag">Blue Lanyard · V-Series</b></div>
-            <div class="vt-cell"><small id="vtLblBring">Bring / Clearance</small><b id="vtValBring">QR Pass + Gov Photo ID</b></div>
-            <div class="vt-cell"><small id="vtLblEscort">Parking &amp; Escort</small><b id="vtValEscort">Drop-off outside Gate 1 · Host escort</b></div>
+          <div class="vt-card" id="visitBrief" style="--vt-c:#009edb" aria-live="polite">
+            <div class="vt-card-head">
+              <span class="vt-series" id="vtSeries">V-Series · Blue Lanyard</span>
+              <span class="vt-gate-chip" id="vtGateChip">Gate 1</span>
+            </div>
+            <div class="vt-grid">
+              <div class="vt-cell"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span id="vtLblGate">Entry Gate</span></small><b id="vtValGate">Gate 1 (Station 1 Reception)</b></div>
+              <div class="vt-cell"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2"/></svg><span id="vtLblTag">Assigned Tag</span></small><b id="vtValTag">Blue Lanyard · V-Series</b></div>
+              <div class="vt-cell"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span id="vtLblBring">Bring / Clearance</span></small><b id="vtValBring">QR Pass + Gov Photo ID</b></div>
+              <div class="vt-cell"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span id="vtLblEscort">Parking &amp; Escort</span></small><b id="vtValEscort">Drop-off outside Gate 1 · Host escort</b></div>
+            </div>
           </div>
         </div>
 
@@ -636,9 +645,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 
         <!-- 3-Pill Gate Reminders -->
         <div class="gate-reminders" id="gateReminders" aria-label="Key gate reminders">
-          <span class="gate-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>Pre-clearance required (no walk-ins)</span></span>
-          <span class="gate-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Vehicles by prior authorization</span></span>
-          <span class="gate-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><line x1="2" y1="2" x2="22" y2="22"/></svg><span>No photography at checkpoints</span></span>
+          <span class="gate-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>No walk-in entry</span></span>
+          <span class="gate-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Pre-approved vehicles</span></span>
+          <span class="gate-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><line x1="2" y1="2" x2="22" y2="22"/></svg><span>No gate photography</span></span>
         </div>
 
         <!-- Self-Service Live Pass Lookup -->
@@ -941,23 +950,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
   var VISIT_TYPES = {
     visitor: {
       color: '#009edb',
-      en: { gate: 'Gate 1 (Station 1 Reception)', tag: 'Blue Lanyard · V-Series', bring: 'QR Pass + Gov Photo ID', escort: 'Drop-off outside Gate 1 · Host escort' },
-      fr: { gate: 'Portail 1 (Accueil Poste 1)', tag: 'Cordon bleu · Série V', bring: 'Badge QR + Pièce d’identité', escort: 'Dépose devant Portail 1 · Escorte hôte' }
+      en: { series: 'V-Series · Blue Lanyard', chip: 'Gate 1', gate: 'Gate 1 (Station 1 Reception)', tag: 'Blue Lanyard · V-Series', bring: 'QR Pass + Gov Photo ID', escort: 'Drop-off outside Gate 1 · Host escort' },
+      fr: { series: 'Série V · Cordon bleu', chip: 'Portail 1', gate: 'Portail 1 (Accueil Poste 1)', tag: 'Cordon bleu · Série V', bring: 'Badge QR + Pièce d’identité', escort: 'Dépose devant Portail 1 · Escorte hôte' }
     },
     contractor: {
       color: '#d97706',
-      en: { gate: 'Gate 1 (Station 1 Clearance)', tag: 'Amber Lanyard · C-Series', bring: 'FSM Dated Clearance + Photo ID', escort: 'Authorized work-order area only' },
-      fr: { gate: 'Portail 1 (Contrôle Poste 1)', tag: 'Cordon ambre · Série C', bring: 'Autorisation FSM datée + Pièce d’ID', escort: 'Zone de travaux autorisée uniquement' }
+      en: { series: 'C-Series · Amber Lanyard', chip: 'Gate 1 · FSM', gate: 'Gate 1 (Station 1 Clearance)', tag: 'Amber Lanyard · C-Series', bring: 'FSM Dated Clearance + Photo ID', escort: 'Authorized work-order area only' },
+      fr: { series: 'Série C · Cordon ambre', chip: 'Portail 1 · FSM', gate: 'Portail 1 (Contrôle Poste 1)', tag: 'Cordon ambre · Série C', bring: 'Autorisation FSM datée + Pièce d’ID', escort: 'Zone de travaux autorisée uniquement' }
     },
     vip: {
       color: '#b8860b',
-      en: { gate: 'Station 4 Diplomatic Gate', tag: 'Gold Lanyard · VIP-Series', bring: 'Diplomatic ID · Protocol Pre-Clearance', escort: 'Dedicated motorcade parking · Protocol escort' },
-      fr: { gate: 'Portail diplomatique Poste 4', tag: 'Cordon or · Série VIP', bring: 'Carte diplomatique · Pré-accord protocole', escort: 'Parking cortège dédié · Escorte protocole' }
+      en: { series: 'VIP-Series · Gold Lanyard', chip: 'Station 4 VIP', gate: 'Station 4 Diplomatic Gate', tag: 'Gold Lanyard · VIP-Series', bring: 'Diplomatic ID · Protocol Pre-Clearance', escort: 'Dedicated motorcade parking · Protocol escort' },
+      fr: { series: 'Série VIP · Cordon or', chip: 'Poste 4 VIP', gate: 'Portail diplomatique Poste 4', tag: 'Cordon or · Série VIP', bring: 'Carte diplomatique · Pré-accord protocole', escort: 'Parking cortège dédié · Escorte protocole' }
     },
     delivery: {
       color: '#9f1239',
-      en: { gate: 'Gate 1 X-Ray Screening', tag: 'Burgundy Lanyard · D-Series', bring: 'Waybill / Manifest + Photo ID', escort: 'Intake gate only · Registry or Mailroom' },
-      fr: { gate: 'Portail 1 · Contrôle rayons X', tag: 'Cordon bordeaux · Série D', bring: 'Bordereau de livraison + Pièce d’ID', escort: 'Accès limité au courrier ou à la régie' }
+      en: { series: 'D-Series · Burgundy Lanyard', chip: 'Gate 1 X-Ray', gate: 'Gate 1 X-Ray Screening', tag: 'Burgundy Lanyard · D-Series', bring: 'Waybill / Manifest + Photo ID', escort: 'Intake gate only · Registry or Mailroom' },
+      fr: { series: 'Série D · Cordon bordeaux', chip: 'Portail 1 X-Ray', gate: 'Portail 1 · Contrôle rayons X', tag: 'Cordon bordeaux · Série D', bring: 'Bordereau de livraison + Pièce d’ID', escort: 'Accès limité au courrier ou à la régie' }
     }
   };
   function renderVisitType(vt){
@@ -966,7 +975,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
     var pack = currentLang === 'fr' ? data.fr : data.en;
     var brief = document.getElementById('visitBrief');
     if (brief) brief.style.setProperty('--vt-c', data.color);
+    var sr = document.getElementById('vtSeries'), ch = document.getElementById('vtGateChip');
     var g = document.getElementById('vtValGate'), tg = document.getElementById('vtValTag'), br = document.getElementById('vtValBring'), es = document.getElementById('vtValEscort');
+    if (sr) sr.textContent = pack.series;
+    if (ch) ch.textContent = pack.chip;
     if (g) g.textContent = pack.gate;
     if (tg) tg.textContent = pack.tag;
     if (br) br.textContent = pack.bring;
@@ -1108,14 +1120,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       'Portez votre badge couleur de manière visible ; votre hôte vous accueillera à la réception.'
     ]);
     swapKeepSvg('.info .rules-link', 'Règlement visiteurs');
-    swapKeepSvg('#printGuideBtn', 'Imprimer la fiche');
-    swapText('#visitTypeTabs .vt-tab span', ['Visiteur général', 'Prestataire', 'Diplomatique / VIP', 'Livraison']);
+    swapText('#visitTypeTabs .vt-tab span', ['Visiteur', 'Prestataire', 'VIP / Diplomate', 'Livraison']);
     swapText('#vtLblGate', 'Portail d’entrée');
     swapText('#vtLblTag', 'Badge attribué');
     swapText('#vtLblBring', 'À présenter');
     swapText('#vtLblEscort', 'Parking & escorte');
     renderVisitType(activeVisitType);
-    swapText('#gateReminders .gate-pill > span', ['Pré-autorisation obligatoire', 'Véhicules sur autorisation préalable', 'Photos interdites aux postes de contrôle']);
+    swapText('#gateReminders .gate-pill > span', ['Pré-accord obligatoire', 'Véhicules pré-approuvés', 'Photos interdites']);
     swapText('#un6Lbl', 'Règlement en 6 langues officielles NU');
     swapKeepSvg('#copyAddrBtn', 'Copier l’adresse');
     swapText('.plc-head-left h4', 'Vérifier l’état de votre laissez-passer');
