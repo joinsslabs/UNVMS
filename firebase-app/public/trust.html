@@ -3,331 +3,1065 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Security Trust Center · UN House Abuja VMS</title>
-<meta name="description" content="Security, privacy, compliance, RBAC, cryptographic controls, and audit transparency for the UN House Abuja Visitor Management System.">
-<meta name="theme-color" content="#041e42">
+<title>Security Trust Center | UN House Abuja Visitor Management System</title>
+<meta name="description" content="Security, data privacy, server-enforced RBAC, cryptographic controls, sub-processors, and continuous audit assurance for the UN House Abuja Visitor Management System.">
+<meta name="theme-color" content="#009edb">
 <link rel="manifest" href="manifest.json">
 <link rel="canonical" href="https://unhousengvms.com/trust">
 <link rel="icon" href="un-emblem.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="un-emblem.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700&family=Roboto:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700&family=Roboto:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#041e42; --navy2:#092653; --blue:#009edb; --blue-dark:#0284c7; --sky:#f0f9ff;
-  --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --card:#ffffff;
-  --ok:#047857; --ok-bg:#ecfdf5; --ok-line:#a7f3d0;
-  --font-sans:"Roboto","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  /* Authentic un.org Design Tokens */
+  --un-blue:#009edb;
+  --un-blue-dark:#0077b8;
+  --un-blue-deep:#005a8d;
+  --un-sky:#eff8fc;
+  --un-sky-border:#b8e1f4;
+  --ink:#222222;
+  --ink-2:#333333;
+  --muted:#595959;
+  --subtle:#767676;
+  --bg:#ffffff;
+  --band:#f2f2f2;
+  --band-soft:#f7f9fb;
+  --line:#d9d9d9;
+  --line-light:#e8e8e8;
+  --ok:#1b6b3a;
+  --ok-bg:#eef8f1;
+  --ok-line:#b7dfc4;
+  --warn:#8a5300;
+  --warn-bg:#fdf6e7;
+  --warn-line:#f0d49a;
+  --bad:#a61b1b;
+  --bad-bg:#fdf2f2;
+  --bad-line:#f2c2c2;
+  --font-sans:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif;
   --font-cond:"Roboto Condensed","Roboto",Arial,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.58}
-a{color:inherit;text-decoration:none}
-code{font-family:var(--font-mono);font-size:.84em;background:#f0f9ff;color:#0369a1;padding:2px 6px;border-radius:4px;border:1px solid #bae6fd}
-.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  font-size:15.5px;
+  line-height:1.65;
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--un-blue-dark);text-decoration:none}
+a:hover{color:var(--un-blue-deep);text-decoration:underline}
+code{
+  font-family:var(--font-mono);
+  font-size:.82em;
+  background:#f4f6f8;
+  color:#1f3b5c;
+  padding:2px 6px;
+  border-radius:2px;
+  border:1px solid #dce3ea;
+}
+.wrap{width:min(1170px,calc(100% - 40px));margin:0 auto}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:#222;color:#fff;padding:10px 14px;font-size:13px;font-weight:700}
+.skip:focus{top:10px;color:#fff}
 
-/* ---------- Header (matches index.html) ---------- */
-header{position:sticky;top:0;z-index:50;border-bottom:3px solid #009edb;background:rgba(4,30,66,.96);backdrop-filter:blur(10px)}
-.un-topbar{background:#f2f2f2;color:#4d4d4d;border-bottom:1px solid #d9d9d9;font-size:12px}
-.un-topbar-in{min-height:32px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.un-welcome{display:inline-flex;align-items:center;gap:7px;font-weight:500;color:#333}
-.un-welcome:hover{color:#0077b8}
-.un-welcome svg{width:13px;height:13px;color:#009edb;flex-shrink:0}
-.un-top-right{display:flex;align-items:center;gap:14px}
-.un-motto{font-family:var(--font-cond);font-size:11.5px;font-weight:600;letter-spacing:.03em;color:#595959}
-.un-lang{display:inline-flex;align-items:center;gap:3px;font-family:var(--font-cond);font-size:11.5px;font-weight:700}
-.un-lang-btn{border:0;background:none;padding:2px 6px;border-radius:3px;font:inherit;color:#595959;cursor:pointer;transition:color .15s,background .15s}
-.un-lang-btn:hover{color:#0077b8}
-.un-lang-btn.active{color:#fff;background:#009edb}
-.un-lang-sep{color:#ccc;user-select:none}
-.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:11px;color:#fff}
-.brand img{height:38px;width:auto;filter:brightness(0) invert(1)}
-.brand b{display:block;font-family:var(--font-cond);font-size:14.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.brand small{display:block;font-family:var(--font-cond);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7dd3fc;margin-top:2px}
-.links{display:flex;gap:22px;font-family:var(--font-cond);font-size:13.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.links a{color:rgba(255,255,255,.84);transition:color .15s}
-.links a:hover{color:#009edb}
-.nav-right{display:flex;align-items:center;gap:10px}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 16px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;border:0;font-family:inherit;transition:background .15s,transform .15s,border-color .15s;white-space:nowrap}
-.pill svg{width:15px;height:15px}
-.pill-pri{background:#009edb;color:#fff;box-shadow:0 8px 18px -8px rgba(0,158,219,.65)}
-.pill-pri:hover{background:#0284c7;transform:translateY(-1px)}
-.pill-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.32)}
-.pill-ghost:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55)}
+/* =========================================================
+   UN.ORG INSTITUTIONAL HEADER (Top Bar + White Masthead + Nav)
+   ========================================================= */
+.un-brandbar{
+  background:#f2f2f2;
+  border-bottom:1px solid #d9d9d9;
+  font-size:12.5px;
+  color:#4d4d4d;
+}
+.un-brandbar-in{
+  min-height:38px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.un-welcome{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:#333333;
+  font-weight:500;
+}
+.un-welcome:hover{color:var(--un-blue-dark);text-decoration:none}
+.un-welcome svg{width:14px;height:14px;color:var(--un-blue);flex-shrink:0}
+.un-lang-bar{
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+}
+.un-lang-btn{
+  border:0;
+  background:none;
+  padding:9px 2px 7px;
+  border-bottom:2px solid transparent;
+  font-family:var(--font-sans);
+  font-size:12.5px;
+  font-weight:500;
+  color:#4d4d4d;
+  cursor:pointer;
+  transition:color .15s,border-color .15s;
+}
+.un-lang-btn:hover{color:var(--un-blue-dark)}
+.un-lang-btn.active{color:var(--ink);font-weight:700;border-bottom-color:var(--un-blue)}
 
-/* ---------- Hero ---------- */
-.hero{position:relative;color:#fff;padding:64px 0 56px;overflow:hidden;isolation:isolate;background:
-  radial-gradient(55% 65% at 12% 20%,rgba(56,189,248,.26),transparent 60%),
-  radial-gradient(45% 60% at 88% 85%,rgba(2,132,199,.42),transparent 65%),
-  linear-gradient(160deg,#04132c 0%,#082552 55%,#0a3270 100%);
-  border-bottom:1px solid rgba(255,255,255,.12)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;background-image:
-  linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
-  background-size:44px 44px;mask-image:radial-gradient(75% 75% at 30% 40%,#000 25%,transparent 82%);-webkit-mask-image:radial-gradient(75% 75% at 30% 40%,#000 25%,transparent 82%)}
-.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
-.hero-copy{max-width:740px}
-.trust-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;background:rgba(16,185,129,.14);border:1px solid rgba(52,211,153,.35);color:#a7f3d0;font-size:12px;font-weight:700;letter-spacing:.03em;margin-bottom:16px}
-.trust-badge i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2.2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-.hero h1{margin:0 0 14px;font-family:var(--font-cond);font-size:clamp(34px,4.5vw,52px);line-height:1.06;letter-spacing:-.01em;font-weight:700}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,#7dd3fc,#38bdf8 55%,#bae6fd);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{margin:0;font-size:16px;line-height:1.65;color:#cbd5e1;max-width:680px}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.un-masthead{
+  background:#ffffff;
+  border-bottom:1px solid #e5e5e5;
+}
+.un-masthead-in{
+  padding:20px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  flex-wrap:wrap;
+}
+.un-lockup{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  color:var(--ink);
+  text-decoration:none;
+}
+.un-lockup:hover{text-decoration:none;color:var(--ink)}
+.un-emblem-box{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding-right:16px;
+  border-right:1px solid #cccccc;
+}
+.un-emblem-box img{
+  height:48px;
+  width:auto;
+  display:block;
+}
+.un-emblem-wordmark{
+  font-family:var(--font-cond);
+  font-size:19px;
+  font-weight:700;
+  line-height:1.05;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  color:#222222;
+}
+.un-site-id b{
+  display:block;
+  font-family:var(--font-cond);
+  font-size:18px;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:#222222;
+  line-height:1.15;
+}
+.un-site-id span{
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+  margin-top:2px;
+}
+.un-mast-right{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:8px;
+}
+.un-motto{
+  font-family:var(--font-cond);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.02em;
+  color:#595959;
+}
+.mast-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.un-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  height:36px;
+  padding:0 15px;
+  border-radius:2px;
+  font-family:var(--font-cond);
+  font-size:13.5px;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+  white-space:nowrap;
+  text-decoration:none;
+}
+.un-btn svg{width:14px;height:14px}
+.un-btn-pri{
+  background:var(--un-blue);
+  color:#ffffff;
+  border:1px solid var(--un-blue);
+}
+.un-btn-pri:hover{background:var(--un-blue-dark);border-color:var(--un-blue-dark);color:#fff;text-decoration:none}
+.un-btn-out{
+  background:#ffffff;
+  color:#333333;
+  border:1px solid #bfbfbf;
+}
+.un-btn-out:hover{background:#f2f2f2;border-color:#8c8c8c;color:#222;text-decoration:none}
 
-/* Posture Metrics Strip */
-.posture-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:34px}
-.posture-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 15px;backdrop-filter:blur(6px)}
-.posture-card b{display:block;font-family:var(--font-cond);font-size:15px;font-weight:700;color:#fff;letter-spacing:.02em;margin-bottom:3px}
-.posture-card span{display:block;font-size:12px;color:#94a3b8;line-height:1.38}
+/* Primary Horizontal Navigation Bar (UN.org signature 3px blue rule) */
+.un-navwrap{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:#ffffff;
+  border-bottom:3px solid var(--un-blue);
+  box-shadow:0 2px 6px rgba(0,0,0,.04);
+}
+.un-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.un-nav::-webkit-scrollbar{display:none}
+.un-nav-links{
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.un-nav-links a{
+  display:inline-block;
+  padding:13px 14px;
+  font-family:var(--font-cond);
+  font-size:14.5px;
+  font-weight:700;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  color:#222222;
+  border-bottom:3px solid transparent;
+  margin-bottom:-3px;
+  white-space:nowrap;
+  transition:color .15s,background .15s,border-color .15s;
+}
+.un-nav-links a:hover{
+  color:var(--un-blue-dark);
+  background:#f7f9fb;
+  border-bottom-color:var(--un-blue);
+  text-decoration:none;
+}
+.un-nav-tag{
+  font-family:var(--font-cond);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--un-blue-dark);
+  white-space:nowrap;
+  padding:4px 0;
+}
 
-/* ---------- Sections ---------- */
-section{padding:64px 0}
-section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.eyebrow{font-family:var(--font-cond);font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-dark)}
-.sec-head{max-width:740px;margin-bottom:32px}
-.sec-head h2{margin:6px 0 0;font-family:var(--font-cond);font-size:clamp(26px,3.2vw,36px);font-weight:700;color:var(--navy2);line-height:1.15}
-.sec-head h2::after{content:"";display:block;width:54px;height:3px;background:#009edb;margin:10px 0 12px;border-radius:2px}
-.sec-head p{margin:0;font-size:15px;color:var(--muted);line-height:1.62}
+/* =========================================================
+   EDITORIAL HERO BANNER (Light UN.org Style)
+   ========================================================= */
+.hero{
+  background:var(--band-soft);
+  border-bottom:1px solid var(--line);
+  padding:44px 0 48px;
+}
+.breadcrumb{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  font-size:12.5px;
+  color:var(--subtle);
+  margin-bottom:22px;
+}
+.breadcrumb a{color:var(--un-blue-dark);font-weight:500}
+.breadcrumb span.sep{color:#b3b3b3}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.35fr .85fr;
+  gap:40px;
+  align-items:start;
+}
+.hero-editorial{
+  border-left:4px solid var(--un-blue);
+  padding-left:24px;
+}
+.kicker{
+  font-family:var(--font-cond);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--un-blue-dark);
+  margin-bottom:8px;
+}
+.hero h1{
+  margin:0 0 16px;
+  font-family:var(--font-cond);
+  font-size:clamp(34px,4.4vw,48px);
+  font-weight:700;
+  line-height:1.08;
+  color:var(--ink);
+  letter-spacing:-.01em;
+}
+.hero p.lead{
+  margin:0 0 24px;
+  font-size:16.5px;
+  line-height:1.68;
+  color:var(--ink-2);
+  max-width:650px;
+}
+.hero-btns{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
 
-/* ---------- Compliance Alignment Cards ---------- */
-.align-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.align-card{background:#fff;border:1px solid var(--line);border-top:3px solid #009edb;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px -18px rgba(4,30,66,.22)}
-.align-tag{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-line)}
-.align-card h3{margin:2px 0 0;font-size:16px;color:var(--navy2);font-weight:700}
-.align-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+/* Right-hand UN Executive Fact Box */
+.fact-box{
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-top:4px solid var(--un-blue);
+  padding:22px 24px;
+}
+.fact-box-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding-bottom:12px;
+  margin-bottom:14px;
+  border-bottom:1px solid var(--line-light);
+}
+.fact-box-head b{
+  font-family:var(--font-cond);
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--ink);
+}
+.fact-status{
+  font-family:var(--font-cond);
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--ok);
+  background:var(--ok-bg);
+  border:1px solid var(--ok-line);
+  padding:2px 8px;
+}
+.fact-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:10px;
+}
+.fact-list li{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:14px;
+  font-size:13.5px;
+  padding-bottom:10px;
+  border-bottom:1px solid #f0f0f0;
+}
+.fact-list li:last-child{padding-bottom:0;border-bottom:0}
+.fact-list span{color:var(--muted)}
+.fact-list strong{color:var(--ink);font-weight:700;text-align:right}
 
-/* ---------- Interactive Controls Explorer ---------- */
-.ctrl-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
-.ctrl-tabs{display:flex;gap:7px;flex-wrap:wrap}
-.ctrl-tab{border:1px solid #cbd5e1;background:#fff;color:var(--navy2);padding:7px 13px;border-radius:8px;font-family:var(--font-cond);font-size:12.5px;font-weight:700;letter-spacing:.03em;cursor:pointer;transition:all .15s}
-.ctrl-tab:hover{background:var(--sky);border-color:#7dd3fc;color:#0369a1}
-.ctrl-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
-.ctrl-search{position:relative;min-width:240px;flex:0 1 300px}
-.ctrl-search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:#94a3b8;pointer-events:none}
-.ctrl-search input{width:100%;height:38px;border:1px solid #cbd5e1;border-radius:8px;padding:0 12px 0 34px;font:400 13.5px var(--font-sans);color:var(--ink);background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
-.ctrl-search input:focus{border-color:#0284c7;box-shadow:0 0 0 3px rgba(2,132,199,.12)}
+/* =========================================================
+   SECTIONS (Clean White & Soft Neutral Alternating Bands)
+   ========================================================= */
+section{padding:56px 0}
+section.band{background:var(--band);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+section.band-soft{background:var(--band-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{
+  max-width:780px;
+  margin-bottom:32px;
+}
+.sec-head .kicker{margin-bottom:6px}
+.sec-head h2{
+  margin:0;
+  font-family:var(--font-cond);
+  font-size:clamp(26px,3.1vw,34px);
+  font-weight:700;
+  line-height:1.15;
+  color:var(--ink);
+}
+.sec-head h2::after{
+  content:"";
+  display:block;
+  width:56px;
+  height:3px;
+  background:var(--un-blue);
+  margin:12px 0 14px;
+}
+.sec-head p{
+  margin:0;
+  font-size:15.5px;
+  color:var(--muted);
+  line-height:1.65;
+}
 
-.ctrl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.ctrl-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s}
-.ctrl-card:hover{border-color:#bae6fd;box-shadow:0 12px 28px -18px rgba(2,132,199,.25)}
+/* Compliance Alignment Cards */
+.align-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.align-card{
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-top:3px solid var(--un-blue);
+  padding:22px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.align-tag{
+  display:inline-block;
+  width:fit-content;
+  font-family:var(--font-cond);
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--ok);
+  background:var(--ok-bg);
+  border:1px solid var(--ok-line);
+  padding:2px 8px;
+}
+.align-card h3{
+  margin:0;
+  font-family:var(--font-cond);
+  font-size:18px;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.25;
+}
+.align-card p{
+  margin:0;
+  font-size:13.5px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+/* =========================================================
+   INTERACTIVE CONTROLS DIRECTORY (UN.org Underlined Tabs)
+   ========================================================= */
+.ctrl-toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:16px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+  margin-bottom:26px;
+  padding-bottom:0;
+}
+.ctrl-tabs{
+  display:flex;
+  gap:4px;
+  flex-wrap:wrap;
+}
+.ctrl-tab{
+  border:0;
+  border-bottom:3px solid transparent;
+  background:none;
+  padding:10px 14px 11px;
+  margin-bottom:-1px;
+  font-family:var(--font-cond);
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  color:var(--muted);
+  cursor:pointer;
+  transition:color .15s,border-color .15s,background .15s;
+}
+.ctrl-tab:hover{color:var(--ink);background:#f7f9fb}
+.ctrl-tab.active{color:var(--un-blue-dark);border-bottom-color:var(--un-blue)}
+.ctrl-search{
+  position:relative;
+  min-width:240px;
+  flex:0 1 300px;
+  margin-bottom:8px;
+}
+.ctrl-search svg{
+  position:absolute;
+  left:11px;
+  top:50%;
+  transform:translateY(-50%);
+  width:15px;
+  height:15px;
+  color:#767676;
+  pointer-events:none;
+}
+.ctrl-search input{
+  width:100%;
+  height:38px;
+  border:1px solid #bfbfbf;
+  border-radius:2px;
+  padding:0 12px 0 34px;
+  font:400 13.5px var(--font-sans);
+  color:var(--ink);
+  background:#ffffff;
+  outline:none;
+}
+.ctrl-search input:focus{border-color:var(--un-blue);box-shadow:0 0 0 2px rgba(0,158,219,.18)}
+
+.ctrl-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.ctrl-card{
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-top:2px solid #cccccc;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  transition:border-top-color .15s,box-shadow .15s;
+}
+.ctrl-card:hover{
+  border-top-color:var(--un-blue);
+  box-shadow:0 4px 14px rgba(0,0,0,.05);
+}
 .ctrl-card[hidden]{display:none}
-.ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ctrl-cat{font-family:var(--font-cond);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0369a1;background:#f0f9ff;border:1px solid #bae6fd;padding:2px 8px;border-radius:999px}
-.ctrl-state{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ok)}
-.ctrl-state::before{content:"";width:7px;height:7px;border-radius:50%;background:#10b981}
-.ctrl-card h3{margin:0;font-size:15.5px;color:var(--navy2);line-height:1.3}
-.ctrl-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.58;flex:1}
-.ctrl-proof{padding-top:10px;border-top:1px solid #f1f5f9;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:#64748b}
-.ctrl-empty{grid-column:1/-1;text-align:center;padding:34px 20px;background:#fff;border:1px dashed #cbd5e1;border-radius:12px;color:var(--muted);font-size:14px}
+.ctrl-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.ctrl-cat{
+  font-family:var(--font-cond);
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--un-blue-dark);
+}
+.ctrl-state{
+  font-family:var(--font-cond);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--ok);
+  background:var(--ok-bg);
+  border:1px solid var(--ok-line);
+  padding:1px 7px;
+}
+.ctrl-card h3{
+  margin:0;
+  font-family:var(--font-cond);
+  font-size:17.5px;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.25;
+}
+.ctrl-card p{
+  margin:0;
+  font-size:13.5px;
+  color:var(--muted);
+  line-height:1.6;
+  flex:1;
+}
+.ctrl-proof{
+  padding-top:10px;
+  border-top:1px solid var(--line-light);
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  align-items:center;
+  font-size:11.5px;
+  color:var(--subtle);
+}
+.ctrl-empty{
+  grid-column:1/-1;
+  text-align:center;
+  padding:32px 20px;
+  background:#f7f9fb;
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-size:14.5px;
+}
 
-/* ---------- Two-Column Technical Cards (Privacy & Headers) ---------- */
-.split-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
-.panel-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px -18px rgba(4,30,66,.18)}
-.panel-head{background:var(--navy);color:#fff;padding:16px 20px;border-bottom:3px solid #009edb;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.panel-head h3{margin:0;font-family:var(--font-cond);font-size:16px;letter-spacing:.05em;text-transform:uppercase}
-.panel-head span{font-family:var(--font-mono);font-size:11px;color:#7dd3fc}
-.panel-body{padding:20px}
-
-.data-list{display:grid;gap:12px}
-.data-row{display:flex;gap:12px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid #f1f5f9}
+/* =========================================================
+   DATA MINIMIZATION & HTTP HEADERS (Editorial 2-Col)
+   ========================================================= */
+.split-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:24px;
+  align-items:start;
+}
+.brief-box{
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-top:3px solid var(--un-blue);
+}
+.brief-head{
+  padding:16px 22px;
+  background:#fafafa;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brief-head h3{
+  margin:0;
+  font-family:var(--font-cond);
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  color:var(--ink);
+}
+.brief-head span{
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  color:var(--un-blue-dark);
+  font-weight:600;
+}
+.brief-body{padding:20px 22px}
+.data-list{display:grid;gap:14px}
+.data-row{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line-light);
+}
 .data-row:last-child{padding-bottom:0;border-bottom:0}
-.data-mark{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:800;flex-shrink:0;margin-top:1px}
-.data-mark.no{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
-.data-mark.yes{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
-.data-row b{display:block;font-size:13.5px;color:var(--navy2);margin-bottom:2px}
-.data-row span{display:block;font-size:12.5px;color:var(--muted);line-height:1.5}
+.data-mark{
+  width:24px;
+  height:24px;
+  display:grid;
+  place-items:center;
+  font-size:12px;
+  font-weight:700;
+  flex-shrink:0;
+  margin-top:2px;
+  border-radius:2px;
+}
+.data-mark.no{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad-line)}
+.data-mark.yes{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-line)}
+.data-row b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}
+.data-row span{display:block;font-size:13px;color:var(--muted);line-height:1.55}
 
-.hdr-list{display:grid;gap:9px}
-.hdr-item{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.hdr-item b{display:block;font-family:var(--font-mono);font-size:12px;color:#092653;margin-bottom:3px}
-.hdr-item span{display:block;font-size:12px;color:var(--muted);line-height:1.45}
+.hdr-list{display:grid;gap:12px}
+.hdr-item{
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line-light);
+}
+.hdr-item:last-child{padding-bottom:0;border-bottom:0}
+.hdr-item b{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  color:var(--ink);
+  margin-bottom:3px;
+}
+.hdr-item span{
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.5;
+}
 
-/* ---------- RBAC Table ---------- */
-.tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px -18px rgba(4,30,66,.16)}
-table.trust-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:780px}
-table.trust-tbl thead th{background:var(--navy);color:#fff;text-align:left;padding:13px 16px;font-family:var(--font-cond);font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-bottom:3px solid #009edb}
-table.trust-tbl tbody td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:#334155}
-table.trust-tbl tbody tr:last-child td{border-bottom:0}
-table.trust-tbl tbody tr:hover{background:#f8fafc}
-.role-name{font-weight:700;color:var(--navy2);display:block;margin-bottom:4px}
-.badge-s{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
-.badge-ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
-.badge-blue{background:#f0f9ff;color:#0369a1;border:1px solid #bae6fd}
-.badge-amber{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
-.badge-no{background:#f8fafc;color:#94a3b8;border:1px solid #e2e8f0}
+/* =========================================================
+   UN INSTITUTIONAL TABLES (RBAC & SUB-PROCESSORS)
+   ========================================================= */
+.tbl-wrap{
+  overflow-x:auto;
+  background:#ffffff;
+  border:1px solid var(--line);
+}
+table.un-tbl{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13.5px;
+  min-width:780px;
+}
+table.un-tbl thead th{
+  background:#f2f2f2;
+  color:var(--ink);
+  text-align:left;
+  padding:13px 16px;
+  font-family:var(--font-cond);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  border-bottom:3px solid var(--un-blue);
+}
+table.un-tbl tbody td{
+  padding:13px 16px;
+  border-bottom:1px solid var(--line-light);
+  vertical-align:top;
+  color:var(--ink-2);
+}
+table.un-tbl tbody tr:last-child td{border-bottom:0}
+table.un-tbl tbody tr:hover{background:#f7f9fb}
+.role-name{
+  font-weight:700;
+  color:var(--ink);
+  display:block;
+  margin-bottom:4px;
+}
+.tag{
+  display:inline-block;
+  font-family:var(--font-cond);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.03em;
+  padding:2px 8px;
+  border-radius:2px;
+  white-space:nowrap;
+}
+.tag-ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-line)}
+.tag-blue{background:var(--un-sky);color:var(--un-blue-dark);border:1px solid var(--un-sky-border)}
+.tag-warn{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-line)}
+.tag-muted{background:#f2f2f2;color:#666666;border:1px solid #d9d9d9}
 
-/* ---------- CI/CD & Verification Strip ---------- */
-.ci-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.ci-card{background:#fff;border:1px solid var(--line);border-left:4px solid #009edb;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
-.ci-card .ci-meta{font-family:var(--font-mono);font-size:11px;color:#0369a1;font-weight:600}
-.ci-card h3{margin:0;font-size:15.5px;color:var(--navy2)}
-.ci-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+/* =========================================================
+   VERIFICATION & CONTINUITY GRID
+   ========================================================= */
+.ci-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.ci-card{
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-left:4px solid var(--un-blue);
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.ci-meta{
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  color:var(--un-blue-dark);
+  font-weight:600;
+}
+.ci-card h3{
+  margin:0;
+  font-family:var(--font-cond);
+  font-size:17.5px;
+  font-weight:700;
+  color:var(--ink);
+}
+.ci-card p{
+  margin:0;
+  font-size:13.5px;
+  color:var(--muted);
+  line-height:1.6;
+}
 
-/* ---------- Security FAQ ---------- */
-.faq{max-width:820px;display:grid;gap:10px}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;transition:border-color .15s}
-.faq details[open]{border-color:#7dd3fc}
-.faq summary{list-style:none;cursor:pointer;padding:15px 18px;font-weight:700;font-size:14.5px;color:var(--navy2);display:flex;justify-content:space-between;align-items:center;gap:12px}
+/* =========================================================
+   EDITORIAL FAQ ACCORDION
+   ========================================================= */
+.faq{
+  max-width:860px;
+  border-top:1px solid var(--line);
+}
+.faq details{
+  border-bottom:1px solid var(--line);
+  background:#ffffff;
+}
+.faq summary{
+  list-style:none;
+  cursor:pointer;
+  padding:18px 4px;
+  font-family:var(--font-cond);
+  font-size:18px;
+  font-weight:700;
+  color:var(--ink);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:20px;color:#009edb;font-weight:500;transition:transform .2s;flex-shrink:0}
+.faq summary:hover{color:var(--un-blue-dark)}
+.faq summary::after{
+  content:"+";
+  font-family:var(--font-sans);
+  font-size:22px;
+  font-weight:400;
+  color:var(--un-blue);
+  flex-shrink:0;
+  transition:transform .2s;
+}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq .a{padding:0 18px 16px;font-size:13.5px;color:var(--muted);line-height:1.62}
+.faq .a{
+  padding:0 4px 18px;
+  font-size:14.5px;
+  color:var(--muted);
+  line-height:1.68;
+}
 
-/* ---------- Footer ---------- */
-footer{background:#04132c;color:#94a3b8;padding:42px 0 30px;font-size:13px;border-top:3px solid #009edb}
-.foot-in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.foot-links{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
-.foot-links a{color:#cbd5e1}
+/* =========================================================
+   UN.ORG INSTITUTIONAL FOOTER (Dark Charcoal #333333)
+   ========================================================= */
+footer{
+  background:#333333;
+  color:#d9d9d9;
+  border-top:4px solid var(--un-blue);
+  font-size:13px;
+}
+.foot-top{
+  padding:34px 0 26px;
+  border-bottom:1px solid #4d4d4d;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.foot-brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  color:#ffffff;
+}
+.foot-brand img{height:40px;width:auto;filter:brightness(0) invert(1)}
+.foot-brand b{
+  display:block;
+  font-family:var(--font-cond);
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.foot-brand small{
+  display:block;
+  font-size:12px;
+  color:#cccccc;
+}
+.foot-links{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  font-family:var(--font-cond);
+  font-size:13.5px;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.foot-links a{color:#ffffff}
 .foot-links a:hover{color:#7dd3fc;text-decoration:underline}
+.foot-bottom{
+  padding:18px 0 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+  font-size:12.5px;
+  color:#bdbdbd;
+}
+.foot-bottom a{color:#ffffff;font-weight:600}
 
-/* ---------- Responsive ---------- */
-@media (max-width:1080px){
-  .posture-grid{grid-template-columns:repeat(3,1fr)}
+/* =========================================================
+   RESPONSIVE & PRINT
+   ========================================================= */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
   .align-grid{grid-template-columns:repeat(2,1fr)}
   .ctrl-grid{grid-template-columns:repeat(2,1fr)}
+  .split-grid{grid-template-columns:1fr}
+  .ci-grid{grid-template-columns:repeat(2,1fr)}
 }
-@media (max-width:880px){
-  .links{display:none}
-  .split-grid,.ci-grid{grid-template-columns:1fr}
-}
-@media (max-width:620px){
-  .un-motto,.brand small{display:none}
-  .posture-grid,.align-grid,.ctrl-grid{grid-template-columns:1fr}
-  .hero{padding:44px 0 40px}
-  section{padding:44px 0}
+@media (max-width:680px){
+  .un-mast-right{align-items:flex-start}
+  .un-emblem-box{border-right:0;padding-right:0}
+  .un-lockup{flex-direction:column;align-items:flex-start;gap:10px}
+  .un-nav-tag{display:none}
+  .hero-editorial{padding-left:16px}
+  .align-grid,.ctrl-grid,.ci-grid{grid-template-columns:1fr}
+  section{padding:42px 0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{
   @page{size:A4;margin:10mm 12mm}
-  header,.hero-actions,.ctrl-toolbar,footer{display:none!important}
-  body{background:#fff!important;color:#0f172a!important;font-size:9.5pt}
-  .hero{background:#fff!important;color:#041e42!important;padding:0 0 12px!important;border-bottom:2px solid #009edb!important}
-  .hero::after{display:none!important}
-  .hero h1 em{color:#009edb!important;-webkit-text-fill-color:#009edb!important}
-  .hero p.lead,.posture-card span{color:#475569!important}
-  .posture-card{background:#f8fafc!important;border-color:#cbd5e1!important}
-  .posture-card b{color:#041e42!important}
-  section{padding:16px 0!important}
-  .ctrl-card,.align-card,.ci-card,.panel-card{break-inside:avoid;box-shadow:none!important}
+  .un-brandbar,.un-navwrap,.mast-actions,.hero-btns,.ctrl-toolbar,footer{display:none!important}
+  body{font-size:9.5pt;line-height:1.45}
+  .un-masthead-in{padding:0 0 10px!important}
+  .hero{background:#fff!important;padding:12px 0!important}
+  section{padding:16px 0!important;background:#fff!important}
+  .align-card,.ctrl-card,.ci-card,.brief-box,.fact-box{break-inside:avoid;box-shadow:none!important}
   .ctrl-card[hidden]{display:flex!important}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 
-<header id="top">
-  <div class="un-topbar">
-    <div class="wrap un-topbar-in">
-      <a href="https://www.un.org/en/" target="_blank" rel="noopener" class="un-welcome">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 3 10.5h2.5V20h5v-5.5h3V20h5v-9.5H21L12 3z"/></svg>
-        <span>Welcome to the United Nations</span>
-      </a>
-      <div class="un-top-right">
-        <span class="un-motto">Peace, dignity and equality on a healthy planet</span>
-        <div class="un-lang" role="group" aria-label="Language">
-          <button type="button" class="un-lang-btn active" data-set-lang="en">EN</button>
-          <span class="un-lang-sep">|</span>
-          <button type="button" class="un-lang-btn" data-set-lang="fr">FR</button>
-        </div>
+<!-- UN.ORG TOP BRAND BAR -->
+<div class="un-brandbar">
+  <div class="wrap un-brandbar-in">
+    <a href="https://www.un.org/en/" target="_blank" rel="noopener" class="un-welcome">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 3 10.5h2.5V20h5v-5.5h3V20h5v-9.5H21L12 3z"/></svg>
+      <span>Welcome to the United Nations</span>
+    </a>
+    <div class="un-lang-bar" role="group" aria-label="Language">
+      <button type="button" class="un-lang-btn active" data-set-lang="en">English</button>
+      <button type="button" class="un-lang-btn" data-set-lang="fr">Français</button>
+    </div>
+  </div>
+</div>
+
+<!-- UN.ORG WHITE MASTHEAD -->
+<header class="un-masthead">
+  <div class="wrap un-masthead-in">
+    <a class="un-lockup" href="/">
+      <div class="un-emblem-box">
+        <img src="un-emblem.svg" alt="United Nations">
+        <div class="un-emblem-wordmark">United<br>Nations</div>
+      </div>
+      <div class="un-site-id">
+        <b id="siteTitle">UN House Abuja</b>
+        <span id="siteSub">Visitor Management System · Security Trust Center</span>
+      </div>
+    </a>
+    <div class="un-mast-right">
+      <div class="un-motto">Peace, dignity and equality on a healthy planet</div>
+      <div class="mast-actions">
+        <a class="un-btn un-btn-out" href="/" id="navPortalBtn">← Visitor Portal</a>
+        <button type="button" class="un-btn un-btn-pri" onclick="window.print()" id="navPrintBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print Brief</span>
+        </button>
       </div>
     </div>
   </div>
-  <div class="wrap nav">
-    <a class="brand" href="/">
-      <img src="un-emblem.svg" alt="United Nations">
-      <div><b>UN House Abuja</b><small>Security Trust Center</small></div>
-    </a>
-    <nav class="links" aria-label="Trust Center">
+</header>
+
+<!-- UN.ORG SIGNATURE NAVIGATION STRIP -->
+<nav class="un-navwrap" aria-label="Security Trust Center Navigation">
+  <div class="wrap un-nav">
+    <div class="un-nav-links">
       <a href="#alignment">Compliance</a>
-      <a href="#controls">Controls</a>
+      <a href="#controls">Security Controls</a>
       <a href="#privacy">Privacy &amp; Headers</a>
       <a href="#rbac">RBAC Matrix</a>
       <a href="#subprocessors">Sub-Processors</a>
       <a href="#verification">Verification</a>
       <a href="#faq">FAQ</a>
-    </nav>
-    <div class="nav-right">
-      <a class="pill pill-ghost" href="/" id="navPortalBtn">← Visitor portal</a>
-      <button type="button" class="pill pill-pri" onclick="window.print()" id="navPrintBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-        <span>Print brief</span>
-      </button>
     </div>
+    <span class="un-nav-tag" id="navTag">UNDSS Security Level 2</span>
   </div>
-</header>
+</nav>
 
-<main>
-  <!-- HERO -->
+<main id="main">
+  <!-- EDITORIAL HERO -->
   <section class="hero">
     <div class="wrap">
-      <div class="hero-top">
-        <div class="hero-copy">
-          <div class="trust-badge"><i></i><span id="heroBadge">Security Architecture &amp; Controls Verified in Code</span></div>
-          <h1 id="heroTitle">Security &amp; Privacy<br><em>Trust Center.</em></h1>
-          <p class="lead" id="heroLead">Full transparency into how the UN House Abuja Visitor Management System protects visitor privacy, enforces server-side UNDSS access controls, prevents unauthorized entry, and maintains an immutable audit trail.</p>
-        </div>
-        <div class="hero-actions">
-          <a class="pill pill-pri" href="#controls" id="heroExploreBtn">Explore security controls →</a>
-          <a class="pill pill-ghost" href="app.html?rules" id="heroRulesBtn">Visitor rules</a>
-        </div>
-      </div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/" id="bcHome">Home</a>
+        <span class="sep">/</span>
+        <span id="bcCurrent">Security Trust Center</span>
+      </nav>
 
-      <div class="posture-grid">
-        <div class="posture-card"><b id="kpi1T">Server-Enforced RBAC</b><span id="kpi1S">9-role least-privilege &amp; dual-control rules in Firestore</span></div>
-        <div class="posture-card"><b id="kpi2T">Zero Cloud ID Scans</b><span id="kpi2S">Physical ID checked in person — never photographed or stored</span></div>
-        <div class="posture-card"><b id="kpi3T">Immutable Audit Trail</b><span id="kpi3S">Server-only /audit log; browser writes &amp; deletes blocked</span></div>
-        <div class="posture-card"><b id="kpi4T">Auto Watchlist Gate</b><span id="kpi4S">Server-side screening blocks flagged entry at database level</span></div>
-        <div class="posture-card"><b id="kpi5T">TLS 1.3 &amp; Strict CSP</b><span id="kpi5S">DENY framing, nosniff, restricted connect &amp; script origins</span></div>
-        <div class="posture-card"><b id="kpi6T">3-Dependency Backend</b><span id="kpi6S">Node.js 22 Functions + CodeQL &amp; Semgrep SAST pipelines</span></div>
+      <div class="hero-grid">
+        <div class="hero-editorial">
+          <div class="kicker" id="heroKicker">Information Security &amp; Data Protection</div>
+          <h1 id="heroTitle">Security &amp; Privacy Trust Center</h1>
+          <p class="lead" id="heroLead">Transparent documentation of the technical, cryptographic, and governance controls protecting visitors, UN staff hosts, and compound security operations at United Nations House, Abuja.</p>
+          <div class="hero-btns">
+            <a class="un-btn un-btn-pri" href="#controls" id="heroExploreBtn">Explore Security Controls</a>
+            <a class="un-btn un-btn-out" href="app.html?rules" id="heroRulesBtn">Read Visitor Rules</a>
+          </div>
+        </div>
+
+        <aside class="fact-box" aria-label="Security Posture Summary">
+          <div class="fact-box-head">
+            <b id="factHead">Verified Posture Summary</b>
+            <span class="fact-status" id="factStatus">Code-Verified</span>
+          </div>
+          <ul class="fact-list">
+            <li><span id="f1L">Access Control</span><strong id="f1V">9-Role Server RBAC + Dual Control</strong></li>
+            <li><span id="f2L">Photo ID Privacy</span><strong id="f2V">Zero Cloud Scans (Physical Only)</strong></li>
+            <li><span id="f3L">Audit Logging</span><strong id="f3V">Immutable Server-Only /audit</strong></li>
+            <li><span id="f4L">Transport &amp; Storage</span><strong id="f4V">TLS 1.3 · AES-256 · Strict CSP</strong></li>
+            <li><span id="f5L">Backend Footprint</span><strong id="f5V">Node.js 22 · 3 Dependencies</strong></li>
+            <li><span id="f6L">External Trackers</span><strong id="f6V">None (Zero Analytics / Geo-IP)</strong></li>
+          </ul>
+        </aside>
       </div>
     </div>
   </section>
 
   <!-- COMPLIANCE & GOVERNANCE ALIGNMENT -->
-  <section id="alignment">
+  <section class="band" id="alignment">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow" id="alignEyebrow">Governance &amp; Standards</div>
-        <h2 id="alignTitle">Designed for UN compound security &amp; data protection.</h2>
-        <p id="alignSub">Every architectural decision in UN House Abuja VMS maps directly to physical UNDSS gate procedures, data minimization mandates, and modern application security standards.</p>
+        <div class="kicker" id="alignEyebrow">Governance &amp; Regulatory Alignment</div>
+        <h2 id="alignTitle">Built around UN data protection and compound security standards</h2>
+        <p id="alignSub">Every architectural safeguard maps directly to physical UNDSS gate protocols, UN privacy principles, and verifiable OWASP application security controls.</p>
       </div>
 
       <div class="align-grid">
-        <div class="align-card">
+        <article class="align-card">
           <span class="align-tag" id="al1Tag">Enforced</span>
-          <h3 id="al1T">UN HLCM Data Privacy Principles</h3>
-          <p id="al1P">Strict purpose limitation, minimal data collection (no ID scans or biometrics), host tenant isolation, and automated 365-day record retention purges.</p>
-        </div>
-        <div class="align-card">
+          <h3 id="al1T">UN HLCM Privacy Principles</h3>
+          <p id="al1P">Purpose limitation, strict data minimization (zero ID scans or biometrics), host tenant isolation, and scheduled 365-day retention purges.</p>
+        </article>
+        <article class="align-card">
           <span class="align-tag" id="al2Tag">Enforced</span>
           <h3 id="al2T">Nigeria Data Protection Act (NDPA 2023)</h3>
-          <p id="al2P">Cryptographic SHA-256 hashing of sensitive pass &amp; invite lock tokens, transparent visitor rules acknowledgment, and scheduled erasure of historical records.</p>
-        </div>
-        <div class="align-card">
+          <p id="al2P">Cryptographic SHA-256 hashing of invite lock proofs and pass contacts, transparent visitor rules consent, and automated historical data deletion.</p>
+        </article>
+        <article class="align-card">
           <span class="align-tag" id="al3Tag">Enforced</span>
-          <h3 id="al3T">UNDSS Compound Security (Level 2)</h3>
-          <p id="al3P">Four-station physical verification, independent approval separation of duties, real-time watchlist blocking, forensic geo-IP telemetry, and instant session lockout.</p>
-        </div>
-        <div class="align-card">
+          <h3 id="al3T">UNDSS Security Level 2</h3>
+          <p id="al3P">Four-station verification, separation of duties on approvals, database-enforced watchlist admission blocking, and server-side account lockouts.</p>
+        </article>
+        <article class="align-card">
           <span class="align-tag" id="al4Tag">Automated CI</span>
-          <h3 id="al4T">OWASP Top 10 &amp; SAST Hygiene</h3>
-          <p id="al4P">Context-aware XSS escaping, strict Content-Security-Policy, timing-safe API key verification, and automated CodeQL + Semgrep security scans.</p>
-        </div>
+          <h3 id="al4T">OWASP Top 10 &amp; SAST</h3>
+          <p id="al4P">Context-aware HTML escaping, strict Content-Security-Policy, timing-safe API authentication, and automated CodeQL + Semgrep security scans.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- INTERACTIVE CONTROLS EXPLORER -->
-  <section class="alt" id="controls">
+  <!-- INTERACTIVE CONTROLS DIRECTORY -->
+  <section id="controls">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow" id="ctrlEyebrow">Implemented Security Controls</div>
-        <h2 id="ctrlTitle">Verifiable controls across every layer of the stack.</h2>
-        <p id="ctrlSub">Filter by security domain or search any control to inspect the exact enforcement mechanism active in the UNVMS codebase.</p>
+        <div class="kicker" id="ctrlEyebrow">Control Directory</div>
+        <h2 id="ctrlTitle">Verifiable controls implemented across every layer</h2>
+        <p id="ctrlSub">Filter by security domain or search by keyword to review the exact enforcement mechanism active in the UNVMS codebase.</p>
       </div>
 
       <div class="ctrl-toolbar">
@@ -336,123 +1070,118 @@ footer{background:#04132c;color:#94a3b8;padding:42px 0 30px;font-size:13px;borde
           <button type="button" class="ctrl-tab" data-filter="identity" id="tabIdentity">Identity &amp; RBAC</button>
           <button type="button" class="ctrl-tab" data-filter="privacy" id="tabPrivacy">Data Privacy</button>
           <button type="button" class="ctrl-tab" data-filter="threat" id="tabThreat">Threat &amp; Audit</button>
-          <button type="button" class="ctrl-tab" data-filter="infra" id="tabInfra">App &amp; Infrastructure</button>
-          <button type="button" class="ctrl-tab" data-filter="resilience" id="tabResilience">CI/CD &amp; Resilience</button>
+          <button type="button" class="ctrl-tab" data-filter="infra" id="tabInfra">App &amp; Infra</button>
+          <button type="button" class="ctrl-tab" data-filter="resilience" id="tabResilience">Resilience</button>
         </div>
         <div class="ctrl-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="ctrlSearch" placeholder="Search controls (e.g. SHA-256, watchlist, CSP…)" aria-label="Search security controls">
+          <input type="search" id="ctrlSearch" placeholder="Search controls (SHA-256, watchlist, CSP…)" aria-label="Search security controls">
         </div>
       </div>
 
       <div class="ctrl-grid" id="ctrlGrid">
-        <!-- Identity & RBAC -->
         <article class="ctrl-card" data-cat="identity">
           <div class="ctrl-head"><span class="ctrl-cat">Identity &amp; RBAC</span><span class="ctrl-state">Active</span></div>
           <h3>Passwordless Verified-Email Sign-In</h3>
-          <p>Eliminates password reuse and credential stuffing by issuing single-use 15-minute cryptographic email links via Firebase Auth. Server rules require <code>email_verified == true</code> and verified domain allowlisting.</p>
+          <p>Eliminates password storage and credential reuse via 15-minute single-use Firebase Auth email links. Server rules require <code>email_verified == true</code> and strict email allowlisting.</p>
           <div class="ctrl-proof"><code>firestore.rules</code> <code>login.html</code></div>
         </article>
 
         <article class="ctrl-card" data-cat="identity">
           <div class="ctrl-head"><span class="ctrl-cat">Identity &amp; RBAC</span><span class="ctrl-state">Active</span></div>
           <h3>Dual-Control Approval Separation</h3>
-          <p>No staff member — including approvers or administrators — can approve or reject their own visitor or contractor access request. Enforced directly at the database layer so client tampering cannot bypass it.</p>
+          <p>No staff member — including approvers or administrators — can approve or reject their own visitor or contractor request. Enforced server-side so browser tampering cannot bypass it.</p>
           <div class="ctrl-proof"><code>o().requestedByUid != request.auth.uid</code></div>
         </article>
 
         <article class="ctrl-card" data-cat="identity">
           <div class="ctrl-head"><span class="ctrl-cat">Identity &amp; RBAC</span><span class="ctrl-state">Active</span></div>
           <h3>Strict Host Tenant Isolation</h3>
-          <p>UN staff hosts can only view and manage visitors they personally requested or are hosting. Compound-wide visitor records, watchlists, and forensic logs remain inaccessible to host accounts.</p>
+          <p>UN staff hosts can only read and manage visitors they registered or are hosting. Compound-wide logs, watchlists, and other agencies' visitors remain inaccessible.</p>
           <div class="ctrl-proof"><code>firestore.rules · /visitors</code></div>
         </article>
 
         <article class="ctrl-card" data-cat="identity">
           <div class="ctrl-head"><span class="ctrl-cat">Identity &amp; RBAC</span><span class="ctrl-state">Active</span></div>
           <h3>Single-Write Admin Bootstrap Lock</h3>
-          <p>The initial administrator record in <code>config/setup</code> can only be created once and can never be overwritten or deleted, preventing privilege takeover or self-demotion lockouts.</p>
+          <p>The initial administrator record in <code>config/setup</code> is write-once and immutable, preventing unauthorized admin takeover or self-demotion lockouts.</p>
           <div class="ctrl-proof"><code>!exists(setupPath())</code></div>
         </article>
 
-        <!-- Data Privacy -->
         <article class="ctrl-card" data-cat="privacy">
           <div class="ctrl-head"><span class="ctrl-cat">Data Privacy</span><span class="ctrl-state">Active</span></div>
           <h3>Zero Cloud ID Scanning Policy</h3>
-          <p>Government photo IDs (NIN, passport, driver's licence, diplomatic ID) are inspected physically at Station 2 and held securely on-site until checkout. No ID images or scans are uploaded or stored.</p>
-          <div class="ctrl-proof"><span>Station 2 Custody Protocol</span></div>
+          <p>Government photo IDs (NIN, passport, driver's licence, diplomatic ID) are inspected physically at Station 2 and retained securely on-site until checkout. No scans are uploaded.</p>
+          <div class="ctrl-proof"><span>Station 2 Physical Custody</span></div>
         </article>
 
         <article class="ctrl-card" data-cat="privacy">
           <div class="ctrl-head"><span class="ctrl-cat">Data Privacy</span><span class="ctrl-state">Active</span></div>
           <h3>SHA-256 Invite Lock &amp; Pass Hashing</h3>
-          <p>Locked pre-registration invites store only a SHA-256 hash of the guest's normalized email or phone, verified server-side on submission. Digital QR passes use 40-char hex entropy and hashed contact proofs.</p>
+          <p>Locked pre-registration invites store only a SHA-256 hash of the guest's email or phone, verified server-side on submission. QR passes use 40-char hex entropy and hashed contact proofs.</p>
           <div class="ctrl-proof"><code>hashing.sha256()</code> <code>crypto.randomBytes(20)</code></div>
         </article>
 
         <article class="ctrl-card" data-cat="privacy">
           <div class="ctrl-head"><span class="ctrl-cat">Data Privacy</span><span class="ctrl-state">Active</span></div>
           <h3>Automated 365-Day Retention Purge</h3>
-          <p>A scheduled Cloud Function runs daily at 02:00 WAT (<code>Africa/Lagos</code>) to automatically purge checked-out and rejected visit records older than the configured retention period, logging each sweep to <code>/audit</code>.</p>
+          <p>Scheduled Cloud Function runs daily at 02:00 WAT (<code>Africa/Lagos</code>) to purge checked-out and rejected visit records older than the configured retention period, logging each sweep to <code>/audit</code>.</p>
           <div class="ctrl-proof"><code>functions/index.js · retention</code></div>
         </article>
 
-        <!-- Threat & Audit -->
         <article class="ctrl-card" data-cat="threat">
           <div class="ctrl-head"><span class="ctrl-cat">Threat &amp; Audit</span><span class="ctrl-state">Active</span></div>
           <h3>Server-Side Automated Watchlist Screening</h3>
-          <p>Cloud Functions automatically normalize accents and aliases to screen every newly created visit and sweep active visits whenever the watchlist updates. Flagged visitors are blocked at the database rule level.</p>
+          <p>Cloud Functions normalize accents and aliases to screen every new visit and sweep active visits on watchlist updates. Flagged visitors are blocked at the database rule level.</p>
           <div class="ctrl-proof"><code>watchlistOnCreate</code> <code>watchlistSweep</code></div>
         </article>
 
         <article class="ctrl-card" data-cat="threat">
           <div class="ctrl-head"><span class="ctrl-cat">Threat &amp; Audit</span><span class="ctrl-state">Active</span></div>
           <h3>Tamper-Proof Immutable Audit Trail</h3>
-          <p>Every visit mutation triggers a server-side Cloud Function writing to <code>/audit</code> with actor identity, role, and before/after diffs. Browser clients have zero write or delete permissions on <code>/audit</code>.</p>
+          <p>Every visit mutation triggers a server-side Cloud Function writing actor identity, role, and diffs to <code>/audit</code>. Browser clients have zero write or delete permissions.</p>
           <div class="ctrl-proof"><code>auditVisitors</code> <code>allow write: if false</code></div>
         </article>
 
         <article class="ctrl-card" data-cat="threat">
           <div class="ctrl-head"><span class="ctrl-cat">Threat &amp; Audit</span><span class="ctrl-state">Active</span></div>
           <h3>Append-Only Visit Activity Logs</h3>
-          <p>Station event logs embedded on each visitor record are strictly append-only. Firestore rules verify previous entries are untouched, actor UID/role matches the caller, and timestamps fall within valid bounds.</p>
+          <p>Station event logs embedded on each visitor record are strictly append-only. Firestore rules verify prior entries are untouched, actor UID/role matches the caller, and timestamps are bounded.</p>
           <div class="ctrl-proof"><code>logAppended()</code> <code>entryOk()</code></div>
         </article>
 
         <article class="ctrl-card" data-cat="threat">
           <div class="ctrl-head"><span class="ctrl-cat">Threat &amp; Audit</span><span class="ctrl-state">Active</span></div>
-          <h3>UNDSS Forensic Logging &amp; Server-Enforced Lockout</h3>
-          <p>Logs staff sessions (device, browser/OS, timezone, off-hours anomaly detection) with UID ownership binding and zero third-party geo-IP leaks. FSM admins can suspend accounts server-side via <code>accessBlocks/{uid}</code> enforced directly inside <code>isStaff()</code>.</p>
+          <h3>UNDSS Forensic Logging &amp; Server Lockout</h3>
+          <p>Records staff sessions with strict UID ownership binding and zero external geo-IP trackers. FSM admins suspend accounts server-side via <code>accessBlocks/{uid}</code> enforced inside <code>isStaff()</code>.</p>
           <div class="ctrl-proof"><code>isNotBlocked()</code> <code>/accessLogs</code> <code>/accessBlocks</code></div>
         </article>
 
-        <!-- App & Infrastructure -->
         <article class="ctrl-card" data-cat="infra">
-          <div class="ctrl-head"><span class="ctrl-cat">App &amp; Infrastructure</span><span class="ctrl-state">Active</span></div>
+          <div class="ctrl-head"><span class="ctrl-cat">App &amp; Infra</span><span class="ctrl-state">Active</span></div>
           <h3>Strict CSP &amp; Anti-Clickjacking Headers</h3>
-          <p>Firebase Hosting enforces strict <code>Content-Security-Policy</code>, <code>X-Frame-Options: DENY</code>, <code>nosniff</code>, <code>Permissions-Policy</code> (camera restricted to self for QR scanning), and <code>no-store</code> on dynamic pages.</p>
+          <p>Firebase Hosting enforces <code>Content-Security-Policy</code>, <code>X-Frame-Options: DENY</code>, <code>nosniff</code>, <code>Permissions-Policy</code>, and <code>no-store</code> on dynamic pages.</p>
           <div class="ctrl-proof"><code>firebase-app/firebase.json</code></div>
         </article>
 
         <article class="ctrl-card" data-cat="infra">
-          <div class="ctrl-head"><span class="ctrl-cat">App &amp; Infrastructure</span><span class="ctrl-state">Active</span></div>
+          <div class="ctrl-head"><span class="ctrl-cat">App &amp; Infra</span><span class="ctrl-state">Active</span></div>
           <h3>XSS Sanitization &amp; Schema Allowlists</h3>
-          <p>All dynamic user fields pass through context-aware HTML escaping (<code>esc()</code>) and safe DOM updates. Firestore rules enforce strict field allowlists (<code>hasOnly</code>), string caps, and list size limits.</p>
-          <div class="ctrl-proof"><code>esc()</code> <code>affectedKeys().hasOnly()</code></div>
+          <p>Dynamic user inputs pass through HTML escaping (<code>esc()</code>) and safe DOM writes. Firestore rules enforce strict field allowlists (<code>hasOnly</code>), string caps, and list limits.</p>
+          <div class="ctrl-proof"><code>esc()</code> <code>hasOnly()</code></div>
         </article>
 
         <article class="ctrl-card" data-cat="infra">
-          <div class="ctrl-head"><span class="ctrl-cat">App &amp; Infrastructure</span><span class="ctrl-state">Active</span></div>
-          <h3>Timing-Safe API Auth &amp; Opt-In AI Controls</h3>
-          <p>External booking API endpoints authenticate via constant-time key comparison (<code>crypto.timingSafeEqual</code>). Optional AI assistant and OCR endpoints are disabled by default and require admin feature-flag approval.</p>
+          <div class="ctrl-head"><span class="ctrl-cat">App &amp; Infra</span><span class="ctrl-state">Active</span></div>
+          <h3>Timing-Safe API Auth &amp; Opt-In AI</h3>
+          <p>External booking endpoints verify API keys using constant-time comparison (<code>crypto.timingSafeEqual</code>). Optional AI features are off by default and require explicit admin activation.</p>
           <div class="ctrl-proof"><code>bookingApi</code> <code>config/features</code></div>
         </article>
 
-        <!-- CI/CD & Resilience -->
         <article class="ctrl-card" data-cat="resilience">
-          <div class="ctrl-head"><span class="ctrl-cat">CI/CD &amp; Resilience</span><span class="ctrl-state">Active</span></div>
-          <h3>Offline Station Continuity &amp; Emergency Muster</h3>
-          <p>Service Worker shell caching and Firestore multi-tab offline persistence keep Gate, Documentation, Reception, and VIP desks running during network drops, with 1-tap live evacuation roll calls.</p>
+          <div class="ctrl-head"><span class="ctrl-cat">Resilience</span><span class="ctrl-state">Active</span></div>
+          <h3>Offline Station Continuity &amp; Muster Roll</h3>
+          <p>Service Worker shell caching and Firestore multi-tab offline persistence keep Gate, Documentation, Reception, and VIP desks operational during outages, with 1-tap evacuation muster.</p>
           <div class="ctrl-proof"><code>sw.js</code> <code>enablePersistence()</code></div>
         </article>
 
@@ -461,92 +1190,92 @@ footer{background:#04132c;color:#94a3b8;padding:42px 0 30px;font-size:13px;borde
     </div>
   </section>
 
-  <!-- DATA MINIMIZATION & HTTP SECURITY HEADERS -->
-  <section id="privacy">
+  <!-- DATA MINIMIZATION & HTTP HEADERS -->
+  <section class="band-soft" id="privacy">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow" id="privEyebrow">Data Protection &amp; Transport Hardening</div>
-        <h2 id="privTitle">What we collect, what we never store, and how every request is protected.</h2>
-        <p id="privSub">Privacy-by-design minimizes sensitive exposure while hardened HTTP headers and Google Cloud encryption protect data in transit and at rest.</p>
+        <div class="kicker" id="privEyebrow">Data Protection &amp; Transport Hardening</div>
+        <h2 id="privTitle">Storage boundaries and enforced HTTP security headers</h2>
+        <p id="privSub">Privacy-by-design minimizes sensitive exposure while hardened HTTP headers and Google Cloud encryption safeguard every request.</p>
       </div>
 
       <div class="split-grid">
-        <div class="panel-card">
-          <div class="panel-head">
+        <div class="brief-box">
+          <div class="brief-head">
             <h3 id="privCardTitle">Data Minimization &amp; Storage Boundaries</h3>
             <span>AES-256 · TLS 1.3</span>
           </div>
-          <div class="panel-body">
+          <div class="brief-body">
             <div class="data-list">
               <div class="data-row">
                 <div class="data-mark no">✕</div>
                 <div>
-                  <b id="dm1T">Never Stored: Government ID Scans, Photos or Biometrics</b>
-                  <span id="dm1P">Physical IDs are verified in person at Station 2 and held in physical custody until checkout. Zero document images ever touch cloud storage.</span>
+                  <b>Never Stored: Government ID Scans, Photos or Biometrics</b>
+                  <span>Physical IDs are inspected in person at Station 2 and held securely on-site until checkout. Zero document images touch cloud storage.</span>
                 </div>
               </div>
               <div class="data-row">
                 <div class="data-mark no">✕</div>
                 <div>
-                  <b id="dm2T">Never Stored: Staff Passwords or Plaintext Invite Lock Proofs</b>
-                  <span id="dm2P">Staff authenticate via passwordless one-time links; locked visitor invitations store only SHA-256 hashes verified server-side.</span>
+                  <b>Never Stored: Staff Passwords or Plaintext Invite Lock Proofs</b>
+                  <span>Staff sign in via passwordless one-time links; locked visitor invites store only SHA-256 hashes verified server-side.</span>
                 </div>
               </div>
               <div class="data-row">
                 <div class="data-mark yes">✓</div>
                 <div>
-                  <b id="dm3T">Stored Minimal Visit Record (Auto-Purged After 365 Days)</b>
-                  <span id="dm3P">Visitor name, organization, purpose, host name/agency, expected time, vehicle plate (if applicable), assigned tag number, and station timestamps.</span>
+                  <b>Stored Minimal Visit Record (Auto-Purged After 365 Days)</b>
+                  <span>Visitor name, organization, purpose, host name/agency, expected time, vehicle plate (if applicable), assigned tag number, and station timestamps.</span>
                 </div>
               </div>
               <div class="data-row">
                 <div class="data-mark yes">✓</div>
                 <div>
-                  <b id="dm4T">Encryption in Transit &amp; at Rest</b>
-                  <span id="dm4P">All browser, API, and database traffic is encrypted via HTTPS / TLS 1.3; Firestore and Cloud Secrets (SMTP/API keys) are encrypted at rest with AES-256.</span>
+                  <b>Encryption in Transit &amp; at Rest</b>
+                  <span>All traffic uses HTTPS / TLS 1.3 via Google Global CDN; Firestore records and Cloud Secrets (SMTP/API keys) are encrypted at rest with AES-256.</span>
                 </div>
               </div>
               <div class="data-row">
                 <div class="data-mark yes">✓</div>
                 <div>
-                  <b id="dm5T">Real-Time Visit History Protection</b>
-                  <span id="dm5P">Client deletion of real visitor records, passes, invites, roll calls, and audit logs is blocked by Firestore rules — only scheduled retention purges expired records.</span>
+                  <b>Tamper-Resistant Record Preservation</b>
+                  <span>Client deletion of real visitor records, passes, invites, roll calls, and audit entries is blocked by Firestore rules — only scheduled retention purges expired records.</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="panel-card">
-          <div class="panel-head">
+        <div class="brief-box">
+          <div class="brief-head">
             <h3 id="hdrCardTitle">Enforced HTTP Security Headers</h3>
             <span>firebase.json</span>
           </div>
-          <div class="panel-body">
+          <div class="brief-body">
             <div class="hdr-list">
               <div class="hdr-item">
                 <b>Content-Security-Policy</b>
-                <span>Restricts scripts, styles, fonts, workers, and outbound connections strictly to allowlisted first-party, Firebase, and UN Microsoft webhook endpoints; enforces <code>frame-ancestors 'none'</code> and <code>object-src 'none'</code>.</span>
+                <span>Restricts scripts, styles, fonts, workers, and connections to allowlisted first-party, Firebase, and UN Microsoft webhook endpoints; enforces <code>frame-ancestors 'none'</code> and <code>object-src 'none'</code>.</span>
               </div>
               <div class="hdr-item">
                 <b>X-Frame-Options: DENY</b>
-                <span>Prevents the portal or operations console from being embedded in external iframes (clickjacking defense).</span>
+                <span>Blocks external iframe embedding across all pages to defend against clickjacking.</span>
               </div>
               <div class="hdr-item">
                 <b>X-Content-Type-Options: nosniff</b>
-                <span>Blocks browser MIME-type sniffing attacks across all served assets.</span>
+                <span>Prevents browser MIME-type sniffing across all served assets.</span>
               </div>
               <div class="hdr-item">
                 <b>Referrer-Policy: strict-origin-when-cross-origin</b>
-                <span>Prevents sensitive query strings (e.g., pass codes or tokens) from leaking to third-party origins.</span>
+                <span>Prevents sensitive query tokens or pass references from leaking to third-party origins.</span>
               </div>
               <div class="hdr-item">
                 <b>Permissions-Policy: geolocation=(), camera=(self), microphone=()</b>
-                <span>Disables geolocation and microphone APIs globally; allows camera only on same-origin for Gate QR pass verification.</span>
+                <span>Disables geolocation and microphone globally; limits camera strictly to same-origin QR pass scanning.</span>
               </div>
               <div class="hdr-item">
                 <b>Cache-Control: no-cache, no-store, must-revalidate</b>
-                <span>Prevents shared station browsers from caching sensitive dynamic responses.</span>
+                <span>Prevents shared compound station browsers from retaining cached dynamic views.</span>
               </div>
             </div>
           </div>
@@ -556,16 +1285,16 @@ footer{background:#04132c;color:#94a3b8;padding:42px 0 30px;font-size:13px;borde
   </section>
 
   <!-- SERVER-ENFORCED RBAC MATRIX -->
-  <section class="alt" id="rbac">
+  <section id="rbac">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow" id="rbacEyebrow">Least-Privilege Access Control</div>
-        <h2 id="rbacTitle">Server-enforced RBAC across every compound station.</h2>
-        <p id="rbacSub">Permissions are evaluated by Cloud Firestore Security Rules on every read and write request — never trusted to browser UI hiding alone.</p>
+        <div class="kicker" id="rbacEyebrow">Least-Privilege Access Governance</div>
+        <h2 id="rbacTitle">Server-enforced RBAC matrix across compound stations</h2>
+        <p id="rbacSub">Every read and write request is evaluated by Cloud Firestore Security Rules on the server — never delegated solely to browser interface controls.</p>
       </div>
 
       <div class="tbl-wrap">
-        <table class="trust-tbl">
+        <table class="un-tbl">
           <thead>
             <tr>
               <th>Role</th>
@@ -579,58 +1308,58 @@ footer{background:#04132c;color:#94a3b8;padding:42px 0 30px;font-size:13px;borde
             <tr>
               <td><span class="role-name">System Admin / FSM</span><code>admin</code> <code>sec_admin</code></td>
               <td>Facilities Security Manager &amp; platform governance</td>
-              <td><span class="badge-s badge-blue">All Compound Visits</span></td>
-              <td><span class="badge-s badge-ok">Approve · Watchlist Override · Staff Roles</span></td>
-              <td><span class="badge-s badge-ok">Full Audit &amp; Live Blocking</span></td>
+              <td><span class="tag tag-blue">All Compound Visits</span></td>
+              <td><span class="tag tag-ok">Approve · Watchlist Override · Staff Roles</span></td>
+              <td><span class="tag tag-ok">Full Audit &amp; Server Lockout</span></td>
             </tr>
             <tr>
               <td><span class="role-name">Deputy Security Officer</span><code>sec_deputy</code></td>
               <td>UNDSS deputy operations &amp; contractor vetting</td>
-              <td><span class="badge-s badge-blue">All Compound Visits</span></td>
-              <td><span class="badge-s badge-ok">Approve · Watchlist Override · Contractors</span></td>
-              <td><span class="badge-s badge-ok">Full Audit &amp; Live Blocking</span></td>
+              <td><span class="tag tag-blue">All Compound Visits</span></td>
+              <td><span class="tag tag-ok">Approve · Watchlist Override · Contractors</span></td>
+              <td><span class="tag tag-ok">Full Audit &amp; Server Lockout</span></td>
             </tr>
             <tr>
               <td><span class="role-name">Security Approver</span><code>approver</code></td>
-              <td>Pre-arrival clearance &amp; watchlist management</td>
-              <td><span class="badge-s badge-blue">All Compound Visits</span></td>
-              <td><span class="badge-s badge-ok">Approve (Non-Self) · Watchlist Flag</span></td>
-              <td><span class="badge-s badge-blue">Read /audit Trail</span></td>
+              <td>Pre-arrival clearance &amp; watchlist administration</td>
+              <td><span class="tag tag-blue">All Compound Visits</span></td>
+              <td><span class="tag tag-ok">Approve (Non-Self) · Watchlist Flag</span></td>
+              <td><span class="tag tag-blue">Read /audit Trail</span></td>
             </tr>
             <tr>
               <td><span class="role-name">Station 1 · Gate Reception</span><code>gate</code></td>
               <td>Perimeter verification &amp; watchlist admission gate</td>
-              <td><span class="badge-s badge-blue">Expected &amp; Active</span></td>
-              <td><span class="badge-s badge-amber">Admit Only If Watchlist Clear</span></td>
-              <td><span class="badge-s badge-no">No Admin Forensics</span></td>
+              <td><span class="tag tag-blue">Expected &amp; Active</span></td>
+              <td><span class="tag tag-warn">Admit Only If Watchlist Clear</span></td>
+              <td><span class="tag tag-muted">No Admin Forensics</span></td>
             </tr>
             <tr>
               <td><span class="role-name">Station 2 · Docs &amp; Tags</span><code>docs</code></td>
               <td>In-person ID custody &amp; colour-coded lanyard issue</td>
-              <td><span class="badge-s badge-blue">Arrived &amp; Tagged</span></td>
-              <td><span class="badge-s badge-amber">Tag Issuance &amp; Checkout Only</span></td>
-              <td><span class="badge-s badge-no">No Admin Forensics</span></td>
+              <td><span class="tag tag-blue">Arrived &amp; Tagged</span></td>
+              <td><span class="tag tag-warn">Tag Issuance &amp; Checkout Only</span></td>
+              <td><span class="tag tag-muted">No Admin Forensics</span></td>
             </tr>
             <tr>
               <td><span class="role-name">Station 3 · Main Reception</span><code>reception</code></td>
               <td>Host alerts, check-in completion &amp; overstay extensions</td>
-              <td><span class="badge-s badge-blue">Active Visits</span></td>
-              <td><span class="badge-s badge-amber">Check-In, Alerts &amp; Sign-Out</span></td>
-              <td><span class="badge-s badge-no">No Admin Forensics</span></td>
+              <td><span class="tag tag-blue">Active Visits</span></td>
+              <td><span class="tag tag-warn">Check-In, Alerts &amp; Sign-Out</span></td>
+              <td><span class="tag tag-muted">No Admin Forensics</span></td>
             </tr>
             <tr>
               <td><span class="role-name">Station 4 · VIP Gate</span><code>vip</code></td>
               <td>Ambassadors, Ministers &amp; Protocol express lane</td>
-              <td><span class="badge-s badge-blue">VIP &amp; Active</span></td>
-              <td><span class="badge-s badge-amber">VIP Admit (If Watchlist Clear)</span></td>
-              <td><span class="badge-s badge-no">No Admin Forensics</span></td>
+              <td><span class="tag tag-blue">VIP &amp; Active</span></td>
+              <td><span class="tag tag-warn">VIP Admit (If Watchlist Clear)</span></td>
+              <td><span class="tag tag-muted">No Admin Forensics</span></td>
             </tr>
             <tr>
               <td><span class="role-name">UN Staff Host</span><code>host</code></td>
               <td>Pre-register guests &amp; track own arrivals</td>
-              <td><span class="badge-s badge-amber">Own Visitors Only</span></td>
-              <td><span class="badge-s badge-no">Cannot Approve Visits</span></td>
-              <td><span class="badge-s badge-no">No Access</span></td>
+              <td><span class="tag tag-warn">Own Visitors Only</span></td>
+              <td><span class="tag tag-muted">Cannot Approve Visits</span></td>
+              <td><span class="tag tag-muted">No Access</span></td>
             </tr>
           </tbody>
         </table>
@@ -639,16 +1368,16 @@ footer{background:#04132c;color:#94a3b8;padding:42px 0 30px;font-size:13px;borde
   </section>
 
   <!-- SUB-PROCESSORS, DATA RESIDENCY & DEPLOYMENT TRANSPARENCY -->
-  <section id="subprocessors">
+  <section class="band" id="subprocessors">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow" id="subEyebrow">Sub-Processors &amp; Data Sovereignty</div>
-        <h2 id="subTitle">Transparent infrastructure footprint — zero hidden trackers.</h2>
-        <p id="subSub">Every external component used by UN House Abuja VMS is documented below alongside its exact security scope, activation state, and data-residency boundary.</p>
+        <div class="kicker" id="subEyebrow">Sub-Processors &amp; Data Sovereignty</div>
+        <h2 id="subTitle">Transparent infrastructure footprint with zero hidden trackers</h2>
+        <p id="subSub">Every external component referenced by UN House Abuja VMS is listed with its exact purpose, security boundary, and deployment status.</p>
       </div>
 
       <div class="tbl-wrap">
-        <table class="trust-tbl">
+        <table class="un-tbl">
           <thead>
             <tr>
               <th>Component / Sub-Processor</th>
@@ -662,37 +1391,37 @@ footer{background:#04132c;color:#94a3b8;padding:42px 0 30px;font-size:13px;borde
               <td><span class="role-name">Google Cloud / Firebase Hosting &amp; Auth</span><code>TLS 1.3 · ISO 27001 · SOC 2</code></td>
               <td>Static web delivery, strict HTTP headers, and passwordless email-link verification</td>
               <td>Global HTTPS edge; zero staff passwords stored</td>
-              <td><span class="badge-s badge-ok">Active</span></td>
+              <td><span class="tag tag-ok">Active</span></td>
             </tr>
             <tr>
               <td><span class="role-name">Cloud Firestore Database</span><code>AES-256 at Rest</code></td>
               <td>Role-scoped visit records, passes, invites, watchlist, and access controls</td>
               <td>Server-enforced RBAC &amp; blocklists via <code>firestore.rules</code></td>
-              <td><span class="badge-s badge-ok">Active</span></td>
+              <td><span class="tag tag-ok">Active</span></td>
             </tr>
             <tr>
               <td><span class="role-name">Cloud Functions (Node.js 22)</span><code>europe-west1 (EU)</code></td>
-              <td>Server-side <code>auditVisitors</code>, <code>watchlistOnCreate</code>, <code>retention</code> (365d), and SMTP notifications</td>
-              <td>3 runtime deps; secrets in Google Cloud Secret Manager</td>
-              <td><span class="badge-s badge-blue">Server Functions (Blaze)</span></td>
+              <td>Server-side <code>auditVisitors</code>, <code>watchlistOnCreate</code>, <code>retention</code> (365d), and SMTP alerts</td>
+              <td>3 runtime packages; secrets in Google Cloud Secret Manager</td>
+              <td><span class="tag tag-blue">Server Functions (Blaze)</span></td>
             </tr>
             <tr>
               <td><span class="role-name">Microsoft 365 Entra ID &amp; Teams</span><code>UN ICT Opt-In</code></td>
               <td>Enterprise SSO offboarding and host arrival Adaptive Cards via Power Automate</td>
               <td>Deferred until UN ICT grants tenant consent; zero M365 creds stored</td>
-              <td><span class="badge-s badge-amber">Opt-In / Ready</span></td>
+              <td><span class="tag tag-warn">Opt-In / Ready</span></td>
             </tr>
             <tr>
               <td><span class="role-name">Optional AI Assistant &amp; List OCR</span><code>config/features</code></td>
               <td>Operations query helper and handwritten visitor list extraction</td>
-              <td>Switched OFF by default; requires admin toggle + server token &amp; audit log</td>
-              <td><span class="badge-s badge-no">Disabled by Default</span></td>
+              <td>Off by default; requires admin toggle + server token &amp; audit log</td>
+              <td><span class="tag tag-muted">Disabled by Default</span></td>
             </tr>
             <tr>
               <td><span class="role-name">Third-Party Analytics, Ads &amp; Geo-IP APIs</span><code>Zero External Trackers</code></td>
-              <td>No Google Analytics, no advertising scripts, and no external browser IP lookup services</td>
+              <td>No Google Analytics, no ad scripts, and no external browser IP lookup services</td>
               <td>Blocked by strict <code>Content-Security-Policy</code></td>
-              <td><span class="badge-s badge-ok">None Used</span></td>
+              <td><span class="tag tag-ok">None Used</span></td>
             </tr>
           </tbody>
         </table>
@@ -700,92 +1429,105 @@ footer{background:#04132c;color:#94a3b8;padding:42px 0 30px;font-size:13px;borde
     </div>
   </section>
 
-  <!-- AUTOMATED SECURITY VERIFICATION & SUPPLY CHAIN -->
-  <section class="alt" id="verification">
+  <!-- AUTOMATED SECURITY VERIFICATION & CONTINUITY -->
+  <section id="verification">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow" id="verEyebrow">Continuous Security Assurance &amp; Continuity</div>
-        <h2 id="verTitle">Automated testing, minimal dependencies &amp; handover readiness.</h2>
-        <p id="verSub">Security controls are continuously verified through automated SAST workflows, Firestore rules unit tests, and a minimal Node.js 22 backend footprint.</p>
+        <div class="kicker" id="verEyebrow">Continuous Assurance &amp; Handover</div>
+        <h2 id="verTitle">Automated testing, minimal dependencies and UN ICT handover readiness</h2>
+        <p id="verSub">Security controls are continuously verified through automated SAST pipelines, Firestore rules unit tests, and a minimal Node.js 22 backend footprint.</p>
       </div>
 
       <div class="ci-grid">
-        <div class="ci-card">
+        <article class="ci-card">
           <span class="ci-meta">.github/workflows/codeql.yml</span>
-          <h3 id="ci1T">GitHub CodeQL SAST (Weekly + Per-Push)</h3>
-          <p id="ci1P">Extracts and scans application logic under the <code>+security-extended</code> ruleset for OWASP Top 10, CWEs, and backdoor indicators, generating 30-day downloadable SARIF audit artifacts.</p>
-        </div>
-        <div class="ci-card">
+          <h3>GitHub CodeQL SAST (Weekly + Per-Push)</h3>
+          <p>Scans extracted core logic under the <code>+security-extended</code> ruleset for OWASP Top 10, CWEs, and backdoor patterns, archiving 30-day downloadable SARIF audit reports.</p>
+        </article>
+        <article class="ci-card">
           <span class="ci-meta">.github/workflows/security-audit.yml</span>
-          <h3 id="ci2T">Semgrep SAST &amp; Supply-Chain Audit</h3>
-          <p id="ci2P">Runs <code>p/security-audit</code>, <code>p/owasp-top-ten</code>, and <code>p/secrets</code> scans alongside <code>npm audit --omit=dev</code> across backend Cloud Functions.</p>
-        </div>
-        <div class="ci-card">
+          <h3>Semgrep SAST &amp; Supply-Chain Audit</h3>
+          <p>Runs <code>p/security-audit</code>, <code>p/owasp-top-ten</code>, and <code>p/secrets</code> scans alongside <code>npm audit --omit=dev</code> across backend Cloud Functions.</p>
+        </article>
+        <article class="ci-card">
           <span class="ci-meta">firebase-app/test/firestore.rules.test.js</span>
-          <h3 id="ci3T">Automated Firestore Security Rules Tests</h3>
-          <p id="ci3P">Emulator test suite proving deny-by-default auth, host tenant isolation, dual-control anti-self-approval, watchlist admission locks, server-side <code>accessBlocks</code>, and <code>/audit</code> immutability.</p>
-        </div>
-        <div class="ci-card">
+          <h3>Automated Firestore Security Rules Suite</h3>
+          <p>Emulator test suite proving deny-by-default auth, host tenant isolation, dual-control anti-self-approval, watchlist admission locks, server-side <code>accessBlocks</code>, and <code>/audit</code> immutability.</p>
+        </article>
+        <article class="ci-card">
           <span class="ci-meta">run_code_scan.js · functions/package.json</span>
-          <h3 id="ci4T">6-Stage Static Audit &amp; 3-Dep Backend</h3>
-          <p id="ci4P">Verifies zero hardcoded secrets, rule invariants, XSS escaping, CSP headers, and zero third-party geo-IP origins. Backend runs on Node.js 22 with just 3 runtime packages.</p>
-        </div>
-        <div class="ci-card">
+          <h3>6-Stage Static Audit &amp; 3-Dep Backend</h3>
+          <p>Verifies zero hardcoded secrets, rule invariants, XSS escaping, CSP headers, and zero third-party geo-IP origins. Backend runs on Node.js 22 with only 3 runtime dependencies.</p>
+        </article>
+        <article class="ci-card">
           <span class="ci-meta">Continuity &amp; Incident Response</span>
-          <h3 id="ci5T">Backups, Offline Stations &amp; Rapid Lockout</h3>
-          <p id="ci5P">Firestore offline persistence keeps all 4 stations running during outages; FSM admins can immediately revoke staff access server-side while scheduled exports protect historical continuity.</p>
-        </div>
-        <div class="ci-card">
+          <h3>Backups, Offline Stations &amp; Rapid Lockout</h3>
+          <p>Firestore offline persistence keeps all four stations running during outages; FSM admins immediately revoke staff access server-side while scheduled exports protect continuity.</p>
+        </article>
+        <article class="ci-card">
           <span class="ci-meta">Governance &amp; Sovereignty</span>
-          <h3 id="ci6T">Full UN ICT Ownership &amp; IP Handover</h3>
-          <p id="ci6P">Designed for full repository, source-code, CI pipeline, and cloud-project transfer to UN Common Services / ICT with zero proprietary vendor lock-in.</p>
-        </div>
+          <h3>Full UN ICT Ownership &amp; IP Handover</h3>
+          <p>Engineered for complete repository, source-code, CI workflow, and cloud-project transfer to UN Common Services / ICT with zero proprietary vendor lock-in.</p>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- SECURITY FAQ -->
-  <section id="faq">
+  <section class="band-soft" id="faq">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow" id="faqEyebrow">Security Questions</div>
-        <h2 id="faqTitle">Frequently asked by UN ICT, UNDSS &amp; visitors.</h2>
+        <div class="kicker" id="faqEyebrow">Questions &amp; Answers</div>
+        <h2 id="faqTitle">Frequently asked by UN ICT, UNDSS and visitors</h2>
       </div>
 
       <div class="faq">
         <details>
-          <summary id="fq1">Are visitor passports or national ID cards ever scanned or stored online?</summary>
-          <div class="a" id="fa1">No. By design, government photo IDs are inspected physically at Station 2 and held securely in on-site custody in exchange for a numbered lanyard. The system never captures, uploads, or stores ID scans or biometric photos.</div>
+          <summary>Are visitor passports or national ID cards ever scanned or stored online?</summary>
+          <div class="a">No. Government photo IDs are inspected physically at Station 2 and held securely in on-site custody in exchange for a numbered lanyard. The system never captures, uploads, or stores ID scans or biometric photos.</div>
         </details>
         <details>
-          <summary id="fq2">Can a staff member approve their own visitor or contractor request?</summary>
-          <div class="a" id="fa2">No. Dual-control separation of duties is enforced inside <code>firestore.rules</code> (<code>o().requestedByUid != request.auth.uid</code>). Even if someone modifies browser JavaScript, the Firestore server rejects self-approval attempts.</div>
+          <summary>Can a staff member approve their own visitor or contractor request?</summary>
+          <div class="a">No. Dual-control separation of duties is enforced inside <code>firestore.rules</code> (<code>o().requestedByUid != request.auth.uid</code>). Even if browser code is modified, the Firestore backend rejects self-approval attempts.</div>
         </details>
         <details>
-          <summary id="fq3">What happens if a visitor matches an entry on the UNDSS watchlist?</summary>
-          <div class="a" id="fa3">Server-side Cloud Functions automatically flag the visit (<code>watchFlag: true</code>) using accent-normalized and alias-aware matching. Database security rules block Gate and VIP stations from admitting flagged visitors unless an authorized Approver or FSM explicitly records an audited override.</div>
+          <summary>What happens if a visitor matches an entry on the UNDSS watchlist?</summary>
+          <div class="a">Server-side Cloud Functions automatically flag the visit (<code>watchFlag: true</code>) using accent-normalized, alias-aware matching. Database security rules block Gate and VIP stations from admitting flagged visitors unless an authorized Approver or FSM explicitly records an audited override.</div>
         </details>
         <details>
-          <summary id="fq4">Can audit logs or visitor history be deleted or altered by staff?</summary>
-          <div class="a" id="fa4">No. Real visitor documents cannot be deleted from the client, visit activity logs are strictly append-only, and the independent server-side <code>/audit</code> collection forbids all client writes and deletes. Expired historical records are purged only by the automated retention function.</div>
+          <summary>Can audit logs or visitor history be deleted or altered by staff?</summary>
+          <div class="a">No. Real visitor documents cannot be deleted by clients, visit activity logs are strictly append-only, and the independent server-side <code>/audit</code> collection forbids all client writes and deletes. Expired records are purged only by the automated 365-day retention function.</div>
         </details>
         <details>
-          <summary id="fq5">Are AI features enabled by default on visitor data?</summary>
-          <div class="a" id="fa5">No. Both the optional operations assistant and handwritten list reader are switched off by default in <code>config/features</code>, require explicit administrator activation, verify bearer Firebase ID tokens + staff roles server-side, and log every invocation to <code>/audit</code>.</div>
+          <summary>Are AI features enabled by default on visitor data?</summary>
+          <div class="a">No. Both the optional operations assistant and handwritten list reader are disabled by default in <code>config/features</code>, require explicit administrator activation, verify Firebase ID tokens and staff roles server-side, and log every invocation to <code>/audit</code>.</div>
         </details>
       </div>
     </div>
   </section>
 </main>
 
+<!-- UN.ORG CHARCOAL FOOTER -->
 <footer>
-  <div class="wrap foot-in">
-    <span>© 2026 United Nations Common Services · UN House Abuja · Built by <a href="https://skill-sch.com" target="_blank" rel="noopener" style="color:#e2e8f0">SKILL.SCH</a></span>
-    <div class="foot-links">
-      <a href="/" id="ftPortal">Visitor portal</a>
-      <a href="/trust" id="ftTrust">Security Trust Center</a>
-      <a href="app.html?rules" id="ftRules">Visitor rules</a>
-      <a href="/login" id="ftLogin">Staff sign-in</a>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="un-emblem.svg" alt="United Nations">
+        <div>
+          <b>United Nations</b>
+          <small id="ftSub">UN House Abuja · Visitor Management System</small>
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="/" id="ftPortal">Visitor Portal</a>
+        <a href="/trust" id="ftTrust">Security Trust Center</a>
+        <a href="app.html?rules" id="ftRules">Visitor Rules</a>
+        <a href="/login" id="ftLogin">Staff Sign-In</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 United Nations Common Services · UN House Abuja &nbsp;|&nbsp; Built by <a href="https://skill-sch.com" target="_blank" rel="noopener">SKILL.SCH</a></span>
+      <span id="ftNote">Plot 617/618 Diplomatic Drive, Central Business District, Abuja</span>
     </div>
   </div>
 </footer>
@@ -849,37 +1591,44 @@ footer{background:#04132c;color:#94a3b8;padding:42px 0 30px;font-size:13px;borde
       b.classList.toggle('active', b.getAttribute('data-set-lang') === currentLang);
     });
     swap('.un-welcome span', 'Bienvenue aux Nations Unies');
+    swap('.un-emblem-wordmark', 'Nations<br>Unies', true);
+    swap('#siteTitle', 'Maison des NU Abuja');
+    swap('#siteSub', 'Système de gestion des visiteurs · Centre de confiance sécurité');
     swap('.un-motto', 'Paix, dignité et égalité sur une planète saine');
-    swap('.brand b', 'Maison des NU Abuja');
-    swap('.brand small', 'Centre de confiance sécurité');
-    swap('.links a', ['Conformité', 'Contrôles', 'Vie privée & En-têtes', 'Matrice RBAC', 'Sous-traitants', 'Vérification', 'FAQ']);
     swap('#navPortalBtn', '← Portail visiteurs');
     swap('#navPrintBtn span', 'Imprimer');
-    swap('#heroBadge', 'Architecture de sécurité & contrôles vérifiés dans le code');
-    swap('#heroTitle', 'Centre de confiance<br><em>Sécurité &amp; Confidentialité.</em>', true);
-    swap('#heroLead', 'Transparence complète sur la façon dont le VMS de la Maison des NU Abuja protège les données des visiteurs, applique le contrôle d’accès UNDSS côté serveur et maintient un journal d’audit immuable.');
-    swap('#heroExploreBtn', 'Explorer les contrôles →');
-    swap('#heroRulesBtn', 'Règlement visiteurs');
-    swap('#alignEyebrow', 'Gouvernance & normes');
-    swap('#alignTitle', 'Conçu pour la sécurité d’un complexe des NU et la protection des données.');
-    swap('#ctrlEyebrow', 'Contrôles de sécurité actifs');
-    swap('#ctrlTitle', 'Des contrôles vérifiables à chaque couche de l’architecture.');
+    swap('.un-nav-links a', ['Conformité', 'Contrôles', 'Vie privée & En-têtes', 'Matrice RBAC', 'Sous-traitants', 'Vérification', 'FAQ']);
+    swap('#navTag', 'Niveau de sécurité UNDSS 2');
+    swap('#bcHome', 'Accueil');
+    swap('#bcCurrent', 'Centre de confiance sécurité');
+    swap('#heroKicker', 'Sécurité de l’information & protection des données');
+    swap('#heroTitle', 'Centre de confiance Sécurité & Confidentialité');
+    swap('#heroLead', 'Documentation transparente des contrôles techniques, cryptographiques et de gouvernance protégeant les visiteurs, les hôtes des Nations Unies et les opérations de sécurité à la Maison des NU Abuja.');
+    swap('#heroExploreBtn', 'Explorer les contrôles');
+    swap('#heroRulesBtn', 'Lire le règlement visiteurs');
+    swap('#factHead', 'Synthèse de sécurité vérifiée');
+    swap('#factStatus', 'Vérifié dans le code');
+    swap('#alignEyebrow', 'Gouvernance & alignement réglementaire');
+    swap('#alignTitle', 'Conçu selon les normes des Nations Unies en sécurité et vie privée');
+    swap('#ctrlEyebrow', 'Répertoire des contrôles');
+    swap('#ctrlTitle', 'Des contrôles vérifiables à chaque couche de l’architecture');
     swap('#privEyebrow', 'Protection des données & durcissement réseau');
-    swap('#privTitle', 'Ce que nous collectons, ce que nous ne stockons jamais et comment chaque requête est protégée.');
+    swap('#privTitle', 'Limites de stockage et en-têtes de sécurité HTTP appliqués');
     swap('#rbacEyebrow', 'Contrôle d’accès au moindre privilège');
-    swap('#rbacTitle', 'RBAC appliqué côté serveur à chaque poste du complexe.');
+    swap('#rbacTitle', 'Matrice RBAC appliquée côté serveur à chaque poste');
     swap('#subEyebrow', 'Sous-traitants & souveraineté des données');
-    swap('#subTitle', 'Une empreinte d’infrastructure transparente — zéro traceur caché.');
-    swap('#verEyebrow', 'Assurance sécurité continue & continuité');
-    swap('#verTitle', 'Tests automatisés, dépendances minimales & transfert complet.');
-    swap('#faqEyebrow', 'Questions sécurité');
-    swap('#faqTitle', 'Questions fréquentes des équipes TIC, UNDSS et visiteurs.');
+    swap('#subTitle', 'Une empreinte d’infrastructure transparente sans traceur caché');
+    swap('#verEyebrow', 'Assurance continue & transfert');
+    swap('#verTitle', 'Tests automatisés, dépendances minimales et transfert TIC');
+    swap('#faqEyebrow', 'Questions & réponses');
+    swap('#faqTitle', 'Questions fréquentes des équipes TIC, UNDSS et visiteurs');
     swap('#tabAll', 'Tous les contrôles (15)');
     swap('#tabIdentity', 'Identité & RBAC');
     swap('#tabPrivacy', 'Vie privée');
     swap('#tabThreat', 'Menaces & Audit');
     swap('#tabInfra', 'App & Infra');
-    swap('#tabResilience', 'CI/CD & Résilience');
+    swap('#tabResilience', 'Résilience');
+    swap('#ftSub', 'Maison des NU Abuja · Système de gestion des visiteurs');
     swap('#ftPortal', 'Portail visiteurs');
     swap('#ftTrust', 'Centre de confiance sécurité');
     swap('#ftRules', 'Règlement visiteurs');
