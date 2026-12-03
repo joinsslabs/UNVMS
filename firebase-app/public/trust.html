@@ -594,6 +594,107 @@ section.band-soft{background:var(--band-soft);border-top:1px solid var(--line);b
 }
 
 /* =========================================================
+   LEGAL & DATA GOVERNANCE (Controller, 1946 Immunities, DPIA/DPA)
+   ========================================================= */
+.gov-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-bottom:26px;
+}
+.gov-card{
+  background:#f7f9fb;
+  border:1px solid var(--line);
+  border-top:3px solid var(--un-blue);
+  padding:20px 20px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.gov-card.navy{border-top-color:var(--un-navy)}
+.gov-kicker{
+  font-family:var(--font-cond);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--un-blue-dark);
+}
+.gov-card h3{
+  margin:0;
+  font-family:var(--font-cond);
+  font-size:18px;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.25;
+}
+.gov-card p{
+  margin:0;
+  font-size:13.5px;
+  line-height:1.58;
+  color:var(--muted);
+}
+.gov-subhead{
+  margin:28px 0 12px;
+  font-family:var(--font-cond);
+  font-size:18px;
+  font-weight:700;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.gov-subhead span{
+  font-family:var(--font-sans);
+  font-size:12px;
+  font-weight:500;
+  color:var(--subtle);
+}
+.dpia-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-top:26px;
+}
+.dpia-card{
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-left:4px solid var(--un-blue);
+  padding:20px 22px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.dpia-card.navy{border-left-color:var(--un-navy)}
+.dpia-card h3{
+  margin:0;
+  font-family:var(--font-cond);
+  font-size:18.5px;
+  font-weight:700;
+  color:var(--ink);
+}
+.dpia-card p{margin:0;font-size:13.5px;line-height:1.58;color:var(--muted)}
+.dpia-list{
+  margin:4px 0 0;
+  padding-left:18px;
+  font-size:13px;
+  line-height:1.55;
+  color:var(--ink);
+}
+.dpia-list li{margin-bottom:5px}
+.dpia-foot{
+  margin-top:auto;
+  padding-top:10px;
+  border-top:1px solid var(--line-light);
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+@media (max-width:960px){.gov-grid,.dpia-grid{grid-template-columns:1fr}}
+
+/* =========================================================
    DATA MINIMIZATION & HTTP HEADERS (Editorial 2-Col)
    ========================================================= */
 .split-grid{
@@ -1084,6 +1185,7 @@ footer{
       <a href="#privacy">Privacy &amp; Headers</a>
       <a href="#rbac">RBAC Matrix</a>
       <a href="#subprocessors">Sub-Processors</a>
+      <a href="#governance">Data Governance</a>
       <a href="#verification">Verification</a>
       <a href="#faq">FAQ</a>
     </div>
@@ -1538,8 +1640,150 @@ footer{
     </div>
   </section>
 
+  <!-- LEGAL & DATA GOVERNANCE -->
+  <section id="governance">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker" id="govEyebrow">Legal &amp; Data Governance</div>
+        <h2 id="govTitle">Data controller ownership, field-by-field inventory &amp; 1946 UN privileges</h2>
+        <p id="govSub">Data protection for a United Nations compound is an institutional governance commitment — defining clear legal roles, strict field minimization, and full respect for UN privileges and immunities.</p>
+      </div>
+
+      <!-- Controller / Processor / 1946 Convention -->
+      <div class="gov-grid">
+        <article class="gov-card navy">
+          <span class="gov-kicker" id="gov1K">Data Controller</span>
+          <h3 id="gov1T">United Nations (UN Common Services · Abuja)</h3>
+          <p id="gov1P">Retains exclusive legal ownership and control over all visitor, contractor, staff, watchlist, and audit records — determining operational purpose, retention duration, access roles, and hosting jurisdiction.</p>
+        </article>
+        <article class="gov-card">
+          <span class="gov-kicker" id="gov2K">Transitional Processor → Full Transfer</span>
+          <h3 id="gov2T">Zero Standing Vendor Access at Steady State</h3>
+          <p id="gov2P">Technical implementation operates strictly under written UN instructions during commissioning, with zero secondary data use. Full cloud project ownership transfer (or UN self-hosted deployment) eliminates standing vendor access.</p>
+        </article>
+        <article class="gov-card navy">
+          <span class="gov-kicker" id="gov3K">1946 UN Convention</span>
+          <h3 id="gov3T">UN Privileges &amp; Immunities Honored</h3>
+          <p id="gov3P">All UNVMS data and logs constitute inviolable archives and property of the United Nations under Article II, Sections 3–4 of the 1946 Convention. No waiver of immunities applies; any external disclosure request is referred immediately to the UN.</p>
+        </article>
+      </div>
+
+      <!-- Field-by-Field Data Inventory -->
+      <div class="gov-subhead" id="govInvHead">
+        Field-by-Field Data Inventory (Code-Verified)
+        <span>Directly mapped to server-enforced database rules · Zero ID scans or staff passwords stored</span>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="un-tbl">
+          <thead>
+            <tr>
+              <th style="width:17%">Collection</th>
+              <th style="width:33%">Exact Fields Stored</th>
+              <th style="width:20%">Operational Purpose</th>
+              <th style="width:16%">Role Visibility</th>
+              <th style="width:14%">Retention</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="role-name">Visitors</span><code>visitors/{id}</code></td>
+              <td><code>ref</code>, <code>name</code>, <code>org</code>, <code>phone</code>, <code>visitorEmail</code>, <code>type</code>, <code>host</code>, <code>hostEmail</code>, <code>agency</code>, <code>building</code>, <code>room</code>, <code>expected</code>, <code>purpose</code>, <code>vehicle</code>, <code>idType</code>, <code>tag</code>, <code>status</code>, gate timestamps, <code>watchFlag</code>, append-only <code>log[]</code></td>
+              <td>Pre-registration, UNDSS clearance, gate verification, overstay control &amp; evacuation muster</td>
+              <td>Operational roles; <b>hosts see own guests only</b></td>
+              <td>Configurable (default 365d); no client delete</td>
+            </tr>
+            <tr>
+              <td><span class="role-name">Digital Passes</span><code>passes/{code}</code></td>
+              <td><code>visitorId</code>, <code>ref</code>, <code>name</code>, <code>org</code>, <code>host</code>, <code>agency</code>, <code>type</code>, <code>building</code>, <code>validUntil</code>, <code>status</code>, <code>tag</code>, <code>revoked</code>, <code>emailHash</code>, <code>phoneHash</code> (SHA-256)</td>
+              <td>QR gate pass (≥32-char random token); contact proofs hashed with SHA-256</td>
+              <td>Single-doc bearer token; staff list scoped by role</td>
+              <td>Valid until <code>validUntil</code>; revocable anytime</td>
+            </tr>
+            <tr>
+              <td><span class="role-name">Pre-Reg Invites</span><code>invites/{token}</code></td>
+              <td><code>hostUid</code>, <code>status</code>, <code>expires</code>, <code>lockHash</code> (optional SHA-256), <code>guest.{name, org, phone, vehicle, email, expected, purpose, agreedAt}</code></td>
+              <td>Single-use visitor self-registration link with rules consent timestamp</td>
+              <td>Single-doc bearer token; hosts see own invites only</td>
+              <td>72h UI default (14-day hard server cap)</td>
+            </tr>
+            <tr>
+              <td><span class="role-name">Staff Directory</span><code>staff/{uid}</code></td>
+              <td><code>email</code>, <code>name</code>, <code>role</code> (9 operational roles + <code>pending</code>), <code>agency</code>, <code>active</code></td>
+              <td>Server-enforced RBAC mapping UN identities to station permissions</td>
+              <td>Own profile or active staff; role edits admin-only</td>
+              <td>Deactivated on departure; retained for audit</td>
+            </tr>
+            <tr>
+              <td><span class="role-name">UNDSS Watchlist</span><code>watchlist/{id}</code></td>
+              <td><code>name</code>, security reason/notes, active status</td>
+              <td>Automated screening blocking gate admission without FSM override</td>
+              <td>Security &amp; gate roles only (<b>zero host access</b>)</td>
+              <td>Per UNDSS security directive</td>
+            </tr>
+            <tr>
+              <td><span class="role-name">Contractors</span><code>contractors</code> · <code>contractorRequests</code></td>
+              <td>Company <code>name</code>, <code>workers[]</code>, <code>from</code>/<code>to</code> (max 90d), <code>requestedByUid</code>, <code>status</code>, <code>decidedByUid</code>, revocation fields</td>
+              <td>Dated contractor clearances with database-enforced dual control</td>
+              <td>Active staff read; security admins create &amp; approve</td>
+              <td>Access auto-expires at <code>accessTo</code></td>
+            </tr>
+            <tr>
+              <td><span class="role-name">Station Logs</span><code>rollcalls</code> · <code>deliveries</code> · <code>handovers</code> · <code>dob</code> · <code>parking</code> · <code>events</code> · <code>assets</code></td>
+              <td>Evacuation muster rolls, courier logs, shift handovers, Daily Occurrence Book, parking, group events &amp; asset passes</td>
+              <td>Daily UNDSS and Common Services physical compound operations</td>
+              <td>Operational roles (hosts limited to <code>events</code> &amp; <code>assets</code>)</td>
+              <td>Per UN Common Services / UNDSS policy</td>
+            </tr>
+            <tr>
+              <td><span class="role-name">Audit &amp; Access Control</span><code>audit</code> · <code>accessLogs</code> · <code>accessBlocks</code></td>
+              <td>Server timestamps, field diffs, <code>actorUid</code>, session telemetry, server-side lockout status (<code>isNotBlocked</code>)</td>
+              <td>Tamper-resistant forensic trail &amp; instant UNDSS account suspension</td>
+              <td>Security admins &amp; approvers only (no client delete)</td>
+              <td>Append-only; per UN audit retention</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Draft DPIA & Draft DPA Readiness -->
+      <div class="dpia-grid">
+        <article class="dpia-card">
+          <span class="gov-kicker" id="dpiaK">Privacy Impact Assessment</span>
+          <h3 id="dpiaT">Draft DPIA Baseline (UN HLCM &amp; NDPA 2023)</h3>
+          <p id="dpiaP">A structured Draft Data Protection Impact Assessment is prepared for UN ICT and Data Protection review, mapping every operational risk to code-verified controls and transparent open items:</p>
+          <ul class="dpia-list">
+            <li><b>Necessity &amp; Proportionality:</b> Replaces paper gate logbooks strictly for physical security, host routing, and emergency muster accountability.</li>
+            <li><b>Privacy by Design:</b> Physical photo IDs are verified in person and never scanned or stored; zero third-party analytics or geo-IP tracking.</li>
+            <li><b>Identity Transition:</b> Openly positions email-link sign-in as transitional pending UN ICT <b>Microsoft Entra ID (OIDC/SAML)</b> tenant registration.</li>
+          </ul>
+          <div class="dpia-foot">
+            <span class="tag tag-ok">UN HLCM Aligned</span>
+            <span class="tag tag-blue">NDPA 2023</span>
+            <span class="tag tag-muted">Full Draft Available on Request</span>
+          </div>
+        </article>
+
+        <article class="dpia-card navy">
+          <span class="gov-kicker" id="dpaK">Contractual &amp; Hosting Readiness</span>
+          <h3 id="dpaT">Draft DPA Term Sheet &amp; 3 Hosting Options</h3>
+          <p id="dpaP">A ready-for-UN-Legal DPA outline is prepared for integration with UN General Conditions of Contract, alongside complete flexibility on where UN ICT chooses to host the system:</p>
+          <ul class="dpia-list">
+            <li><b>UN Immunities &amp; Exit:</b> 1946 Convention recognition, 24-hour incident notice, senior-only vetted engineering access, unrestricted UN/OIOS audit rights, and 14-day certified data export &amp; deletion.</li>
+            <li><b>Hosting Choice Belongs to UN ICT:</b> (A) Managed cloud transferred to a UN-owned project, (B) deployment inside a <b>UNICC-managed tenant</b>, or (C) <b>self-hosted on UN infrastructure</b> with zero external cloud dependency.</li>
+          </ul>
+          <div class="dpia-foot">
+            <span class="tag tag-ok">1946 UN Convention</span>
+            <span class="tag tag-blue">UNICC / Self-Hosted Ready</span>
+            <span class="tag tag-muted">Full Term Sheet on Request</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- AUTOMATED SECURITY VERIFICATION & CONTINUITY -->
-  <section id="verification">
+  <section class="band" id="verification">
     <div class="wrap">
       <div class="sec-head">
         <div class="kicker" id="verEyebrow">Continuous Assurance &amp; Handover</div>
@@ -1843,7 +2087,7 @@ footer{
     swap('#siteSub', 'Système de gestion des visiteurs · Centre de confiance sécurité');
     swap('#navPortalBtn', '← Portail visiteurs');
     swap('#navPrintBtn span', 'Imprimer');
-    swap('.un-nav-links a', ['Conformité', 'Contrôles', 'Vie privée & En-têtes', 'Matrice RBAC', 'Sous-traitants', 'Vérification', 'FAQ']);
+    swap('.un-nav-links a', ['Conformité', 'Contrôles', 'Vie privée & En-têtes', 'Matrice RBAC', 'Sous-traitants', 'Gouvernance', 'Vérification', 'FAQ']);
     swap('#navTag', 'Procédures de sécurité UNDSS');
     swap('#bcHome', 'Accueil');
     swap('#bcCurrent', 'Centre de confiance sécurité');
@@ -1864,6 +2108,22 @@ footer{
     swap('#rbacTitle', 'Matrice RBAC appliquée côté serveur à chaque poste');
     swap('#subEyebrow', 'Sous-traitants & souveraineté des données');
     swap('#subTitle', 'Une empreinte d’infrastructure transparente sans traceur caché');
+    swap('#govEyebrow', 'Gouvernance juridique & des données');
+    swap('#govTitle', 'Responsabilité de traitement, inventaire des champs & privilèges NU (1946)');
+    swap('#govSub', 'La protection des données d’un complexe des Nations Unies repose sur une gouvernance juridique claire, une minimisation stricte et le respect intégral des privilèges et immunités des NU.');
+    swap('#gov1K', 'Responsable de traitement');
+    swap('#gov1T', 'Nations Unies (Services Communs · Abuja)');
+    swap('#gov1P', 'Conserve la propriété juridique et le contrôle exclusifs de toutes les données visiteurs, prestataires, personnel, vigilance et audit.');
+    swap('#gov2K', 'Sous-traitant transitoire → Transfert complet');
+    swap('#gov2T', 'Zéro accès permanent du prestataire en production');
+    swap('#gov2P', 'La mise en service s’effectue uniquement sur instructions écrites des NU. Le transfert complet du projet cloud (ou l’auto-hébergement NU) supprime tout accès permanent tiers.');
+    swap('#gov3K', 'Convention de 1946');
+    swap('#gov3T', 'Privilèges et immunités des NU respectés');
+    swap('#gov3P', 'Toutes les données et journaux UNVMS constituent des archives inviolables des Nations Unies (Art. II, Sections 3–4, Convention de 1946) sans aucune renonciation aux immunités.');
+    swap('#dpiaK', 'Analyse d’impact vie privée');
+    swap('#dpiaT', 'Projet d’AIPD (Principes HLCM NU & NDPA 2023)');
+    swap('#dpaK', 'Cadre contractuel & hébergement');
+    swap('#dpaT', 'Projet d’accord DPA & 3 options d’hébergement');
     swap('#verEyebrow', 'Assurance continue & transfert');
     swap('#verTitle', 'Tests automatisés, dépendances minimales et transfert TIC');
     swap('#faqEyebrow', 'Questions & réponses');
