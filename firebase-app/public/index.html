@@ -151,9 +151,6 @@ section[id]{scroll-margin-top:78px}
 .pass .body{padding:14px 14px 13px;flex:1;display:flex;flex-direction:column;gap:10px}
 .pass h3{margin:0;font-size:14.5px;color:var(--navy);font-weight:700;line-height:1.25}
 .pass p{margin:0;font-size:12.2px;line-height:1.48;color:var(--muted);flex:1}
-.pass .pmeta{display:flex;flex-direction:column;gap:5px;padding-top:9px;border-top:1px solid #f1f5f9;font-size:11.5px;line-height:1.35}
-.pass .pmeta div{display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
-.pass .pmeta strong{color:var(--navy);font-weight:600;text-align:right}
 .pass .scope-badge{display:inline-flex;align-items:center;gap:6px;width:100%;justify-content:center;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.02em;background:#f8fafc;color:#334155;border:1px solid #e2e8f0}
 .pass .scope-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pc,#0284c7);flex-shrink:0}
 .pass-note{margin-top:18px;padding:11px 16px;border-radius:10px;background:#fff;border:1px solid #dbe4ee;border-left:3px solid var(--blue);display:flex;align-items:center;gap:10px;font-size:12.8px;color:var(--muted);line-height:1.45}
@@ -521,10 +518,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
           <div class="body">
             <h3>General visitor</h3>
             <p>Issued after Gate 1 ID verification for scheduled meetings in the host's approved wing and room.</p>
-            <div class="pmeta">
-              <div><span class="pm-k">Entry</span><strong>Gate 1</strong></div>
-              <div><span class="pm-k">Zone</span><strong>Approved room</strong></div>
-            </div>
             <span class="scope-badge">Host Escort</span>
           </div>
         </div>
@@ -537,10 +530,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
           <div class="body">
             <h3>Contractor &amp; vendor</h3>
             <p>Pre-cleared by Facilities Security (FSM) for dated work orders and authorized maintenance zones.</p>
-            <div class="pmeta">
-              <div><span class="pm-k">Entry</span><strong>Gate 1</strong></div>
-              <div><span class="pm-k">Zone</span><strong>Work-order area</strong></div>
-            </div>
             <span class="scope-badge">Work-Order Bounds</span>
           </div>
         </div>
@@ -553,10 +542,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
           <div class="body">
             <h3>Courier &amp; dispatch</h3>
             <p>Mandatory X-ray screening at Station 1. Restricted strictly to Registry or Mailroom drop-off.</p>
-            <div class="pmeta">
-              <div><span class="pm-k">Entry</span><strong>Gate 1 X-Ray</strong></div>
-              <div><span class="pm-k">Zone</span><strong>Registry / Mail</strong></div>
-            </div>
             <span class="scope-badge">Intake Gate Only</span>
           </div>
         </div>
@@ -569,10 +554,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
           <div class="body">
             <h3>Protocol visitor</h3>
             <p>Official government engagements, delegations, and working groups accompanied by UN protocol staff.</p>
-            <div class="pmeta">
-              <div><span class="pm-k">Entry</span><strong>Gate 1 / Protocol</strong></div>
-              <div><span class="pm-k">Zone</span><strong>Conference wing</strong></div>
-            </div>
             <span class="scope-badge">Designated Escort</span>
           </div>
         </div>
@@ -585,10 +566,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
           <div class="body">
             <h3>Ambassadors &amp; Ministers</h3>
             <p>Direct reception via Station 4 Diplomatic Gate with dedicated motorcade parking and protocol escort.</p>
-            <div class="pmeta">
-              <div><span class="pm-k">Entry</span><strong>Station 4 VIP</strong></div>
-              <div><span class="pm-k">Zone</span><strong>Diplomatic / All</strong></div>
-            </div>
             <span class="scope-badge">VIP Protocol Escort</span>
           </div>
         </div>
@@ -1099,8 +1076,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       'Rencontres gouvernementales officielles, délégations et groupes de travail accompagnés par le protocole NU.',
       'Accueil direct via le portail diplomatique Poste 4 avec stationnement dédié et escorte protocolaire.'
     ]);
-    swapText('.pass .pmeta .pm-k', ['Entrée', 'Zone', 'Entrée', 'Zone', 'Entrée', 'Zone', 'Entrée', 'Zone', 'Entrée', 'Zone']);
-    swapText('.pass .pmeta strong', ['Portail 1', 'Salle approuvée', 'Portail 1', 'Zone travaux', 'Portail 1 X-Ray', 'Courrier / Régie', 'Portail 1 / Protocole', 'Aile conférences', 'Poste 4 VIP', 'Diplomatique']);
     swapText('.pass .scope-badge', ['Escorte hôte', 'Zone d’intervention', 'Portail de réception', 'Escorte dédiée', 'Escorte protocole VIP']);
     swapText('#passNote span', '<b>Port visible et restitution au départ :</b> Gardez votre badge visible au-dessus de la taille en permanence et restituez-le au Poste 2 (ou Poste 4 pour les VIP) en sortant pour récupérer votre pièce d’identité.', true);
 
