@@ -253,34 +253,32 @@ section[id]{scroll-margin-top:78px}
 .mc-foot{padding-top:8px;border-top:1px solid #f1f5f9}
 
 .secure{background:
-  radial-gradient(50% 60% at 10% 15%,rgba(56,189,248,.18),transparent 60%),
-  radial-gradient(45% 55% at 90% 85%,rgba(2,132,199,.28),transparent 65%),
-  linear-gradient(165deg,#04132c 0%,#072047 52%,#0a3270 100%);
-  color:#fff;position:relative;overflow:hidden;isolation:isolate}
-.secure::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(75% 75% at 50% 50%,#000 25%,transparent 85%);-webkit-mask-image:radial-gradient(75% 75% at 50% 50%,#000 25%,transparent 85%);pointer-events:none}
-.sec-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
-.secure .sec-head{margin-bottom:0}
-.secure .sec-head p{color:#cbd5e1}
+  radial-gradient(50% 60% at 12% 15%,rgba(0,158,219,.16),transparent 60%),
+  linear-gradient(165deg,#04132c 0%,#061d40 55%,#092957 100%);
+  color:#fff;position:relative;overflow:hidden;isolation:isolate;padding:80px 0}
+.secure::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.08;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.sec-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.secure .sec-head{margin-bottom:0;max-width:640px}
+.secure .sec-head p{color:#cbd5e1;font-size:15.5px}
 .secure .eyebrow{color:#7dd3fc}
-.sec-cta-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.sec-standards{display:flex;gap:6px;flex-wrap:wrap}
-.sec-std{font-family:var(--font-cond);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bae6fd;background:rgba(255,255,255,.07);border:1px solid rgba(125,211,252,.24);padding:3px 9px;border-radius:4px}
-.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.f{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-top:2px solid rgba(56,189,248,.48);border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px;backdrop-filter:blur(6px);transition:transform .2s,border-color .2s,background .2s}
-.f:hover{transform:translateY(-3px);background:rgba(255,255,255,.085);border-color:rgba(125,211,252,.4)}
-.f-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.f-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(0,158,219,.28),rgba(2,132,199,.12));border:1px solid rgba(125,211,252,.32);color:#7dd3fc;flex-shrink:0}
-.f-ic svg{width:19px;height:19px}
-.f-tag{font-family:var(--font-cond);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bae6fd;background:rgba(0,158,219,.16);border:1px solid rgba(125,211,252,.25);padding:3px 8px;border-radius:4px;white-space:nowrap}
-.f h3{margin:0;font-family:var(--font-cond);font-size:17.5px;font-weight:700;letter-spacing:.01em;color:#fff}
-.f p{margin:0;color:#cbd5e1;font-size:13.5px;line-height:1.58}
-.sec-ribbon{margin-top:24px;padding:15px 20px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#cbd5e1}
-.sec-ribbon-items{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-.sec-ribbon-items span{display:inline-flex;align-items:center;gap:7px;font-weight:500}
-.sec-ribbon-items span::before{content:"";width:6px;height:6px;border-radius:50%;background:#38bdf8;flex-shrink:0}
-.sec-ribbon a{color:#7dd3fc;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sec-standards{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:12px;font-family:var(--font-cond);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#93c5fd}
+.sec-std{display:inline-flex;align-items:center;gap:6px}
+.sec-std::before{content:"";width:5px;height:5px;border-radius:50%;background:#38bdf8}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(148,163,184,.16);border:1px solid rgba(148,163,184,.2);border-radius:14px;overflow:hidden}
+.f{background:#061c3d;padding:24px 24px 22px;display:flex;flex-direction:column;gap:10px;transition:background .18s ease}
+.f:hover{background:#09244d}
+.f-top{display:flex;align-items:center;gap:11px}
+.f-ic{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:rgba(0,158,219,.14);border:1px solid rgba(56,189,248,.24);color:#38bdf8;flex-shrink:0}
+.f-ic svg{width:16px;height:16px}
+.f h3{margin:0;font-family:var(--font-cond);font-size:17px;font-weight:700;letter-spacing:.01em;color:#fff}
+.f p{margin:0;color:#cbd5e1;font-size:13.2px;line-height:1.56;flex:1}
+.f-proof{padding-top:10px;border-top:1px solid rgba(255,255,255,.07);font-family:var(--font-cond);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#7dd3fc}
+.sec-ribbon{margin-top:18px;padding:12px 4px 0;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;font-size:12px;color:#94a3b8}
+.sec-ribbon-items{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}
+.sec-ribbon-items span{display:inline-flex;align-items:center;gap:6px;font-weight:500;color:#cbd5e1}
+.sec-ribbon-items span::before{content:"✓";color:#38bdf8;font-weight:700;font-size:11px}
+.sec-ribbon a{color:#7dd3fc;font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .sec-ribbon a:hover{color:#fff;text-decoration:underline}
-@media (max-width:1020px){.sec-cta-wrap{align-items:flex-start}}
 
 .cta{padding:72px 0}
 .cta-box{border-radius:28px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:linear-gradient(120deg,#e0f2fe,#eef2ff);border:1px solid #bfdbfe}
@@ -728,71 +726,69 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
         <div class="eyebrow">Security &amp; privacy</div>
         <h2>Built for a UN compound.</h2>
         <p>Engineered around UNDSS security procedures, strict server-side access controls, and UN personal data protection principles.</p>
-      </div>
-      <div class="sec-cta-wrap">
         <div class="sec-standards">
           <span class="sec-std">UNDSS Procedures</span>
           <span class="sec-std">UN HLCM Privacy</span>
           <span class="sec-std">NDPA 2023</span>
         </div>
-        <a class="pill pill-pri pill-sm" href="/trust" id="secTrustBtn">Security Trust Center
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
+      <a class="pill pill-pri" href="/trust" id="secTrustBtn">Security Trust Center
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
 
-    <div class="feat">
-      <div class="f reveal">
+    <div class="feat reveal">
+      <div class="f">
         <div class="f-top">
           <div class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-          <span class="f-tag">Server RBAC</span>
+          <h3>UN staff only</h3>
         </div>
-        <h3>UN staff only</h3>
-        <p>Passwordless verified sign-in restricted strictly to official UN agency email addresses, with 9-role server-enforced access boundaries.</p>
+        <p>Verified staff sign-in restricted strictly to official UN agency domains, with role-scoped database permissions.</p>
+        <div class="f-proof">9-Role Server RBAC</div>
       </div>
 
-      <div class="f reveal">
+      <div class="f">
         <div class="f-top">
           <div class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
-          <span class="f-tag">Dual Control</span>
+          <h3>Cleared before arrival</h3>
         </div>
-        <h3>Cleared before arrival</h3>
-        <p>Every visit and contractor request requires independent clearance by authorized security approvers — self-approval is blocked at the database level.</p>
+        <p>Every visit and contractor request requires independent security approval — self-approval is blocked at the database level.</p>
+        <div class="f-proof">Dual-Control Approvals</div>
       </div>
 
-      <div class="f reveal">
+      <div class="f">
         <div class="f-top">
           <div class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-          <span class="f-tag">DB Gate Lock</span>
+          <h3>Watchlist checks</h3>
         </div>
-        <h3>Watchlist checks</h3>
-        <p>Visitor names are screened automatically against the UNDSS watchlist; flagged matches cannot be admitted without an audited security override.</p>
+        <p>Visitor names are screened automatically against the UNDSS watchlist; flagged matches require an audited security override.</p>
+        <div class="f-proof">Database Gate Lock</div>
       </div>
 
-      <div class="f reveal">
+      <div class="f">
         <div class="f-top">
           <div class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></svg></div>
-          <span class="f-tag">Zero ID Scans</span>
+          <h3>ID checked in person</h3>
         </div>
-        <h3>ID checked in person</h3>
-        <p>Government photo IDs are inspected physically at Station 2 and held securely until departure — never photographed, scanned, or uploaded to the cloud.</p>
+        <p>Government photo IDs are inspected physically at Station 2 and held securely until departure — never scanned or uploaded.</p>
+        <div class="f-proof">Zero Cloud ID Scans</div>
       </div>
 
-      <div class="f reveal">
+      <div class="f">
         <div class="f-top">
           <div class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-          <span class="f-tag">1-Tap Muster</span>
+          <h3>Who is on site, now</h3>
         </div>
-        <h3>Who is on site, now</h3>
-        <p>A real-time roll of every visitor, contractor, and VIP inside the compound with offline continuity — ready instantly for an evacuation muster.</p>
+        <p>A real-time roll of every visitor, contractor, and VIP inside the compound with offline continuity for emergency musters.</p>
+        <div class="f-proof">1-Tap Evacuation Muster</div>
       </div>
 
-      <div class="f reveal">
+      <div class="f">
         <div class="f-top">
           <div class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
-          <span class="f-tag">Immutable Audit</span>
+          <h3>Full audit trail</h3>
         </div>
-        <h3>Full audit trail</h3>
-        <p>Every registration, approval, check-in, and departure is recorded in a tamper-resistant audit trail with a configurable retention policy (default 365 days).</p>
+        <p>Every registration, approval, check-in, and departure is logged in a tamper-resistant trail with configurable retention (default 365d).</p>
+        <div class="f-proof">Append-Only Audit Log</div>
       </div>
     </div>
 
@@ -800,10 +796,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
       <div class="sec-ribbon-items">
         <span>TLS 1.3 &amp; AES-256 Encryption</span>
         <span>Zero Third-Party Trackers</span>
-        <span>CodeQL &amp; Semgrep SAST</span>
+        <span>1946 UN Privileges Honored</span>
         <span>RFC 9116 Security Disclosure</span>
       </div>
-      <a href="/trust" id="secRibbonLink">Review all 15 security controls →</a>
+      <a href="/trust" id="secRibbonLink">All 15 security controls →</a>
     </div>
   </div>
 </section>
@@ -1150,16 +1146,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
     swapText('#security .sec-head p', 'Conçu selon les procédures de sécurité UNDSS, le contrôle d’accès serveur et les principes de protection des données des Nations Unies.');
     swapText('.sec-std', ['Procédures UNDSS', 'Confidentialité HLCM', 'NDPA 2023']);
     swapKeepSvg('#secTrustBtn', 'Centre de confiance sécurité');
-    swapText('#secRibbonLink', 'Consulter les 15 contrôles de sécurité →');
-    swapText('.f-tag', ['RBAC serveur', 'Double contrôle', 'Blocage BDD', 'Zéro scan ID', 'Appel en 1 clic', 'Audit immuable']);
+    swapText('#secRibbonLink', 'Les 15 contrôles de sécurité →');
+    swapText('.f-proof', ['RBAC serveur (9 rôles)', 'Double contrôle BDD', 'Verrouillage liste UNDSS', 'Zéro scan ID en ligne', 'Appel d’évacuation en 1 clic', 'Journal d’audit immuable']);
     swapText('.f h3', ['Personnel NU uniquement', 'Validé avant l’arrivée', 'Contrôle de vigilance', 'Identité vérifiée sur place', 'Présences en temps réel', 'Journal d’audit complet']);
     swapText('.f p', [
-      'Connexion sans mot de passe vérifiée, strictement réservée aux adresses e-mail officielles des agences NU avec 9 rôles appliqués côté serveur.',
-      'Chaque visite et demande de prestataire exige une approbation indépendante — l’auto-approbation est bloquée dans la base de données.',
-      'Les noms sont vérifiés automatiquement sur la liste UNDSS ; une correspondance bloque l’admission sans dérogation auditée.',
-      'Les pièces d’identité sont inspectées au Poste 2 et conservées sur place, jamais photographiées ni stockées dans le cloud.',
-      'Une liste en temps réel de toutes les personnes sur site, avec continuité hors ligne, prête pour un appel d’évacuation.',
-      'Chaque inscription, approbation, entrée et sortie est tracée dans un journal infalsifiable avec politique de conservation configurable (365 jours par défaut).'
+      'Connexion vérifiée strictement réservée aux domaines officiels des agences NU, avec permissions par rôle côté serveur.',
+      'Chaque visite et demande de prestataire exige une approbation indépendante — l’auto-approbation est bloquée en base de données.',
+      'Les noms sont vérifiés automatiquement sur la liste UNDSS ; une correspondance exige une dérogation auditée.',
+      'Les pièces d’identité sont inspectées au Poste 2 et conservées sur place, jamais scannées ni stockées en ligne.',
+      'Une liste en temps réel de toutes les personnes sur site avec continuité hors ligne pour les appels d’évacuation.',
+      'Chaque inscription, approbation, entrée et sortie est tracée dans un journal infalsifiable avec conservation configurable (365 j).'
     ]);
 
     swapText('.cta-box h2', 'Vous planifiez une visite ou gérez l’accès au complexe ?');
