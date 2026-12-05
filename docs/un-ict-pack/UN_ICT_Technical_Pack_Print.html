@@ -312,25 +312,31 @@
   /* Print rules */
   @page {
     size: A4 portrait;
-    margin: 14mm 14mm 15mm 14mm;
+    margin: 11.5mm 13mm 12mm 13mm;
   }
   @media print {
-    html, body { background: #fff; font-size: 11.2px; line-height: 1.44; }
+    html, body { background: #fff; font-size: 10.5px; line-height: 1.38; }
     .screen-toolbar { display: none !important; }
     .pack-wrap { max-width: none; margin: 0; box-shadow: none; }
     .cover-page, .doc-section {
       padding: 0;
       border-bottom: 0;
     }
-    .cover-accent { margin: 0 0 22px; }
+    .cover-accent { margin: 0 0 18px; }
+    .doc-header { margin-bottom: 14px; padding-bottom: 8px; }
+    .doc-header h1 { font-size: 21px; }
+    h2 { font-size: 14.5px; margin: 14px 0 6px; }
+    p { margin: 0 0 7px; }
+    .callout, .callout-warn { padding: 9px 12px; margin: 10px 0 12px; font-size: 10.5px; }
+    .doc-footer { margin-top: 14px; padding-top: 8px; }
     .page-break {
       page-break-before: always;
       break-before: page;
     }
     h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
     .callout, .callout-warn, .meta-grid { break-inside: avoid; page-break-inside: avoid; }
-    table { font-size: 10.5px; }
-    th, td { padding: 5.5px 7px; }
+    table { font-size: 9.8px; margin: 7px 0 11px; }
+    th, td { padding: 4.5px 6.5px; }
     .fill-field {
       border: 1px solid #d97706;
       -webkit-print-color-adjust: exact;
@@ -452,7 +458,7 @@
         <tr><th>Tax Identification Number (TIN)</th><td><span class="fill-field" contenteditable="true">[Insert FIRS TIN]</span></td></tr>
         <tr><th>Registered Office Address</th><td><span class="fill-field" contenteditable="true">[Insert Registered Nigerian Office Address]</span></td></tr>
         <tr><th>UNGM Registration Status</th><td><span class="fill-field" contenteditable="true">[Registered — UNGM ID #______ / In Progress / Available on Request]</span></td></tr>
-        <tr><th>Technical, Privacy &amp; Legal Contacts</th><td><code>security@skill-sch.com</code> · <code>hello@joinsslabs.com</code> · <code>privacy@skill-sch.com</code> · <code>legal@skill-sch.com</code></td></tr>
+        <tr><th>Technical, Privacy &amp; Legal Contacts</th><td><code>security@joinsslabs.com</code> · <code>hello@joinsslabs.com</code> · <code>privacy@joinsslabs.com</code> · <code>legal@joinsslabs.com</code></td></tr>
         <tr><th>Verifiable Partner Credentials</th><td>OpenEDG Education Partner (<code>Org ID: 2026/2074</code>, 2026–2027); Cloud Credentials: <span class="fill-field" contenteditable="true">[Insert Microsoft Partner ID / Azure MVP URL]</span></td></tr>
       </tbody>
     </table>
@@ -481,7 +487,7 @@
         <tr>
           <td><strong>Governance &amp; Legal Desk</strong></td>
           <td>Compliance &amp; Privacy Coordination</td>
-          <td>Manages DPIA/DPA documentation, NDPA 2023 alignment, responsible vulnerability disclosure (<code>/.well-known/security.txt</code>), and UN procurement documentation via <code>privacy@skill-sch.com</code> and <code>legal@skill-sch.com</code>.</td>
+          <td>Manages DPIA/DPA documentation, NDPA 2023 alignment, responsible vulnerability disclosure (<code>/.well-known/security.txt</code>), and UN procurement documentation via <code>privacy@joinsslabs.com</code> and <code>legal@joinsslabs.com</code>.</td>
         </tr>
         <tr>
           <td><strong><span class="fill-field" contenteditable="true">[Insert Coordination Lead Name]</span></strong></td>
@@ -784,37 +790,45 @@
     </table>
     <p style="font-size:12px;color:var(--muted)"><em>Step-by-step configuration parameters are ready for joint review in <code>docs/UN_ICT_Entra_ID_SSO_Guide.md</code>.</em></p>
 
-    <h2>2. Hosting &amp; Infrastructure Options</h2>
+    <h2>2. Hosting, Whitelisting &amp; Pilot Options</h2>
     <p>Skill Schule Limited does not require UN House Abuja to remain on a vendor-owned cloud project. We will deliver under whichever model UN ICT selects:</p>
 
     <table>
       <thead>
-        <tr><th style="width:22%">Option</th><th style="width:22%">Where Data Lives</th><th style="width:22%">Ownership &amp; Governance</th><th style="width:18%">Sovereignty Profile</th><th style="width:16%">Readiness</th></tr>
+        <tr><th style="width:21%">Option</th><th style="width:20%">Where Data Lives</th><th style="width:20%">Firewall / Email Whitelisting</th><th style="width:19%">Identity / SSO</th><th style="width:20%">Sovereignty &amp; Readiness</th></tr>
       </thead>
       <tbody>
         <tr>
           <td><strong>Option A: Current Cloud + Ownership Transfer</strong></td>
-          <td>Google Cloud / Firebase (EU region — Firestore location confirmed with UN ICT)</td>
-          <td>Transferred to a <strong>UN-owned GCP/Firebase project</strong>; vendor admin removed post-handover</td>
-          <td>Commercial cloud under UN/GCP terms; requires ICT approval</td>
-          <td><strong>Ready now</strong> <em>(add Entra ID + transfer)</em></td>
+          <td>UN-owned Google Cloud / Firebase project (EU region verified with UN ICT)</td>
+          <td>One-time HTTPS rule; <strong>no sign-in mail allow-list</strong> with Entra ID</td>
+          <td><strong>Microsoft Entra ID</strong> (5-min Azure registration)</td>
+          <td>Vendor admin removed post-handover · <strong>Ready now</strong></td>
         </tr>
         <tr>
           <td><strong>Option B: UNICC-Managed Tenant</strong></td>
           <td>UNICC-governed Azure, GCP, or AWS tenant</td>
-          <td><strong>UNICC / UN ICT</strong> holds full tenant, network, identity, and billing control</td>
-          <td>Full UNICC governance &amp; UN immunities</td>
-          <td><strong>Short adaptation</strong> to UNICC specs</td>
+          <td>Minimal / UN-trusted tenant; UN internal SMTP relay</td>
+          <td><strong>Microsoft Entra ID</strong> (native inside UN tenant)</td>
+          <td>Full UNICC governance &amp; immunities · <strong>Short adaptation</strong></td>
         </tr>
         <tr>
-          <td><strong>Option C: Self-Hosted on UN Infrastructure</strong></td>
-          <td>UN House Abuja server or UN-managed VM / container host</td>
-          <td><strong>UN ICT</strong> owns server, database, backups, TLS, and SMTP relay 100%</td>
-          <td><strong>Zero external cloud sub-processors</strong></td>
-          <td><strong>Build already exists</strong> (zero-cloud edition ready for review)</td>
+          <td><strong>Option C: On-Premises / UN Self-Hosted</strong></td>
+          <td>UN House Abuja server or UN-managed VM / container</td>
+          <td><strong>None</strong> — zero external firewall or mail allow-listing</td>
+          <td><strong>Optional</strong> — UN-managed local accounts or AD / Entra ID</td>
+          <td><strong>100% inside UN network</strong> (zero cloud) · <strong>Build already exists</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Option D: Controlled Station-Only Pilot (Gate 1–4)</strong></td>
+          <td>On-premises or approved staging under ICT pilot terms</td>
+          <td>None (on-prem) / minimal (cloud)</td>
+          <td><strong>5–10 admin-provisioned</strong> UNDSS / Common Services accounts</td>
+          <td>Low-risk 30-day gate trial ahead of full Entra ID / UNICC rollout</td>
         </tr>
       </tbody>
     </table>
+    <p style="font-size:11.5px;color:var(--muted)"><em>Note on strict LAN-only on-premises hosting (Option C): if no public URL is exposed, external visitors present their emailed confirmation / QR pass at Gate 1 rather than checking a live external status page prior to arrival.</em></p>
 
     <h2>3. Controlled Evaluation Commitment</h2>
     <div class="callout">

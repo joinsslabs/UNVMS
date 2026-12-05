@@ -22,8 +22,8 @@
 | **Tax Identification Number (TIN)** | `[TO BE COMPLETED BEFORE SENDING: Insert FIRS TIN]` |
 | **Registered Office Address** | `[TO BE COMPLETED BEFORE SENDING: Insert Registered Nigeria Address]` |
 | **UNGM Registration Status** | `[TO BE COMPLETED BEFORE SENDING: Registered — UNGM ID #______ / In Progress / Available Upon Request]` |
-| **Primary Technical & Security Contact** | `security@skill-sch.com` / `hello@joinsslabs.com` |
-| **Data Privacy & Legal Contacts** | `privacy@skill-sch.com` · `legal@skill-sch.com` |
+| **Primary Technical & Security Contact** | `security@joinsslabs.com` / `hello@joinsslabs.com` |
+| **Data Privacy & Legal Contacts** | `privacy@joinsslabs.com` · `legal@joinsslabs.com` |
 | **Partner Credentials** | OpenEDG Education Partner (`Org ID: 2026/2074`, 2026–2027); Cloud Partner Credentials: `[TO BE COMPLETED: Insert verifiable Microsoft Partner ID / Azure MVP public profile URL / AWS or GCP Partner ID]` |
 
 *Copies of the Certificate of Incorporation (CAC), Memorandum & Articles of Association, Tax Clearance Certificate, and Board-ratified Governance Policies are available for formal UN procurement and ICT vendor verification.*
@@ -38,7 +38,7 @@ UNVMS is architected, coded, and maintained exclusively by senior engineering le
 | :--- | :--- | :--- |
 | **Raphael Gab-Momoh** | **Principal Cloud & DevOps Architect** *(Founder & CEO)* | Senior Cloud & DevOps Engineer, Microsoft Certified Trainer (MCT), Azure Cloud MVP, FinOps Architect. Leads security architecture, Microsoft Entra ID federation, CI/CD, cloud/container deployment, and UN ICT technical liaison. |
 | **Dumka Esaenwi, PhD** | **Chief Technology Officer (CTO) & Systems Lead** | PhD-level systems and platform architect. Leads infrastructure architecture, backend reliability, data governance controls, security testing, and on-premises/UNICC migration readiness. |
-| **Dedicated Security / Legal Liaison** | **Governance & Compliance Coordination** | Handles DPIA/DPA documentation, NDPA 2023 alignment, responsible disclosure (`/.well-known/security.txt`), and UN procurement compliance via `privacy@skill-sch.com` and `legal@skill-sch.com`. |
+| **Dedicated Security / Legal Liaison** | **Governance & Compliance Coordination** | Handles DPIA/DPA documentation, NDPA 2023 alignment, responsible disclosure (`/.well-known/security.txt`), and UN procurement compliance via `privacy@joinsslabs.com` and `legal@joinsslabs.com`. |
 | **Project Coordination Lead** | `[TO BE COMPLETED: Insert Name & Role — e.g., Jim Odey / Delivery Lead]` | Day-to-day coordination with UN House Abuja Common Services and UNDSS focal points. |
 
 ---
